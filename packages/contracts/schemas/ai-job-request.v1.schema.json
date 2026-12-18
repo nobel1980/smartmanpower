@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartmanpower/contracts/ai-job-request.v1.schema.json",
+  "title": "AI job request (Laravel -> FastAPI)",
+  "description": "Body of POST /v1/jobs/{type}. tenant_id, user_id, request_id and scopes are carried ONLY in the service JWT.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "type", "schema_version", "input"],
+  "properties": {
+    "job_id": { "type": "string", "format": "uuid", "description": "ai_jobs.id created by Laravel" },
+    "type": {
+      "type": "string",
+      "enum": ["passport_extraction", "medical_extraction", "demand_letter_extraction", "cv_parsing", "embedding", "matching"]
+    },
+    "schema_version": { "type": "string", "const": "1" },
+    "input": {
+      "type": "object",
+      "description": "Type-specific input. Files are passed as short-lived signed URLs, never raw bytes.",
+      "properties": {
+        "file_url": { "type": "string", "format": "uri" },
+        "mime_type": { "type": "string" },
+        "options": { "type": "object" }
+      }
+    }
+  }
+}

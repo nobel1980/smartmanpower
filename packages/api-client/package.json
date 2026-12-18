@@ -1,0 +1,19 @@
+{
+  "name": "@smartmanpower/api-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript client generated from Laravel's OpenAPI spec (docs/API/core.openapi.json). Do not edit generated files.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript ../../docs/API/core.openapi.json -o src/schema.d.ts"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.13.0"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.4.0",
+    "typescript": "^5.6.0"
+  }
+}

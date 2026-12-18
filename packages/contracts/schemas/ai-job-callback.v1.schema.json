@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartmanpower/contracts/ai-job-callback.v1.schema.json",
+  "title": "AI job callback (FastAPI -> Laravel)",
+  "description": "Body of POST /internal/ai/callbacks. Signed with HMAC-SHA256 (header X-Signature). Idempotent on job_id + attempt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["job_id", "attempt", "status", "schema_version", "model", "tokens_in", "tokens_out", "cost_usd"],
+  "properties": {
+    "job_id": { "type": "string", "format": "uuid" },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "status": { "type": "string", "enum": ["succeeded", "needs_review", "failed"] },
+    "schema_version": { "type": "string" },
+    "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "model": { "type": "string" },
+    "tokens_in": { "type": "integer", "minimum": 0 },
+    "tokens_out": { "type": "integer", "minimum": 0 },
+    "cost_usd": { "type": "string", "pattern": "^\\d+(\\.\\d{1,6})?$", "description": "Decimal string, never float" },
+    "result": { "type": ["object", "null"], "description": "Type-specific payload, e.g. passport-extraction.v1" },
+    "error": {
+      "type": ["object", "null"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string", "description": "Must not contain PII" }
+      }
+    }
+  }
+}

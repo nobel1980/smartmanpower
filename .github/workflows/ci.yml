@@ -1,0 +1,148 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  core:
+    name: Laravel (apps/core)
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: apps/core }
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: smartmanpower
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          DB_MIGRATOR_USER: app_migrator
+          DB_MIGRATOR_PASSWORD: migrator
+          DB_RUNTIME_USER: app_runtime
+          DB_RUNTIME_PASSWORD: runtime
+          DB_AI_USER: ai_runtime
+          DB_AI_PASSWORD: ai
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: smartmanpower
+      POSTGRES_USER: postgres
+      POSTGRES_DB: smartmanpower
+      DB_MIGRATOR_USER: app_migrator
+      DB_MIGRATOR_PASSWORD: migrator
+      DB_RUNTIME_USER: app_runtime
+      DB_RUNTIME_PASSWORD: runtime
+      DB_AI_USER: ai_runtime
+      DB_AI_PASSWORD: ai
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        working-directory: .
+        run: test -f apps/core/composer.json && echo "exists=true" >> "$GITHUB_OUTPUT" || echo "exists=false" >> "$GITHUB_OUTPUT"
+      - name: Init database roles, extensions, RLS helpers
+        if: steps.detect.outputs.exists == 'true'
+        working-directory: infra/postgres/init
+        run: |
+          sh 01-roles.sh
+          psql -v ON_ERROR_STOP=1 -f 02-extensions.sql
+          psql -v ON_ERROR_STOP=1 -f 03-rls-helpers.sql
+          sh 04-grants.sh
+      - uses: shivammathur/setup-php@v2
+        if: steps.detect.outputs.exists == 'true'
+        with:
+          php-version: "8.3"
+          extensions: pdo_pgsql, redis, bcmath, intl
+          coverage: none
+      - if: steps.detect.outputs.exists == 'true'
+        run: composer install --no-interaction --prefer-dist
+      - name: Lint (Pint)
+        if: steps.detect.outputs.exists == 'true'
+        run: ./vendor/bin/pint --test
+      - name: Static analysis (Larastan L8)
+        if: steps.detect.outputs.exists == 'true'
+        run: ./vendor/bin/phpstan analyse --level=8
+      - name: Migrate (migrator role)
+        if: steps.detect.outputs.exists == 'true'
+        run: php artisan migrate --database=pgsql_migrator --force
+      - name: RLS coverage check
+        if: steps.detect.outputs.exists == 'true'
+        working-directory: .
+        run: psql -v ON_ERROR_STOP=1 -f infra/postgres/checks/rls_coverage.sql
+      - name: Tests (Pest, incl. tenant-leakage)
+        if: steps.detect.outputs.exists == 'true'
+        run: ./vendor/bin/pest
+
+  ai:
+    name: FastAPI (apps/ai)
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: apps/ai }
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        working-directory: .
+        run: test -f apps/ai/pyproject.toml && echo "exists=true" >> "$GITHUB_OUTPUT" || echo "exists=false" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v5
+        if: steps.detect.outputs.exists == 'true'
+        with: { python-version: "3.12" }
+      - if: steps.detect.outputs.exists == 'true'
+        run: uv sync
+      - name: Lint (Ruff)
+        if: steps.detect.outputs.exists == 'true'
+        run: uv run ruff check .
+      - name: Types (mypy)
+        if: steps.detect.outputs.exists == 'true'
+        run: uv run mypy app
+      - name: Tests (pytest)
+        if: steps.detect.outputs.exists == 'true'
+        run: uv run pytest
+
+  web:
+    name: Next.js (apps/web)
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: apps/web }
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        working-directory: .
+        run: test -f apps/web/package.json && echo "exists=true" >> "$GITHUB_OUTPUT" || echo "exists=false" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.detect.outputs.exists == 'true'
+        with: { node-version: "22" }
+      - if: steps.detect.outputs.exists == 'true'
+        run: npm ci
+      - name: Lint
+        if: steps.detect.outputs.exists == 'true'
+        run: npm run lint
+      - name: Types
+        if: steps.detect.outputs.exists == 'true'
+        run: npx tsc --noEmit
+      - name: Tests
+        if: steps.detect.outputs.exists == 'true'
+        run: npm test --if-present
+      - name: Build
+        if: steps.detect.outputs.exists == 'true'
+        run: npm run build

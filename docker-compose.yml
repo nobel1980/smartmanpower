@@ -1,0 +1,155 @@
+name: smartmanpower
+
+x-core-env: &core-env
+  APP_ENV: ${APP_ENV:-local}
+  DB_CONNECTION: pgsql
+  DB_HOST: postgres
+  DB_PORT: 5432
+  DB_DATABASE: ${POSTGRES_DB}
+  DB_USERNAME: ${DB_RUNTIME_USER}
+  DB_PASSWORD: ${DB_RUNTIME_PASSWORD}
+  DB_MIGRATOR_USERNAME: ${DB_MIGRATOR_USER}
+  DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD}
+  REDIS_HOST: redis
+  QUEUE_CONNECTION: redis
+  CACHE_STORE: redis
+  SESSION_DRIVER: redis
+  FILESYSTEM_DISK: s3
+  AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+  AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+  AWS_BUCKET: ${S3_BUCKET}
+  AWS_ENDPOINT: ${S3_ENDPOINT}
+  AWS_USE_PATH_STYLE_ENDPOINT: "true"
+  MAIL_HOST: mailpit
+  MAIL_PORT: 1025
+  AI_SERVICE_URL: ${AI_SERVICE_URL}
+  AI_SERVICE_JWT_SECRET: ${AI_SERVICE_JWT_SECRET}
+  AI_CALLBACK_HMAC_SECRET: ${AI_CALLBACK_HMAC_SECRET}
+  BLIND_INDEX_KEY: ${BLIND_INDEX_KEY}
+
+x-ai-env: &ai-env
+  DATABASE_URL: postgresql://${DB_AI_USER}:${DB_AI_PASSWORD}@postgres:5432/${POSTGRES_DB}
+  REDIS_URL: redis://redis:6379/1
+  AI_SERVICE_JWT_SECRET: ${AI_SERVICE_JWT_SECRET}
+  AI_CALLBACK_HMAC_SECRET: ${AI_CALLBACK_HMAC_SECRET}
+  CORE_INTERNAL_URL: ${CORE_INTERNAL_URL}
+  LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+  OPENAI_API_KEY: ${OPENAI_API_KEY}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+  GEMINI_API_KEY: ${GEMINI_API_KEY}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_MIGRATOR_USER: ${DB_MIGRATOR_USER}
+      DB_MIGRATOR_PASSWORD: ${DB_MIGRATOR_PASSWORD}
+      DB_RUNTIME_USER: ${DB_RUNTIME_USER}
+      DB_RUNTIME_PASSWORD: ${DB_RUNTIME_PASSWORD}
+      DB_AI_USER: ${DB_AI_USER}
+      DB_AI_PASSWORD: ${DB_AI_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - miniodata:/data
+    ports: ["9000:9000", "9001:9001"]
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025", "1025:1025"]
+
+  laravel-app:
+    build:
+      context: ./apps/core
+      dockerfile: ../../infra/docker/core/Dockerfile
+    environment: *core-env
+    volumes: ["./apps/core:/var/www/html"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  laravel-horizon:
+    build:
+      context: ./apps/core
+      dockerfile: ../../infra/docker/core/Dockerfile
+    command: php artisan horizon
+    environment: *core-env
+    volumes: ["./apps/core:/var/www/html"]
+    depends_on: [laravel-app]
+
+  laravel-reverb:
+    build:
+      context: ./apps/core
+      dockerfile: ../../infra/docker/core/Dockerfile
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    environment: *core-env
+    volumes: ["./apps/core:/var/www/html"]
+    depends_on: [laravel-app]
+
+  fastapi:
+    build:
+      context: ./apps/ai
+      dockerfile: ../../infra/docker/ai/Dockerfile
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment: *ai-env
+    volumes: ["./apps/ai:/app"]
+    # Internal only: never published to the host / browsers
+    expose: ["8000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  ai-worker:
+    build:
+      context: ./apps/ai
+      dockerfile: ../../infra/docker/ai/Dockerfile
+    command: arq app.workers.WorkerSettings
+    environment: *ai-env
+    volumes: ["./apps/ai:/app"]
+    depends_on: [fastapi]
+
+  next:
+    build:
+      context: ./apps/web
+      dockerfile: ../../infra/docker/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+    depends_on: [laravel-app]
+
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./infra/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports: ["80:80"]
+    depends_on: [laravel-app, laravel-reverb, next]
+
+volumes:
+  pgdata:
+  miniodata:

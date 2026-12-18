@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://smartmanpower/contracts/passport-extraction.v1.schema.json",
+  "title": "Passport extraction result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fields", "mrz_valid", "source"],
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "needs_review": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "source": { "type": "string", "enum": ["mrz", "vision", "mrz+vision"] },
+    "mrz_valid": { "type": "boolean", "description": "All MRZ check digits valid" },
+    "cross_validation": {
+      "type": "array",
+      "description": "Mismatches between MRZ and printed (visual zone) fields",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": { "type": "string" },
+          "mrz_value": { "type": ["string", "null"] },
+          "visual_value": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "passport_number": { "$ref": "#/$defs/field" },
+        "surname": { "$ref": "#/$defs/field" },
+        "given_names": { "$ref": "#/$defs/field" },
+        "nationality": { "$ref": "#/$defs/field" },
+        "date_of_birth": { "$ref": "#/$defs/field" },
+        "sex": { "$ref": "#/$defs/field" },
+        "place_of_birth": { "$ref": "#/$defs/field" },
+        "date_of_issue": { "$ref": "#/$defs/field" },
+        "date_of_expiry": { "$ref": "#/$defs/field" },
+        "issuing_authority": { "$ref": "#/$defs/field" },
+        "personal_number": { "$ref": "#/$defs/field" }
+      }
+    }
+  }
+}
