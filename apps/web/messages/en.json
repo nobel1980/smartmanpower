@@ -1,0 +1,10 @@
+{
+  "App": {
+    "name": "SmartManpower",
+    "tagline": "AI-native ERP for overseas recruitment agencies"
+  },
+  "Home": {
+    "status": "Platform setup in progress",
+    "description": "The workspace is being prepared. Sign-in and agency onboarding arrive in the next milestone."
+  }
+}

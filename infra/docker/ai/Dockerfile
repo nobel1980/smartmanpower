@@ -3,8 +3,10 @@ FROM python:3.12-slim
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
-# Keep the venv outside the bind mount
+# Keep the venv outside the bind mount; use the image's Python 3.12
+# (overrides python-preference=only-managed used for local Windows dev).
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_PREFERENCE=only-system \
     PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
 
