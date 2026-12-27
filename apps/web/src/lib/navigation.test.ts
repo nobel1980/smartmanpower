@@ -6,12 +6,13 @@ describe("filterNavItems", () => {
   it("shows all agency items for Agency Admin", () => {
     const items = filterNavItems(
       AGENCY_NAV_ITEMS,
-      ["branches.view", "branches.manage", "audit_logs.view"],
+      ["candidates.view", "branches.view", "branches.manage", "audit_logs.view"],
       {},
     );
 
     expect(items.map((item) => item.id)).toEqual([
       "dashboard",
+      "candidates",
       "branches",
       "audit-logs",
       "security",
@@ -19,12 +20,21 @@ describe("filterNavItems", () => {
   });
 
   it("hides audit logs for Field Agent lacking audit_logs.view", () => {
-    const items = filterNavItems(AGENCY_NAV_ITEMS, ["branches.view", "candidates.create"], {});
+    const items = filterNavItems(
+      AGENCY_NAV_ITEMS,
+      ["candidates.view", "branches.view", "candidates.create"],
+      {},
+    );
 
-    expect(items.map((item) => item.id)).toEqual(["dashboard", "branches", "security"]);
+    expect(items.map((item) => item.id)).toEqual([
+      "dashboard",
+      "candidates",
+      "branches",
+      "security",
+    ]);
   });
 
-  it("hides branches and audit logs when user has no capabilities", () => {
+  it("hides candidates, branches, and audit logs when user has no capabilities", () => {
     const items = filterNavItems(AGENCY_NAV_ITEMS, [], {});
 
     expect(items.map((item) => item.id)).toEqual(["dashboard", "security"]);

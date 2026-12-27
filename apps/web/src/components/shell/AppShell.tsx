@@ -8,6 +8,7 @@ import {
   LogOut,
   Menu,
   ShieldCheck,
+  Users,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -37,6 +38,8 @@ function renderIcon(name: NavIconName) {
   switch (name) {
     case "dashboard":
       return <LayoutDashboard className="h-4 w-4 shrink-0" />;
+    case "candidates":
+      return <Users className="h-4 w-4 shrink-0" />;
     case "branches":
       return <Building2 className="h-4 w-4 shrink-0" />;
     case "audit":

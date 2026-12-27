@@ -232,3 +232,52 @@ erDiagram
 | position | smallint | unsigned |
 | is_terminal | boolean | default `false` |
 | created_at / updated_at | timestamp | |
+
+### sub_agents (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| name | varchar(255) | |
+| code | varchar(32) | UNIQUE(`tenant_id`, `code`) |
+| phone / email / district | varchar | nullable |
+| branch_id | uuid | nullable, composite FK (`tenant_id`, `branch_id`) -> `branches` |
+| is_active | boolean | default `true` |
+| created_at / updated_at | timestamp | |
+
+### candidates (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| candidate_code | varchar(32) | UNIQUE(`tenant_id`, `candidate_code`) |
+| branch_id / sub_agent_id / created_by | uuid | nullable, composite tenant-safe FKs |
+| full_name / father_name / mother_name | varchar | personal info |
+| date_of_birth / gender / marital_status / nationality / religion / education_level / primary_trade | mixed | profile |
+| phone / phone_normalized / alternate_phone / email / district / address | mixed | contact (`phone_normalized` indexed with `tenant_id`) |
+| passport_no_encrypted / passport_no_bidx / passport_no_last4 / passport_expiry_date | mixed | encrypted cast + HMAC blind index (partial UNIQUE where non-null & not deleted) |
+| national_id_encrypted / national_id_bidx / national_id_last4 | mixed | encrypted cast + HMAC blind index |
+| notes | text | nullable |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### candidate_skills (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| candidate_id | uuid | composite FK (`tenant_id`, `candidate_id`) -> `candidates` (CASCADE) |
+| name | varchar(120) | |
+| level | varchar(32) | nullable (`beginner`, `intermediate`, `expert`) |
+| years_of_experience | smallint | unsigned, nullable |
+| created_at / updated_at | timestamp | |
+
+### candidate_experiences (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| candidate_id | uuid | composite FK (`tenant_id`, `candidate_id`) -> `candidates` (CASCADE) |
+| job_title / employer_name / country | varchar | |
+| start_date / end_date | date | nullable |
+| description | text | nullable |
+| created_at / updated_at | timestamp | |

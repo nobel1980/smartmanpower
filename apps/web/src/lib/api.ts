@@ -121,6 +121,82 @@ export interface PlatformTenantItem {
   updated_at: string | null;
 }
 
+export interface SubAgentItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  code: string;
+  phone: string | null;
+  email: string | null;
+  district: string | null;
+  branch_id: string | null;
+  is_active: boolean;
+}
+
+export interface CandidateSkillItem {
+  id?: string;
+  name: string;
+  level: "beginner" | "intermediate" | "expert" | null;
+  years_of_experience: number | null;
+}
+
+export interface CandidateExperienceItem {
+  id?: string;
+  job_title: string;
+  employer_name: string | null;
+  country: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  description: string | null;
+}
+
+export interface CandidateSummaryItem {
+  id: string;
+  tenant_id: string;
+  candidate_code: string;
+  full_name: string;
+  gender: string | null;
+  primary_trade: string | null;
+  phone: string;
+  district: string | null;
+  passport_no_last4: string | null;
+  passport_expiry_date: string | null;
+  national_id_last4: string | null;
+  branch_id: string | null;
+  sub_agent_id: string | null;
+  branch?: { id: string; name: string; code: string } | null;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface CandidateDetailItem extends CandidateSummaryItem {
+  created_by: string | null;
+  father_name: string | null;
+  mother_name: string | null;
+  date_of_birth: string | null;
+  marital_status: string | null;
+  nationality: string;
+  religion: string | null;
+  education_level: string | null;
+  phone_normalized: string;
+  alternate_phone: string | null;
+  email: string | null;
+  address: string | null;
+  passport_no: string | null;
+  national_id: string | null;
+  notes: string | null;
+  skills: CandidateSkillItem[];
+  experiences: CandidateExperienceItem[];
+}
+
+export interface DuplicateMatchItem {
+  id: string;
+  candidate_code: string;
+  full_name: string;
+  reasons: string[];
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

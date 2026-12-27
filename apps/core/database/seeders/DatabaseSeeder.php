@@ -11,7 +11,10 @@ use App\Domain\Platform\Models\PlatformUser;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
+use App\Domain\Recruitment\Models\Candidate;
+use App\Domain\Recruitment\Models\SubAgent;
 use App\Models\User;
+use App\Support\Crypto\BlindIndexer;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -106,6 +109,72 @@ class DatabaseSeeder extends Seeder
 
                 if (! $admin->hasRole(RoleCatalog::AGENCY_ADMIN)) {
                     $admin->assignRole(RoleCatalog::AGENCY_ADMIN);
+                }
+
+                if ($agency['slug'] === 'alpha') {
+                    $branch = Branch::query()->where('code', $agency['branch_code'])->first();
+                    $agentOne = SubAgent::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'code' => 'SA-DHK-01'],
+                        [
+                            'name' => 'Karim Field Agency',
+                            'phone' => '+8801711000001',
+                            'district' => 'Dhaka',
+                            'branch_id' => $branch?->id,
+                            'is_active' => true,
+                        ]
+                    );
+                    SubAgent::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'code' => 'SA-CGP-01'],
+                        [
+                            'name' => 'Chattogram Manpower Link',
+                            'phone' => '+8801811000002',
+                            'district' => 'Chattogram',
+                            'branch_id' => $branch?->id,
+                            'is_active' => true,
+                        ]
+                    );
+
+                    $indexer = app(BlindIndexer::class);
+                    $samplePassport = 'A01234567';
+                    $sampleNid = '1995269123456';
+
+                    if (! Candidate::query()->where('candidate_code', 'CND-ALPHA-0001')->exists()) {
+                        $cand = Candidate::query()->create([
+                            'tenant_id' => $tenant->id,
+                            'candidate_code' => 'CND-ALPHA-0001',
+                            'branch_id' => $branch?->id,
+                            'sub_agent_id' => $agentOne->id,
+                            'created_by' => $admin->id,
+                            'full_name' => 'Rahim Uddin',
+                            'gender' => 'male',
+                            'nationality' => 'Bangladeshi',
+                            'education_level' => 'SSC',
+                            'primary_trade' => 'Electrician',
+                            'phone' => '01712345678',
+                            'phone_normalized' => $indexer->normalizePhone('01712345678'),
+                            'district' => 'Cumilla',
+                            'passport_no_encrypted' => $samplePassport,
+                            'passport_no_bidx' => $indexer->hash($tenant->id, 'passport_no', $samplePassport),
+                            'passport_no_last4' => $indexer->last4($samplePassport),
+                            'passport_expiry_date' => now()->addYears(5)->toDateString(),
+                            'national_id_encrypted' => $sampleNid,
+                            'national_id_bidx' => $indexer->hash($tenant->id, 'national_id', $sampleNid),
+                            'national_id_last4' => $indexer->last4($sampleNid),
+                        ]);
+                        $cand->skills()->create([
+                            'tenant_id' => $tenant->id,
+                            'name' => 'Industrial Wiring',
+                            'level' => 'expert',
+                            'years_of_experience' => 4,
+                        ]);
+                        $cand->experiences()->create([
+                            'tenant_id' => $tenant->id,
+                            'job_title' => 'Electrician',
+                            'employer_name' => 'Padma Engineering',
+                            'country' => 'Bangladesh',
+                            'start_date' => '2021-01-01',
+                        ]);
+                    }
                 }
             });
         }
