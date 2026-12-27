@@ -1,0 +1,22 @@
+/*
+ * Design tokens for tenant branding.
+ * Tenants may override --brand-primary (and foreground) at runtime via TenantBrandStyle.
+ */
+:root {
+  --brand-primary: #0f766e;
+  --brand-primary-hover: #0d625c;
+  --brand-primary-foreground: #ffffff;
+  --brand-muted: #f0fdfa;
+  --brand-surface: #ffffff;
+  --brand-border: #e2e8f0;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-foreground: #0f172a;
+  --surface-muted: #475569;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --success: #047857;
+  --success-bg: #ecfdf5;
+}

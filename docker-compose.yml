@@ -89,7 +89,9 @@ services:
       context: ./apps/core
       dockerfile: ../../infra/docker/core/Dockerfile
     environment: *core-env
-    volumes: ["./apps/core:/var/www/html"]
+    volumes:
+      - "./apps/core:/var/www/html"
+      - "./docs/API:/var/www/docs-api"
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -100,7 +102,9 @@ services:
       dockerfile: ../../infra/docker/core/Dockerfile
     command: php artisan horizon
     environment: *core-env
-    volumes: ["./apps/core:/var/www/html"]
+    volumes:
+      - "./apps/core:/var/www/html"
+      - "./docs/API:/var/www/docs-api"
     depends_on: [laravel-app]
 
   laravel-reverb:
@@ -109,7 +113,9 @@ services:
       dockerfile: ../../infra/docker/core/Dockerfile
     command: php artisan reverb:start --host=0.0.0.0 --port=8080
     environment: *core-env
-    volumes: ["./apps/core:/var/www/html"]
+    volumes:
+      - "./apps/core:/var/www/html"
+      - "./docs/API:/var/www/docs-api"
     depends_on: [laravel-app]
 
   fastapi:
@@ -141,8 +147,9 @@ services:
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
     volumes:
-      - ./apps/web:/app
-      - /app/node_modules
+      - ./apps/web:/workspace/apps/web
+      - ./packages/api-client:/workspace/packages/api-client
+      - /workspace/apps/web/node_modules
     depends_on: [laravel-app]
 
   nginx:

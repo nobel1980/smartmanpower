@@ -1,0 +1,64 @@
+export type NavIconName = "dashboard" | "branches" | "audit" | "security";
+
+export interface NavItem {
+  id: string;
+  href: string;
+  labelKey: "dashboard" | "branches" | "auditLogs" | "security";
+  icon: NavIconName;
+  requiredCapability?: string;
+  requiredFeature?: string;
+}
+
+export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
+  {
+    id: "dashboard",
+    href: "/",
+    labelKey: "dashboard",
+    icon: "dashboard",
+  },
+  {
+    id: "branches",
+    href: "/branches",
+    labelKey: "branches",
+    icon: "branches",
+    requiredCapability: "branches.view",
+  },
+  {
+    id: "audit-logs",
+    href: "/audit-logs",
+    labelKey: "auditLogs",
+    icon: "audit",
+    requiredCapability: "audit_logs.view",
+  },
+  {
+    id: "security",
+    href: "/settings/security",
+    labelKey: "security",
+    icon: "security",
+  },
+];
+
+/**
+ * Hides navigation items when the active user lacks a required capability
+ * or the tenant's plan/override disables a required feature.
+ * Security is always enforced on the Laravel backend.
+ */
+export function filterNavItems(
+  items: readonly NavItem[],
+  capabilities: readonly string[],
+  features: Readonly<Record<string, boolean>>,
+): NavItem[] {
+  const capabilitySet = new Set(capabilities);
+
+  return items.filter((item) => {
+    if (item.requiredCapability !== undefined && !capabilitySet.has(item.requiredCapability)) {
+      return false;
+    }
+
+    if (item.requiredFeature !== undefined && features[item.requiredFeature] !== true) {
+      return false;
+    }
+
+    return true;
+  });
+}
