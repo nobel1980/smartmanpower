@@ -7,6 +7,7 @@ import {
   ClipboardList,
   FileSearch,
   FileText,
+  Kanban,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -49,6 +50,8 @@ function renderIcon(name: NavIconName) {
       return <Briefcase className="h-4 w-4 shrink-0" />;
     case "demands":
       return <ClipboardList className="h-4 w-4 shrink-0" />;
+    case "pipeline":
+      return <Kanban className="h-4 w-4 shrink-0" />;
     case "branches":
       return <Building2 className="h-4 w-4 shrink-0" />;
     case "audit":

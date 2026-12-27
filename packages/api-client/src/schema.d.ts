@@ -20,6 +20,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/applications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.applications.index"];
+        put?: never;
+        post: operations["v1.applications.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applications/{application}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.applications.show"];
+        put?: never;
+        post?: never;
+        delete: operations["v1.applications.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applications/{application}/transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.applications.transition"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/applications/{application}/tasks/{task}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1.applications.tasks.update"];
+        trace?: never;
+    };
     "/v1/audit-logs": {
         parameters: {
             query?: never;
@@ -452,6 +516,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/pipelines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.pipelines.index"];
+        put?: never;
+        post: operations["v1.pipelines.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/pipelines/{pipeline}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.pipelines.show"];
+        put: operations["v1.pipelines.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/platform/plans": {
         parameters: {
             query?: never;
@@ -664,6 +760,88 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ApplicationResource */
+        ApplicationResource: {
+            id: string;
+            tenant_id: string;
+            application_code: string;
+            candidate_id: string;
+            demand_id: string;
+            demand_position_id: string;
+            pipeline_definition_id: string;
+            current_stage_id: string;
+            notes: string | null;
+            stage_entered_at: string;
+            open_tasks_count: number;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+                primary_trade: string | null;
+                phone: string;
+                passport_no_last4: string | null;
+            } | null;
+            demand?: {
+                id: string;
+                demand_code: string;
+                title: string;
+                destination_country: string;
+                employer_name: string | null;
+            } | null;
+            position?: {
+                id: string;
+                trade: string;
+                quantity: number;
+                filled_quantity: number;
+                salary_amount: string;
+                salary_currency: string;
+            } | null;
+            current_stage?: {
+                id: string;
+                name: string;
+                code: string;
+                position: number;
+                is_terminal: boolean;
+                is_rejection: boolean;
+                color: string | null;
+            } | null;
+            available_transitions: {
+                id: string;
+                to_stage_id: string;
+                to_stage_name: string;
+                to_stage_code: string;
+                to_stage_is_rejection: boolean;
+                required_fields: string[];
+                required_documents: string[];
+                require_verified_documents: boolean;
+                allowed_roles: string[];
+                requires_note: boolean;
+            }[];
+            tasks?: {
+                id: string;
+                stage_id: string | null;
+                title: string;
+                category: string | null;
+                assigned_role: string | null;
+                status: string;
+                due_at: string | null;
+                completed_at: string | null;
+            }[];
+            stage_history?: {
+                id: string;
+                from_stage_name: string | null;
+                to_stage_name: string;
+                moved_by_name: string | null;
+                note: string | null;
+                auto_tasks_created: {
+                    id: string;
+                    title: string;
+                }[];
+                moved_at: string;
+            }[];
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** AuditLogResource */
         AuditLogResource: {
             id: string;
@@ -967,6 +1145,43 @@ export interface components {
             hq_branch_code?: string | null;
             hq_branch_city?: string | null;
         };
+        /** PipelineDefinitionResource */
+        PipelineDefinitionResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            slug: string;
+            is_default: boolean;
+            is_active: boolean;
+            stages?: {
+                id: string;
+                name: string;
+                code: string;
+                position: number;
+                is_terminal: boolean;
+                is_rejection: boolean;
+                color: string | null;
+            }[];
+            transitions?: {
+                id: string;
+                from_stage_id: string;
+                from_stage_code: string;
+                to_stage_id: string;
+                to_stage_code: string;
+                required_fields: string[];
+                required_documents: string[];
+                require_verified_documents: boolean;
+                allowed_roles: string[];
+                auto_tasks: {
+                    title: string;
+                    category?: string | null;
+                    due_days?: number | null;
+                    assigned_role?: string | null;
+                }[];
+                requires_note: boolean;
+                is_active: boolean;
+            }[];
+        };
         /** PlanResource */
         PlanResource: {
             id: string;
@@ -1032,12 +1247,61 @@ export interface components {
             password: string;
             password_confirmation: string;
         };
+        /** SavePipelineDefinitionRequest */
+        SavePipelineDefinitionRequest: {
+            name: string;
+            slug?: string | null;
+            is_default?: boolean | null;
+            is_active?: boolean | null;
+            stages: {
+                /** Format: uuid */
+                id?: string | null;
+                name: string;
+                code: string;
+                is_terminal?: boolean | null;
+                is_rejection?: boolean | null;
+                color?: string | null;
+            }[];
+            transitions?: {
+                from_stage_code?: string;
+                to_stage_code?: string;
+                required_fields?: ("passport_no" | "passport_expiry_date" | "national_id" | "date_of_birth" | "phone" | "email" | "district" | "primary_trade" | "gender" | "education_level")[] | null;
+                required_documents?: ("passport" | "national_id" | "photo" | "gamca_medical" | "police_clearance" | "visa" | "training_certificate" | "bmet_card" | "flight_ticket" | "cv" | "other")[] | null;
+                require_verified_documents?: boolean | null;
+                allowed_roles?: ("Agency Admin" | "Recruiter" | "Processing Officer" | "Accountant" | "Field Agent")[] | null;
+                requires_note?: boolean | null;
+                is_active?: boolean | null;
+                auto_tasks?: {
+                    title?: string;
+                    category?: string | null;
+                    due_days?: number | null;
+                    /** @enum {string|null} */
+                    assigned_role?: "Agency Admin" | "Recruiter" | "Processing Officer" | "Accountant" | "Field Agent" | null;
+                }[] | null;
+            }[] | null;
+        };
         /** SetTenantFeatureFlagRequest */
         SetTenantFeatureFlagRequest: {
             /** @enum {string} */
             feature_key: "core.erp" | "finance.ledger" | "processing.bmet" | "ai.ocr" | "ai.matching" | "whatsapp.inbox" | "whatsapp.agent";
             enabled: boolean | null;
             limit_value?: number | null;
+        };
+        /** StoreApplicationRequest */
+        StoreApplicationRequest: {
+            /** Format: uuid */
+            candidate_id: string;
+            /** Format: uuid */
+            demand_id: string;
+            /** Format: uuid */
+            demand_position_id: string;
+            /** Format: uuid */
+            pipeline_definition_id?: string | null;
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            assigned_to?: string | null;
+            notes?: string | null;
         };
         /** StoreBranchRequest */
         StoreBranchRequest: {
@@ -1214,10 +1478,21 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** TransitionApplicationRequest */
+        TransitionApplicationRequest: {
+            /** Format: uuid */
+            to_stage_id: string;
+            note?: string | null;
+        };
         /** TwoFactorChallengeRequest */
         TwoFactorChallengeRequest: {
             code?: string | null;
             recovery_code?: string | null;
+        };
+        /** UpdateApplicationTaskRequest */
+        UpdateApplicationTaskRequest: {
+            /** @enum {string} */
+            status: "open" | "completed" | "cancelled";
         };
         /** UpdateBranchRequest */
         UpdateBranchRequest: {
@@ -1445,6 +1720,221 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.applications.index": {
+        parameters: {
+            query?: {
+                pipeline_definition_id?: string | null;
+                demand_id?: string | null;
+                demand_position_id?: string | null;
+                candidate_id?: string | null;
+                current_stage_id?: string | null;
+                search?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ApplicationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ApplicationResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.applications.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreApplicationRequest"];
+            };
+        };
+        responses: {
+            /** @description `ApplicationResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ApplicationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.applications.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application ID */
+                application: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ApplicationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ApplicationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.applications.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application ID */
+                application: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.applications.transition": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application ID */
+                application: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransitionApplicationRequest"];
+            };
+        };
+        responses: {
+            /** @description `ApplicationResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ApplicationResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.applications.tasks.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The application ID */
+                application: string;
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateApplicationTaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            stage_id: string | null;
+                            title: string;
+                            category: string | null;
+                            assigned_role: string | null;
+                            status: string;
+                            due_at: string | null;
+                            completed_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.audit-logs.index": {
@@ -2772,6 +3262,120 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.pipelines.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `PipelineDefinitionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["PipelineDefinitionResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.pipelines.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePipelineDefinitionRequest"];
+            };
+        };
+        responses: {
+            /** @description `PipelineDefinitionResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PipelineDefinitionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.pipelines.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The pipeline ID */
+                pipeline: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PipelineDefinitionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PipelineDefinitionResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.pipelines.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The pipeline ID */
+                pipeline: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePipelineDefinitionRequest"];
+            };
+        };
+        responses: {
+            /** @description `PipelineDefinitionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PipelineDefinitionResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.platform.plans.index": {
