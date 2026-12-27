@@ -238,6 +238,90 @@ export interface PresignUploadPayload {
   expires_at: string;
 }
 
+export interface EmployerContactItem {
+  id?: string;
+  name: string;
+  designation: string | null;
+  email: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+  is_primary: boolean;
+}
+
+export interface EmployerItem {
+  id: string;
+  tenant_id: string;
+  employer_code: string;
+  company_name: string;
+  country: string;
+  city: string | null;
+  industry: string | null;
+  license_number: string | null;
+  website: string | null;
+  address: string | null;
+  notes: string | null;
+  is_active: boolean;
+  demands_count?: number;
+  contacts: EmployerContactItem[];
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export type DemandStatus = "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled";
+
+export interface DemandPositionItem {
+  id?: string;
+  trade: string;
+  quantity: number;
+  filled_quantity: number;
+  salary_amount: string;
+  salary_currency: string;
+  gender_requirement: "any" | "male" | "female";
+  min_age: number | null;
+  max_age: number | null;
+  min_experience_years: number | null;
+  education_requirement: string | null;
+  food_provided: boolean;
+  accommodation_provided: boolean;
+  overtime_provided: boolean;
+  deadline: string | null;
+  requirements_notes: string | null;
+}
+
+export interface DemandItem {
+  id: string;
+  tenant_id: string;
+  demand_code: string;
+  employer_id: string;
+  branch_id: string | null;
+  title: string;
+  destination_country: string;
+  status: DemandStatus;
+  deadline: string | null;
+  notes: string | null;
+  status_changed_at: string | null;
+  total_quantity: number;
+  filled_quantity: number;
+  employer: {
+    id: string;
+    employer_code: string;
+    company_name: string;
+    country: string;
+    city: string | null;
+    contacts: EmployerContactItem[];
+  } | null;
+  branch: {
+    id: string;
+    name: string;
+    code: string;
+  } | null;
+  positions: DemandPositionItem[];
+  demand_letter: StoredFileSummary | null;
+  can_download_letter: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

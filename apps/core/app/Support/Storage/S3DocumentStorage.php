@@ -9,9 +9,9 @@ use RuntimeException;
 
 final class S3DocumentStorage implements DocumentStorage
 {
-    public function generateKey(string $tenantId, string $fileId): string
+    public function generateKey(string $tenantId, string $fileId, string $domain = 'documents'): string
     {
-        return "tenants/{$tenantId}/documents/{$fileId}";
+        return "tenants/{$tenantId}/{$domain}/{$fileId}";
     }
 
     /**

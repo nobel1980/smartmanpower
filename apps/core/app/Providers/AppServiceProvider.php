@@ -7,9 +7,13 @@ use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
 use App\Domain\Recruitment\Models\Candidate;
 use App\Domain\Recruitment\Models\CandidateDocument;
+use App\Domain\Recruitment\Models\Demand;
+use App\Domain\Recruitment\Models\Employer;
 use App\Domain\Recruitment\Models\SubAgent;
 use App\Domain\Recruitment\Policies\CandidateDocumentPolicy;
 use App\Domain\Recruitment\Policies\CandidatePolicy;
+use App\Domain\Recruitment\Policies\DemandPolicy;
+use App\Domain\Recruitment\Policies\EmployerPolicy;
 use App\Domain\Recruitment\Policies\SubAgentPolicy;
 use App\Support\Audit\AuditLog;
 use App\Support\Crypto\BlindIndexer;
@@ -60,6 +64,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
         Gate::policy(Candidate::class, CandidatePolicy::class);
         Gate::policy(CandidateDocument::class, CandidateDocumentPolicy::class);
+        Gate::policy(Employer::class, EmployerPolicy::class);
+        Gate::policy(Demand::class, DemandPolicy::class);
         Gate::policy(SubAgent::class, SubAgentPolicy::class);
     }
 }

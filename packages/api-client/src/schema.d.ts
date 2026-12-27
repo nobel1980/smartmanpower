@@ -244,6 +244,134 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/demands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.demands.index"];
+        put?: never;
+        post: operations["v1.demands.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/demands/{demand}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.demands.show"];
+        put: operations["v1.demands.update"];
+        post?: never;
+        delete: operations["v1.demands.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/demands/{demand}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1.demands.status.update"];
+        trace?: never;
+    };
+    "/v1/demands/{demand}/letter/presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.demands.letter.presign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/demands/{demand}/letter/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.demands.letter.finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/demands/{demand}/letter/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.demands.letter.download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/employers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.employers.index"];
+        put?: never;
+        post: operations["v1.employers.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/employers/{employer}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.employers.show"];
+        put: operations["v1.employers.update"];
+        post?: never;
+        delete: operations["v1.employers.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/login": {
         parameters: {
             query?: never;
@@ -697,6 +825,100 @@ export interface components {
         ConfirmTwoFactorRequest: {
             code: string;
         };
+        /** DemandResource */
+        DemandResource: {
+            id: string;
+            tenant_id: string;
+            demand_code: string;
+            employer_id: string;
+            branch_id: string | null;
+            title: string;
+            destination_country: string;
+            status: string;
+            deadline: string | null;
+            notes: string | null;
+            status_changed_at: string | null;
+            total_quantity: number;
+            filled_quantity: number;
+            employer?: {
+                id: string;
+                employer_code: string;
+                company_name: string;
+                country: string;
+                city: string | null;
+                contacts: {
+                    id: string;
+                    name: string;
+                    designation: string | null;
+                    email: string | null;
+                    phone: string | null;
+                    whatsapp: string | null;
+                    is_primary: boolean;
+                }[];
+            } | null;
+            branch?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            positions?: {
+                id: string;
+                trade: string;
+                quantity: number;
+                filled_quantity: number;
+                salary_amount: string;
+                salary_currency: string;
+                gender_requirement: string;
+                min_age: number | null;
+                max_age: number | null;
+                min_experience_years: number | null;
+                education_requirement: string | null;
+                food_provided: boolean;
+                accommodation_provided: boolean;
+                overtime_provided: boolean;
+                deadline: string | null;
+                requirements_notes: string | null;
+            }[];
+            demand_letter: {
+                id: string;
+                original_name: string;
+                mime_type: string;
+                size_bytes: number;
+                upload_status: string;
+                scan_status: string;
+                scanned_at: string | null;
+            } | null;
+            can_download_letter: boolean;
+            created_at: string | null;
+            updated_at: string | null;
+        };
+        /** EmployerResource */
+        EmployerResource: {
+            id: string;
+            tenant_id: string;
+            employer_code: string;
+            company_name: string;
+            country: string;
+            city: string | null;
+            industry: string | null;
+            license_number: string | null;
+            website: string | null;
+            address: string | null;
+            notes: string | null;
+            is_active: boolean;
+            demands_count?: number;
+            contacts?: {
+                id: string;
+                name: string;
+                designation: string | null;
+                email: string | null;
+                phone: string | null;
+                whatsapp: string | null;
+                is_primary: boolean;
+            }[];
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ForgotPasswordRequest */
         ForgotPasswordRequest: {
             /** Format: email */
@@ -795,6 +1017,13 @@ export interface components {
             /** Format: date-time */
             expires_at?: string | null;
         };
+        /** PresignDemandLetterRequest */
+        PresignDemandLetterRequest: {
+            original_name: string;
+            /** @enum {string} */
+            mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+            size_bytes: number;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             token: string;
@@ -864,6 +1093,61 @@ export interface components {
                 end_date?: string | null;
                 description?: string | null;
             }[];
+        };
+        /** StoreDemandRequest */
+        StoreDemandRequest: {
+            demand_code?: string | null;
+            /** Format: uuid */
+            employer_id: string;
+            /** Format: uuid */
+            branch_id?: string | null;
+            title: string;
+            destination_country: string;
+            /** @enum {string|null} */
+            status?: "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled" | null;
+            /** Format: date-time */
+            deadline?: string | null;
+            notes?: string | null;
+            positions: {
+                trade: string;
+                quantity: number;
+                salary_amount: number;
+                salary_currency: string;
+                /** @enum {string|null} */
+                gender_requirement?: "any" | "male" | "female" | null;
+                min_age?: number | null;
+                max_age?: number | null;
+                min_experience_years?: number | null;
+                education_requirement?: string | null;
+                food_provided?: boolean | null;
+                accommodation_provided?: boolean | null;
+                overtime_provided?: boolean | null;
+                /** Format: date-time */
+                deadline?: string | null;
+                requirements_notes?: string | null;
+            }[];
+        };
+        /** StoreEmployerRequest */
+        StoreEmployerRequest: {
+            employer_code?: string | null;
+            company_name: string;
+            country: string;
+            city?: string | null;
+            industry?: string | null;
+            license_number?: string | null;
+            website?: string | null;
+            address?: string | null;
+            notes?: string | null;
+            is_active?: boolean | null;
+            contacts?: {
+                name?: string;
+                designation?: string | null;
+                /** Format: email */
+                email?: string | null;
+                phone?: string | null;
+                whatsapp?: string | null;
+                is_primary?: boolean | null;
+            }[] | null;
         };
         /** StorePlanRequest */
         StorePlanRequest: {
@@ -987,6 +1271,67 @@ export interface components {
                 /** Format: date-time */
                 end_date?: string | null;
                 description?: string | null;
+            }[];
+        };
+        /** UpdateDemandRequest */
+        UpdateDemandRequest: {
+            demand_code?: string;
+            /** Format: uuid */
+            employer_id?: string;
+            /** Format: uuid */
+            branch_id?: string | null;
+            title?: string;
+            destination_country?: string;
+            /** @enum {string} */
+            status?: "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled";
+            /** Format: date-time */
+            deadline?: string | null;
+            notes?: string | null;
+            positions?: {
+                trade?: string;
+                quantity?: number;
+                filled_quantity?: number | null;
+                salary_amount?: number;
+                salary_currency?: string;
+                /** @enum {string|null} */
+                gender_requirement?: "any" | "male" | "female" | null;
+                min_age?: number | null;
+                max_age?: number | null;
+                min_experience_years?: number | null;
+                education_requirement?: string | null;
+                food_provided?: boolean | null;
+                accommodation_provided?: boolean | null;
+                overtime_provided?: boolean | null;
+                /** Format: date-time */
+                deadline?: string | null;
+                requirements_notes?: string | null;
+            }[];
+        };
+        /** UpdateDemandStatusRequest */
+        UpdateDemandStatusRequest: {
+            /** @enum {string} */
+            status: "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled";
+        };
+        /** UpdateEmployerRequest */
+        UpdateEmployerRequest: {
+            employer_code?: string;
+            company_name?: string;
+            country?: string;
+            city?: string | null;
+            industry?: string | null;
+            license_number?: string | null;
+            website?: string | null;
+            address?: string | null;
+            notes?: string | null;
+            is_active?: boolean;
+            contacts?: {
+                name?: string;
+                designation?: string | null;
+                /** Format: email */
+                email?: string | null;
+                phone?: string | null;
+                whatsapp?: string | null;
+                is_primary?: boolean | null;
             }[];
         };
         /** UpdatePlanRequest */
@@ -1782,6 +2127,475 @@ export interface operations {
                 candidate: string;
                 /** @description The document ID */
                 document: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.demands.index": {
+        parameters: {
+            query?: {
+                search?: string | null;
+                employer_id?: string | null;
+                status?: "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled" | null;
+                destination_country?: string | null;
+                trade?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `DemandResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["DemandResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.demands.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreDemandRequest"];
+            };
+        };
+        responses: {
+            /** @description `DemandResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DemandResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.demands.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `DemandResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DemandResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.demands.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateDemandRequest"];
+            };
+        };
+        responses: {
+            /** @description `DemandResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DemandResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.demands.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.demands.status.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateDemandStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description `DemandResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DemandResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.demands.letter.presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresignDemandLetterRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        upload: {
+                            url: string;
+                            headers: {
+                                [key: string]: string;
+                            };
+                            expires_at: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.demands.letter.finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `DemandResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["DemandResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.demands.letter.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The demand ID */
+                demand: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "Cache-Control"?: "no-store, private";
+                    "X-Content-Type-Options"?: "nosniff";
+                    "X-Watermark-Applied"?: "true" | "false";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.employers.index": {
+        parameters: {
+            query?: {
+                search?: string | null;
+                country?: string | null;
+                is_active?: boolean | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `EmployerResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["EmployerResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.employers.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreEmployerRequest"];
+            };
+        };
+        responses: {
+            /** @description `EmployerResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmployerResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.employers.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The employer ID */
+                employer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `EmployerResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmployerResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.employers.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The employer ID */
+                employer: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateEmployerRequest"];
+            };
+        };
+        responses: {
+            /** @description `EmployerResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["EmployerResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.employers.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The employer ID */
+                employer: string;
             };
             cookie?: never;
         };

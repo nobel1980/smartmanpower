@@ -4,7 +4,7 @@ namespace App\Support\Storage\Contracts;
 
 interface DocumentStorage
 {
-    public function generateKey(string $tenantId, string $fileId): string;
+    public function generateKey(string $tenantId, string $fileId, string $domain = 'documents'): string;
 
     /**
      * @return array{url: string, headers: array<string, string>, expires_at: string}

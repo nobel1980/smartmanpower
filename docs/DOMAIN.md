@@ -328,3 +328,56 @@ erDiagram
 | data | jsonb | default `{}` |
 | read_at | timestamp | nullable |
 | created_at / updated_at | timestamp | |
+
+### employers (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| employer_code | varchar(32) | UNIQUE(`tenant_id`, `employer_code`) |
+| company_name / country / city / industry / license_number / website | varchar | |
+| address / notes | text | nullable |
+| is_active | boolean | default `true`, indexed |
+| created_by | uuid | nullable, composite FK (`tenant_id`, `created_by`) -> `users` |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### employer_contacts (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| employer_id | uuid | composite FK (`tenant_id`, `employer_id`) -> `employers` (CASCADE) |
+| name / designation / email / phone / whatsapp | varchar | |
+| is_primary | boolean | default `false` |
+| created_at / updated_at | timestamp | |
+
+### demands (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| demand_code | varchar(32) | UNIQUE(`tenant_id`, `demand_code`) |
+| employer_id / branch_id / demand_letter_file_id / created_by | uuid | composite tenant-safe FKs |
+| title / destination_country | varchar | |
+| status | varchar(24) | `draft`, `open`, `on_hold`, `filled`, `closed`, `cancelled`, indexed |
+| deadline | date | nullable, indexed |
+| status_changed_at | timestamp | nullable |
+| notes | text | nullable |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### demand_positions (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| demand_id | uuid | composite FK (`tenant_id`, `demand_id`) -> `demands` (CASCADE) |
+| trade | varchar(120) | indexed |
+| quantity / filled_quantity | integer | unsigned |
+| salary_amount | numeric(18,4) | never float |
+| salary_currency | char(3) | ISO currency code |
+| gender_requirement | varchar(16) | `any`, `male`, `female` |
+| min_age / max_age / min_experience_years | smallint | unsigned, nullable |
+| education_requirement / requirements_notes | varchar / text | nullable |
+| food_provided / accommodation_provided / overtime_provided | boolean | default `false` |
+| deadline | date | nullable |
+| created_at / updated_at | timestamp | |

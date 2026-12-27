@@ -13,6 +13,8 @@ use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
 use App\Domain\Recruitment\Http\Controllers\CandidateController;
 use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
+use App\Domain\Recruitment\Http\Controllers\DemandController;
+use App\Domain\Recruitment\Http\Controllers\EmployerController;
 use App\Domain\Recruitment\Http\Controllers\SubAgentController;
 use Illuminate\Support\Facades\Route;
 
@@ -98,5 +100,16 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('candidates.documents.download');
         Route::delete('/candidates/{candidate}/documents/{document}', [CandidateDocumentController::class, 'destroy'])
             ->name('candidates.documents.destroy');
+
+        Route::apiResource('employers', EmployerController::class);
+        Route::apiResource('demands', DemandController::class);
+        Route::patch('/demands/{demand}/status', [DemandController::class, 'updateStatus'])
+            ->name('demands.status.update');
+        Route::post('/demands/{demand}/letter/presign', [DemandController::class, 'presignLetter'])
+            ->name('demands.letter.presign');
+        Route::post('/demands/{demand}/letter/finalize', [DemandController::class, 'finalizeLetter'])
+            ->name('demands.letter.finalize');
+        Route::get('/demands/{demand}/letter/download', [DemandController::class, 'downloadLetter'])
+            ->name('demands.letter.download');
     });
 });
