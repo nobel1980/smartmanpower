@@ -428,3 +428,14 @@ erDiagram
 | food_provided / accommodation_provided / overtime_provided | boolean | default `false` |
 | deadline | date | nullable |
 | created_at / updated_at | timestamp | |
+
+## Reporting views (PostgreSQL `security_invoker = true`)
+
+All reporting views execute with the caller's privileges (`app_runtime`, `NOBYPASSRLS`) so PostgreSQL `FORCE RLS` policies are enforced on every underlying table automatically (failing closed to `0` rows when `app.current_tenant` is unset):
+
+| View | Purpose | Key columns |
+|---|---|---|
+| `v_report_pipeline_funnel` | Active & reached counts plus average dwell days per pipeline stage | `tenant_id`, `pipeline_definition_id`, `stage_id`, `active_applications_count`, `total_entered_count`, `avg_days_in_stage` |
+| `v_report_demand_fill_rate` | Demand-level quota, filled headcount, active applications & fill % | `tenant_id`, `demand_id`, `total_quantity`, `filled_quantity`, `active_applications_count`, `fill_rate_pct` |
+| `v_report_document_expiry` | Uploaded, non-infected documents bucketed by expiry window (no raw document numbers) | `tenant_id`, `document_id`, `candidate_id`, `document_type`, `days_remaining`, `expiry_bucket` |
+| `v_report_recruiter_performance` | Per-staff recruitment & deployment throughput metrics | `tenant_id`, `user_id`, `candidates_added`, `applications_created`, `transitions_performed`, `deployments_count`, `open_tasks_count`, `completed_tasks_count` |

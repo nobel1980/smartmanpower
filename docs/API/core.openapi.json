@@ -4296,6 +4296,718 @@
                 }
             }
         },
+        "/v1/reports/pipeline-funnel": {
+            "get": {
+                "operationId": "v1.reports.pipeline-funnel",
+                "tags": [
+                    "Report"
+                ],
+                "parameters": [
+                    {
+                        "name": "pipeline_definition_id",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "pipelines": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "is_default": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name",
+                                                                    "is_default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "pipeline": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "is_default": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name",
+                                                                "is_default"
+                                                            ]
+                                                        },
+                                                        "stages": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "stage_id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "stage_name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "stage_code": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "stage_position": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "is_terminal": {
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "is_rejection": {
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "color": {
+                                                                        "type": [
+                                                                            "string",
+                                                                            "null"
+                                                                        ]
+                                                                    },
+                                                                    "active_applications_count": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "total_entered_count": {
+                                                                        "type": "integer"
+                                                                    },
+                                                                    "avg_days_in_stage": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "conversion_rate_pct": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "stage_id",
+                                                                    "stage_name",
+                                                                    "stage_code",
+                                                                    "stage_position",
+                                                                    "is_terminal",
+                                                                    "is_rejection",
+                                                                    "color",
+                                                                    "active_applications_count",
+                                                                    "total_entered_count",
+                                                                    "avg_days_in_stage",
+                                                                    "conversion_rate_pct"
+                                                                ]
+                                                            }
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "pipelines",
+                                                        "pipeline",
+                                                        "stages"
+                                                    ]
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "pipelines": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "is_default": {
+                                                                        "type": "boolean"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name",
+                                                                    "is_default"
+                                                                ]
+                                                            }
+                                                        },
+                                                        "pipeline": {
+                                                            "type": "null"
+                                                        },
+                                                        "stages": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "minItems": 0,
+                                                            "maxItems": 0
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "pipelines",
+                                                        "pipeline",
+                                                        "stages"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/reports/demand-fill-rate": {
+            "get": {
+                "operationId": "v1.reports.demand-fill-rate",
+                "tags": [
+                    "Report"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "draft",
+                                "open",
+                                "on_hold",
+                                "filled",
+                                "closed",
+                                "cancelled",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "destination_country",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 80
+                        }
+                    },
+                    {
+                        "name": "employer_id",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "summary": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "demands_count": {
+                                                            "type": "integer"
+                                                        },
+                                                        "total_quantity": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "filled_quantity": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "overall_fill_rate_pct": {
+                                                            "type": "string"
+                                                        },
+                                                        "active_applications_count": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "demands_count",
+                                                        "total_quantity",
+                                                        "filled_quantity",
+                                                        "overall_fill_rate_pct",
+                                                        "active_applications_count"
+                                                    ]
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "demand_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "demand_code": {
+                                                                "type": "string"
+                                                            },
+                                                            "demand_title": {
+                                                                "type": "string"
+                                                            },
+                                                            "employer_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "employer_name": {
+                                                                "type": "string"
+                                                            },
+                                                            "destination_country": {
+                                                                "type": "string"
+                                                            },
+                                                            "status": {
+                                                                "type": "string"
+                                                            },
+                                                            "deadline": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "positions_count": {
+                                                                "type": "integer"
+                                                            },
+                                                            "total_quantity": {
+                                                                "type": "integer"
+                                                            },
+                                                            "filled_quantity": {
+                                                                "type": "integer"
+                                                            },
+                                                            "active_applications_count": {
+                                                                "type": "integer"
+                                                            },
+                                                            "fill_rate_pct": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "demand_id",
+                                                            "demand_code",
+                                                            "demand_title",
+                                                            "employer_id",
+                                                            "employer_name",
+                                                            "destination_country",
+                                                            "status",
+                                                            "deadline",
+                                                            "positions_count",
+                                                            "total_quantity",
+                                                            "filled_quantity",
+                                                            "active_applications_count",
+                                                            "fill_rate_pct"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "summary",
+                                                "items"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/reports/document-expiry": {
+            "get": {
+                "operationId": "v1.reports.document-expiry",
+                "tags": [
+                    "Report"
+                ],
+                "parameters": [
+                    {
+                        "name": "bucket",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "expired",
+                                "0_7_days",
+                                "8_30_days",
+                                "31_60_days",
+                                "valid",
+                                "no_expiry",
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "document_type",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "enum": [
+                                "passport",
+                                "national_id",
+                                "photo",
+                                "gamca_medical",
+                                "police_clearance",
+                                "visa",
+                                "training_certificate",
+                                "bmet_card",
+                                "flight_ticket",
+                                "cv",
+                                "other",
+                                null
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "summary": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "expired": {
+                                                            "type": "integer"
+                                                        },
+                                                        "expiring_7_days": {
+                                                            "type": "integer"
+                                                        },
+                                                        "expiring_30_days": {
+                                                            "type": "integer"
+                                                        },
+                                                        "expiring_60_days": {
+                                                            "type": "integer"
+                                                        },
+                                                        "valid": {
+                                                            "type": "integer"
+                                                        },
+                                                        "no_expiry": {
+                                                            "type": "integer"
+                                                        },
+                                                        "total": {
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "expired",
+                                                        "expiring_7_days",
+                                                        "expiring_30_days",
+                                                        "expiring_60_days",
+                                                        "valid",
+                                                        "no_expiry",
+                                                        "total"
+                                                    ]
+                                                },
+                                                "by_type": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "document_type": {
+                                                                "type": "string"
+                                                            },
+                                                            "expired": {
+                                                                "type": "integer"
+                                                            },
+                                                            "expiring_30_days": {
+                                                                "type": "integer"
+                                                            },
+                                                            "total": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "document_type",
+                                                            "expired",
+                                                            "expiring_30_days",
+                                                            "total"
+                                                        ]
+                                                    }
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "document_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "candidate_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "candidate_code": {
+                                                                "type": "string"
+                                                            },
+                                                            "candidate_name": {
+                                                                "type": "string"
+                                                            },
+                                                            "document_type": {
+                                                                "type": "string"
+                                                            },
+                                                            "verification_status": {
+                                                                "type": "string"
+                                                            },
+                                                            "expires_at": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "days_remaining": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "expiry_bucket": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "document_id",
+                                                            "candidate_id",
+                                                            "candidate_code",
+                                                            "candidate_name",
+                                                            "document_type",
+                                                            "verification_status",
+                                                            "expires_at",
+                                                            "days_remaining",
+                                                            "expiry_bucket"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "summary",
+                                                "by_type",
+                                                "items"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/reports/recruiter-performance": {
+            "get": {
+                "operationId": "v1.reports.recruiter-performance",
+                "tags": [
+                    "Report"
+                ],
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "schema": {
+                            "type": [
+                                "string",
+                                "null"
+                            ],
+                            "maxLength": 120
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "totals": {
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "candidates_added": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "applications_created": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "transitions_performed": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "deployments_count": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "open_tasks_count": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        },
+                                                        "completed_tasks_count": {
+                                                            "type": "integer",
+                                                            "const": 0
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "candidates_added",
+                                                        "applications_created",
+                                                        "transitions_performed",
+                                                        "deployments_count",
+                                                        "open_tasks_count",
+                                                        "completed_tasks_count"
+                                                    ]
+                                                },
+                                                "items": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "user_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "user_name": {
+                                                                "type": "string"
+                                                            },
+                                                            "user_email": {
+                                                                "type": "string"
+                                                            },
+                                                            "candidates_added": {
+                                                                "type": "integer"
+                                                            },
+                                                            "applications_created": {
+                                                                "type": "integer"
+                                                            },
+                                                            "transitions_performed": {
+                                                                "type": "integer"
+                                                            },
+                                                            "deployments_count": {
+                                                                "type": "integer"
+                                                            },
+                                                            "open_tasks_count": {
+                                                                "type": "integer"
+                                                            },
+                                                            "completed_tasks_count": {
+                                                                "type": "integer"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "user_id",
+                                                            "user_name",
+                                                            "user_email",
+                                                            "candidates_added",
+                                                            "applications_created",
+                                                            "transitions_performed",
+                                                            "deployments_count",
+                                                            "open_tasks_count",
+                                                            "completed_tasks_count"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "totals",
+                                                "items"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/v1/sub-agents": {
             "get": {
                 "operationId": "v1.sub-agents.index",

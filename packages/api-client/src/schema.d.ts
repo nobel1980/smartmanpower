@@ -628,6 +628,70 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/reports/pipeline-funnel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.reports.pipeline-funnel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/demand-fill-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.reports.demand-fill-rate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/document-expiry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.reports.document-expiry"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/reports/recruiter-performance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.reports.recruiter-performance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/sub-agents": {
         parameters: {
             query?: never;
@@ -3534,6 +3598,220 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.reports.pipeline-funnel": {
+        parameters: {
+            query?: {
+                pipeline_definition_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            pipelines: {
+                                id: string;
+                                name: string;
+                                is_default: boolean;
+                            }[];
+                            pipeline: {
+                                id: string;
+                                name: string;
+                                is_default: boolean;
+                            };
+                            stages: {
+                                stage_id: string;
+                                stage_name: string;
+                                stage_code: string;
+                                stage_position: number;
+                                is_terminal: boolean;
+                                is_rejection: boolean;
+                                color: string | null;
+                                active_applications_count: number;
+                                total_entered_count: number;
+                                avg_days_in_stage: string;
+                                conversion_rate_pct: string;
+                            }[];
+                        } | {
+                            pipelines: {
+                                id: string;
+                                name: string;
+                                is_default: boolean;
+                            }[];
+                            pipeline: null;
+                            stages: string[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.reports.demand-fill-rate": {
+        parameters: {
+            query?: {
+                status?: "draft" | "open" | "on_hold" | "filled" | "closed" | "cancelled" | null;
+                destination_country?: string | null;
+                employer_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            summary: {
+                                demands_count: number;
+                                /** @constant */
+                                total_quantity: 0;
+                                /** @constant */
+                                filled_quantity: 0;
+                                overall_fill_rate_pct: string;
+                                /** @constant */
+                                active_applications_count: 0;
+                            };
+                            items: {
+                                demand_id: string;
+                                demand_code: string;
+                                demand_title: string;
+                                employer_id: string;
+                                employer_name: string;
+                                destination_country: string;
+                                status: string;
+                                deadline: string | null;
+                                positions_count: number;
+                                total_quantity: number;
+                                filled_quantity: number;
+                                active_applications_count: number;
+                                fill_rate_pct: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.reports.document-expiry": {
+        parameters: {
+            query?: {
+                bucket?: "expired" | "0_7_days" | "8_30_days" | "31_60_days" | "valid" | "no_expiry" | null;
+                document_type?: "passport" | "national_id" | "photo" | "gamca_medical" | "police_clearance" | "visa" | "training_certificate" | "bmet_card" | "flight_ticket" | "cv" | "other" | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            summary: {
+                                expired: number;
+                                expiring_7_days: number;
+                                expiring_30_days: number;
+                                expiring_60_days: number;
+                                valid: number;
+                                no_expiry: number;
+                                total: number;
+                            };
+                            by_type: {
+                                document_type: string;
+                                expired: number;
+                                expiring_30_days: number;
+                                total: number;
+                            }[];
+                            items: {
+                                document_id: string;
+                                candidate_id: string;
+                                candidate_code: string;
+                                candidate_name: string;
+                                document_type: string;
+                                verification_status: string;
+                                expires_at: string | null;
+                                days_remaining: number | null;
+                                expiry_bucket: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.reports.recruiter-performance": {
+        parameters: {
+            query?: {
+                search?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            totals: {
+                                /** @constant */
+                                candidates_added: 0;
+                                /** @constant */
+                                applications_created: 0;
+                                /** @constant */
+                                transitions_performed: 0;
+                                /** @constant */
+                                deployments_count: 0;
+                                /** @constant */
+                                open_tasks_count: 0;
+                                /** @constant */
+                                completed_tasks_count: 0;
+                            };
+                            items: {
+                                user_id: string;
+                                user_name: string;
+                                user_email: string;
+                                candidates_added: number;
+                                applications_created: number;
+                                transitions_performed: number;
+                                deployments_count: number;
+                                open_tasks_count: number;
+                                completed_tasks_count: number;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.sub-agents.index": {
