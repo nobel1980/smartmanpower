@@ -20,6 +20,8 @@ use App\Domain\Finance\Http\Controllers\JournalEntryController;
 use App\Domain\Finance\Http\Controllers\LedgerReportController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
+use App\Domain\Platform\Http\Controllers\PlatformBillingController;
+use App\Domain\Platform\Http\Controllers\TenantBillingController;
 use App\Domain\Platform\Http\Controllers\TenantController;
 use App\Domain\Processing\Http\Controllers\ProcessingTaskController;
 use App\Domain\Processing\Http\Controllers\ProcessingTransitionRuleController;
@@ -65,6 +67,21 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::patch('/tenants/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
             Route::put('/tenants/{tenant}/feature-flags', [TenantController::class, 'setFeatureFlag'])
                 ->name('tenants.feature-flags.set');
+
+            Route::patch('/tenants/{tenant}/subscription', [PlatformBillingController::class, 'updateSubscription'])
+                ->name('tenants.subscription.update');
+            Route::put('/tenants/{tenant}/quota-policies', [PlatformBillingController::class, 'upsertQuotaPolicy'])
+                ->name('tenants.quota-policies.upsert');
+
+            Route::get('/usage', [PlatformBillingController::class, 'usageIndex'])->name('usage.index');
+            Route::post('/usage/record', [PlatformBillingController::class, 'recordUsage'])->name('usage.record');
+
+            Route::get('/invoices', [PlatformBillingController::class, 'invoicesIndex'])->name('invoices.index');
+            Route::post('/invoices/generate', [PlatformBillingController::class, 'generateInvoice'])->name('invoices.generate');
+            Route::get('/invoices/{invoice}', [PlatformBillingController::class, 'showInvoice'])->name('invoices.show');
+            Route::post('/invoices/{invoice}/issue', [PlatformBillingController::class, 'issueInvoice'])->name('invoices.issue');
+            Route::post('/invoices/{invoice}/pay', [PlatformBillingController::class, 'payInvoice'])->name('invoices.pay');
+            Route::post('/invoices/{invoice}/void', [PlatformBillingController::class, 'voidInvoice'])->name('invoices.void');
         });
     });
 
@@ -205,5 +222,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('/payouts', [CommissionPayoutController::class, 'index'])->name('payouts.index');
             Route::post('/payouts', [CommissionPayoutController::class, 'store'])->name('payouts.store');
         });
+
+        Route::get('/billing/summary', [TenantBillingController::class, 'summary'])->name('billing.summary');
     });
 });

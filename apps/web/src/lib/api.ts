@@ -880,6 +880,89 @@ export interface CommissionPayoutItemData {
   created_at: string | null;
 }
 
+export interface PlatformInvoiceLineItem {
+  id: string;
+  line_no: number;
+  line_type: "subscription" | "usage_overage" | "credit" | "adjustment";
+  meter_key: string | null;
+  description: string;
+  quantity: string;
+  unit_price: string;
+  amount: string;
+}
+
+export interface PlatformInvoiceItem {
+  id: string;
+  invoice_no: string;
+  tenant_id: string;
+  tenant?: { id: string; name: string; slug: string } | null;
+  subscription_id: string;
+  billing_period_start: string;
+  billing_period_end: string;
+  currency: string;
+  subtotal_amount: string;
+  tax_amount: string;
+  total_amount: string;
+  paid_amount: string;
+  status: "draft" | "issued" | "paid" | "past_due" | "void";
+  due_date: string;
+  issued_at: string | null;
+  paid_at: string | null;
+  payment_method: string | null;
+  payment_reference: string | null;
+  notes: string | null;
+  lines?: PlatformInvoiceLineItem[];
+  created_at: string | null;
+}
+
+export interface UsageMeterSummaryItem {
+  meter_key: string;
+  label: string;
+  feature_key: string;
+  period_month: string;
+  enabled: boolean;
+  used_units: number;
+  quota_limit: number | null;
+  overage_units: number;
+  hard_cap: boolean;
+  overage_unit_price: string;
+  currency: string;
+  warn_threshold_pct: number;
+  utilization_pct: number;
+  warning_reached: boolean;
+}
+
+export interface PlatformUsagePayload {
+  period_month: string;
+  tenants: Array<{
+    tenant_id: string;
+    tenant_name: string;
+    tenant_slug: string;
+    tenant_status: string;
+    plan_name: string | null;
+    meters: UsageMeterSummaryItem[];
+  }>;
+}
+
+export interface TenantBillingSummaryPayload {
+  period_month: string;
+  subscription: {
+    id: string;
+    status: string;
+    starts_at: string;
+    ends_at: string | null;
+    plan: {
+      id: string;
+      code: string;
+      name: string;
+      monthly_price: string;
+      currency: string;
+    } | null;
+  } | null;
+  meters: UsageMeterSummaryItem[];
+  invoices: PlatformInvoiceItem[];
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,
