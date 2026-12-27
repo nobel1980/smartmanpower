@@ -5,15 +5,19 @@ namespace App\Providers;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
+use App\Domain\Recruitment\Models\Application;
 use App\Domain\Recruitment\Models\Candidate;
 use App\Domain\Recruitment\Models\CandidateDocument;
 use App\Domain\Recruitment\Models\Demand;
 use App\Domain\Recruitment\Models\Employer;
+use App\Domain\Recruitment\Models\PipelineDefinition;
 use App\Domain\Recruitment\Models\SubAgent;
+use App\Domain\Recruitment\Policies\ApplicationPolicy;
 use App\Domain\Recruitment\Policies\CandidateDocumentPolicy;
 use App\Domain\Recruitment\Policies\CandidatePolicy;
 use App\Domain\Recruitment\Policies\DemandPolicy;
 use App\Domain\Recruitment\Policies\EmployerPolicy;
+use App\Domain\Recruitment\Policies\PipelineDefinitionPolicy;
 use App\Domain\Recruitment\Policies\SubAgentPolicy;
 use App\Support\Audit\AuditLog;
 use App\Support\Crypto\BlindIndexer;
@@ -66,6 +70,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(CandidateDocument::class, CandidateDocumentPolicy::class);
         Gate::policy(Employer::class, EmployerPolicy::class);
         Gate::policy(Demand::class, DemandPolicy::class);
+        Gate::policy(PipelineDefinition::class, PipelineDefinitionPolicy::class);
+        Gate::policy(Application::class, ApplicationPolicy::class);
         Gate::policy(SubAgent::class, SubAgentPolicy::class);
     }
 }

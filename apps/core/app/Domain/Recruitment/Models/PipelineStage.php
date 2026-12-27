@@ -7,6 +7,7 @@ use App\Support\Tenancy\BelongsToTenant;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Ordered stage belonging to a tenant's pipeline definition (FORCE RLS).
@@ -18,6 +19,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $code
  * @property int $position
  * @property bool $is_terminal
+ * @property string|null $color
+ * @property bool $is_rejection
  */
 class PipelineStage extends Model
 {
@@ -31,6 +34,8 @@ class PipelineStage extends Model
         'code',
         'position',
         'is_terminal',
+        'color',
+        'is_rejection',
     ];
 
     /**
@@ -41,6 +46,7 @@ class PipelineStage extends Model
         return [
             'position' => 'integer',
             'is_terminal' => 'boolean',
+            'is_rejection' => 'boolean',
         ];
     }
 
@@ -50,5 +56,21 @@ class PipelineStage extends Model
     public function definition(): BelongsTo
     {
         return $this->belongsTo(PipelineDefinition::class, 'pipeline_definition_id');
+    }
+
+    /**
+     * @return HasMany<StageTransition, $this>
+     */
+    public function outgoingTransitions(): HasMany
+    {
+        return $this->hasMany(StageTransition::class, 'from_stage_id');
+    }
+
+    /**
+     * @return HasMany<Application, $this>
+     */
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class, 'current_stage_id');
     }
 }

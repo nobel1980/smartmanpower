@@ -11,10 +11,12 @@ use App\Domain\Agency\Http\Controllers\BranchController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
+use App\Domain\Recruitment\Http\Controllers\ApplicationController;
 use App\Domain\Recruitment\Http\Controllers\CandidateController;
 use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
 use App\Domain\Recruitment\Http\Controllers\DemandController;
 use App\Domain\Recruitment\Http\Controllers\EmployerController;
+use App\Domain\Recruitment\Http\Controllers\PipelineController;
 use App\Domain\Recruitment\Http\Controllers\SubAgentController;
 use Illuminate\Support\Facades\Route;
 
@@ -111,5 +113,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('demands.letter.finalize');
         Route::get('/demands/{demand}/letter/download', [DemandController::class, 'downloadLetter'])
             ->name('demands.letter.download');
+
+        Route::apiResource('pipelines', PipelineController::class)->only(['index', 'show', 'store', 'update']);
+        Route::apiResource('applications', ApplicationController::class)->only(['index', 'show', 'store', 'destroy']);
+        Route::post('/applications/{application}/transition', [ApplicationController::class, 'transition'])
+            ->name('applications.transition');
+        Route::patch('/applications/{application}/tasks/{task}', [ApplicationController::class, 'updateTask'])
+            ->name('applications.tasks.update');
     });
 });

@@ -231,6 +231,53 @@ erDiagram
 | code | varchar(64) | UNIQUE(`tenant_id`, `pipeline_definition_id`, `code`) |
 | position | smallint | unsigned |
 | is_terminal | boolean | default `false` |
+| color | varchar(24) | nullable |
+| is_rejection | boolean | default `false` |
+| created_at / updated_at | timestamp | |
+
+### stage_transitions (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| pipeline_definition_id / from_stage_id / to_stage_id | uuid | composite FKs (`CASCADE`), UNIQUE edge per pipeline |
+| required_fields / required_documents / allowed_roles / auto_tasks | jsonb | default `[]` |
+| require_verified_documents / requires_note / is_active | boolean | |
+| created_at / updated_at | timestamp | |
+
+### applications (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| application_code | varchar(32) | UNIQUE(`tenant_id`, `application_code`) |
+| candidate_id / demand_id / demand_position_id / pipeline_definition_id / current_stage_id | uuid | composite tenant-safe FKs; partial UNIQUE (`tenant_id`, `candidate_id`, `demand_position_id`) WHERE `deleted_at IS NULL` |
+| branch_id / assigned_to / created_by | uuid | nullable, composite tenant-safe FKs |
+| stage_entered_at | timestamp | NOT NULL |
+| notes | text | nullable |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### application_stage_history (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| application_id | uuid | composite FK -> `applications` (CASCADE) |
+| from_stage_id / to_stage_id / moved_by | uuid | composite tenant-safe FKs (`from_stage_id` nullable on intake) |
+| transition_id | uuid | nullable snapshot UUID |
+| note / auto_tasks_created | text / jsonb | |
+| moved_at | timestamp | NOT NULL |
+| created_at / updated_at | timestamp | |
+
+### application_tasks (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| application_id / stage_id / created_by | uuid | composite tenant-safe FKs |
+| title / category / assigned_role | varchar | |
+| status | varchar(24) | `open`, `completed`, `cancelled` |
+| due_at / completed_at | timestamp | nullable |
 | created_at / updated_at | timestamp | |
 
 ### sub_agents (tenant-scoped, FORCE RLS)

@@ -169,7 +169,7 @@ it('onboards an agency atomically with subscription, roles, HQ branch, default p
         expect(Branch::query()->where('code', 'DHK-G')->exists())->toBeTrue();
         $pipeline = PipelineDefinition::query()->where('is_default', true)->first();
         expect($pipeline)->not->toBeNull()
-            ->and(PipelineStage::query()->where('pipeline_definition_id', $pipeline?->id)->count())->toBe(9);
+            ->and(PipelineStage::query()->where('pipeline_definition_id', $pipeline?->id)->count())->toBe(10);
     });
 
     // Newly onboarded Agency Admin can immediately sign in on their subdomain and see features.
@@ -245,7 +245,7 @@ it('isolates pipeline_definitions and pipeline_stages across tenants via raw SQL
     expect($leakCheck['foreign_defs'])->toBeEmpty()
         ->and($leakCheck['foreign_stages'])->toBeEmpty()
         ->and($leakCheck['own_defs'])->toBe(1)
-        ->and($leakCheck['own_stages'])->toBe(9);
+        ->and($leakCheck['own_stages'])->toBe(10);
 
     // Unset context fails closed.
     expect(DB::connection('pgsql')->select('SELECT id FROM pipeline_definitions'))->toBeEmpty()

@@ -49,4 +49,20 @@ class PipelineDefinition extends Model
     {
         return $this->hasMany(PipelineStage::class)->orderBy('position');
     }
+
+    /**
+     * @return HasMany<StageTransition, $this>
+     */
+    public function transitions(): HasMany
+    {
+        return $this->hasMany(StageTransition::class);
+    }
+
+    /**
+     * @return HasMany<Application, $this>
+     */
+    public function applications(): HasMany
+    {
+        return $this->hasMany(Application::class);
+    }
 }

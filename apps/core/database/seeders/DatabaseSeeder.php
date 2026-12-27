@@ -12,10 +12,13 @@ use App\Domain\Platform\Models\PlatformUser;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
+use App\Domain\Recruitment\Models\Application;
+use App\Domain\Recruitment\Models\ApplicationStageHistory;
 use App\Domain\Recruitment\Models\Candidate;
 use App\Domain\Recruitment\Models\CandidateDocument;
 use App\Domain\Recruitment\Models\Demand;
 use App\Domain\Recruitment\Models\Employer;
+use App\Domain\Recruitment\Models\PipelineDefinition;
 use App\Domain\Recruitment\Models\SubAgent;
 use App\Domain\Recruitment\Support\DocumentTypeCatalog;
 use App\Models\User;
@@ -309,6 +312,44 @@ class DatabaseSeeder extends Seeder
                                 'overtime_provided' => true,
                                 'deadline' => now()->addDays(45)->toDateString(),
                             ],
+                        ]);
+                    }
+
+                    $electricianPos = $demand->positions()->where('trade', 'Electrician')->first();
+                    $defaultPipeline = PipelineDefinition::query()->where('slug', 'default-overseas')->first();
+                    $initialStage = $defaultPipeline?->stages()->orderBy('position')->first();
+
+                    if (
+                        $seededCandidate !== null
+                        && $electricianPos !== null
+                        && $defaultPipeline !== null
+                        && $initialStage !== null
+                        && ! Application::query()->where('application_code', 'APP-ALPHA-0001')->exists()
+                    ) {
+                        $app = Application::query()->create([
+                            'tenant_id' => $tenant->id,
+                            'application_code' => 'APP-ALPHA-0001',
+                            'candidate_id' => $seededCandidate->id,
+                            'demand_id' => $demand->id,
+                            'demand_position_id' => $electricianPos->id,
+                            'pipeline_definition_id' => $defaultPipeline->id,
+                            'current_stage_id' => $initialStage->id,
+                            'branch_id' => $branch?->id,
+                            'assigned_to' => $admin->id,
+                            'notes' => 'Seeded sample application for pipeline preview.',
+                            'stage_entered_at' => now(),
+                            'created_by' => $admin->id,
+                        ]);
+
+                        ApplicationStageHistory::query()->create([
+                            'tenant_id' => $tenant->id,
+                            'application_id' => $app->id,
+                            'from_stage_id' => null,
+                            'to_stage_id' => $initialStage->id,
+                            'moved_by' => $admin->id,
+                            'note' => 'Initial application intake',
+                            'auto_tasks_created' => [],
+                            'moved_at' => now(),
                         ]);
                     }
                 }

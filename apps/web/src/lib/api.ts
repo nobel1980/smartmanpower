@@ -322,6 +322,126 @@ export interface DemandItem {
   updated_at: string | null;
 }
 
+export interface PipelineStageItem {
+  id: string;
+  name: string;
+  code: string;
+  position: number;
+  is_terminal: boolean;
+  is_rejection: boolean;
+  color: string | null;
+}
+
+export interface StageAutoTaskItem {
+  title: string;
+  category?: string | null;
+  due_days?: number | null;
+  assigned_role?: string | null;
+}
+
+export interface StageTransitionItem {
+  id: string;
+  from_stage_id: string;
+  from_stage_code: string | null;
+  to_stage_id: string;
+  to_stage_code: string | null;
+  required_fields: string[];
+  required_documents: string[];
+  require_verified_documents: boolean;
+  allowed_roles: string[];
+  auto_tasks: StageAutoTaskItem[];
+  requires_note: boolean;
+  is_active: boolean;
+}
+
+export interface PipelineDefinitionItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  slug: string;
+  is_default: boolean;
+  is_active: boolean;
+  stages: PipelineStageItem[];
+  transitions: StageTransitionItem[];
+}
+
+export interface ApplicationTaskItem {
+  id: string;
+  stage_id: string | null;
+  title: string;
+  category: string | null;
+  assigned_role: string | null;
+  status: "open" | "completed" | "cancelled";
+  due_at: string | null;
+  completed_at: string | null;
+}
+
+export interface ApplicationStageHistoryItem {
+  id: string;
+  from_stage_name: string | null;
+  to_stage_name: string | null;
+  moved_by_name: string | null;
+  note: string | null;
+  auto_tasks_created: Array<{ id: string; title: string }>;
+  moved_at: string;
+}
+
+export interface AvailableTransitionItem {
+  id: string;
+  to_stage_id: string;
+  to_stage_name: string | null;
+  to_stage_code: string | null;
+  to_stage_is_rejection: boolean;
+  required_fields: string[];
+  required_documents: string[];
+  require_verified_documents: boolean;
+  allowed_roles: string[];
+  requires_note: boolean;
+}
+
+export interface ApplicationItem {
+  id: string;
+  tenant_id: string;
+  application_code: string;
+  candidate_id: string;
+  demand_id: string;
+  demand_position_id: string;
+  pipeline_definition_id: string;
+  current_stage_id: string;
+  notes: string | null;
+  stage_entered_at: string;
+  open_tasks_count: number;
+  candidate: {
+    id: string;
+    candidate_code: string;
+    full_name: string;
+    primary_trade: string | null;
+    phone: string;
+    passport_no_last4: string | null;
+  } | null;
+  demand: {
+    id: string;
+    demand_code: string;
+    title: string;
+    destination_country: string;
+    employer_name: string | null;
+  } | null;
+  position: {
+    id: string;
+    trade: string;
+    quantity: number;
+    filled_quantity: number;
+    salary_amount: string;
+    salary_currency: string;
+  } | null;
+  current_stage: PipelineStageItem | null;
+  available_transitions: AvailableTransitionItem[];
+  tasks?: ApplicationTaskItem[];
+  stage_history?: ApplicationStageHistoryItem[];
+  created_at: string | null;
+  updated_at: string | null;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,
