@@ -18,3 +18,4 @@
 | OQ-011 | Fiscal year boundaries (Bangladesh July–June vs agency-configurable calendar year) and approval/audit policy for unlocking a locked fiscal period | Finance | Open | |
 | OQ-012 | Failed-visa and medical-unfit refund policy (non-refundable administrative/GAMCA deductions, refund SLA, and multi-tier approval thresholds) | Finance | Open | |
 | OQ-013 | Bangladesh VAT, AIT withholding tax treatment, and invoice formatting on candidate recruitment fees and sub-agent commission payouts | Finance | Open | |
+| OQ-014 | Platform SaaS VAT/Mushak billing rules, online payment gateway choice (SSLCommerz / bKash / Stripe), and `past_due` suspension grace period | Platform | Open | |

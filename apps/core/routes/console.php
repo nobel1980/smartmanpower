@@ -11,3 +11,7 @@ Artisan::command('inspire', function () {
 Schedule::command('documents:send-expiry-reminders')
     ->dailyAt('08:00')
     ->withoutOverlapping();
+
+Schedule::command('platform:generate-invoices')
+    ->monthlyOn(1, '01:00')
+    ->withoutOverlapping();

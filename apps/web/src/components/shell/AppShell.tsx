@@ -7,6 +7,7 @@ import {
   Building2,
   ClipboardCheck,
   ClipboardList,
+  CreditCard,
   FileSearch,
   FileText,
   Kanban,
@@ -68,6 +69,8 @@ function renderIcon(name: NavIconName) {
       return <Building2 className="h-4 w-4 shrink-0" />;
     case "audit":
       return <FileSearch className="h-4 w-4 shrink-0" />;
+    case "billing":
+      return <CreditCard className="h-4 w-4 shrink-0" />;
     case "security":
       return <ShieldCheck className="h-4 w-4 shrink-0" />;
   }

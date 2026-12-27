@@ -211,6 +211,17 @@ erDiagram
 | limit_value | integer | nullable |
 | created_at / updated_at | timestamp | |
 
+### Platform billing & usage metering (platform-level, NOT RLS-scoped — exempt in `rls_coverage.sql`)
+Strictly separated from tenant accounting (`accounts`, `journal_entries`, `journal_lines`).
+
+| Table | Purpose | Key columns & invariants |
+|---|---|---|
+| `platform_invoices` | SaaS billing headers | `invoice_no` UNIQUE, `tenant_id`, `subscription_id`, `billing_period_start/end`, `currency`, `subtotal_amount`/`tax_amount`/`total_amount`/`paid_amount` (`NUMERIC(18,4)`), `status` (`draft`/`issued`/`paid`/`past_due`/`void`), `due_date`, `issued_at`, `paid_at`, `payment_method`, `payment_reference` |
+| `platform_invoice_lines` | Invoice breakdown | `platform_invoice_id`, `line_type` (`subscription`/`usage_overage`/`credit`/`adjustment`), `meter_key`, `quantity`, `unit_price`, `amount`, `line_no` |
+| `usage_meters` | Monthly rollups | UNIQUE(`tenant_id`, `meter_key`, `period_month`), `used_units`, `quota_limit`, `overage_units`, `last_recorded_at` |
+| `usage_events` | Raw idempotent events | `tenant_id`, `meter_key`, `period_month`, `units > 0`, partial UNIQUE(`tenant_id`, `idempotency_key`), `metadata` jsonb |
+| `ai_quota_policies` | Per-tenant caps & pricing | UNIQUE(`tenant_id`, `meter_key`), `monthly_limit`, `hard_cap`, `overage_unit_price NUMERIC(18,4)`, `currency`, `warn_threshold_pct` |
+
 ### pipeline_definitions (tenant-scoped, FORCE RLS)
 | Column | Type | Notes |
 |---|---|---|

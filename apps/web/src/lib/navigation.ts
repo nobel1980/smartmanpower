@@ -11,6 +11,7 @@ export type NavIconName =
   | "reports"
   | "branches"
   | "audit"
+  | "billing"
   | "security";
 
 export interface NavItem {
@@ -29,6 +30,7 @@ export interface NavItem {
     | "reports"
     | "branches"
     | "auditLogs"
+    | "billing"
     | "security";
   icon: NavIconName;
   requiredCapability?: string;
@@ -118,6 +120,13 @@ export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
     labelKey: "auditLogs",
     icon: "audit",
     requiredCapability: "audit_logs.view",
+  },
+  {
+    id: "billing",
+    href: "/settings/billing",
+    labelKey: "billing",
+    icon: "billing",
+    requiredCapability: "settings.view",
   },
   {
     id: "security",

@@ -996,6 +996,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/platform/tenants/{tenant}/subscription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1.platform.tenants.subscription.update"];
+        trace?: never;
+    };
+    "/v1/platform/tenants/{tenant}/quota-policies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.platform.tenants.quota-policies.upsert"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.platform.usage.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/usage/record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.platform.usage.record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.platform.invoices.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.platform.invoices.generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices/{invoice}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.platform.invoices.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices/{invoice}/issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.platform.invoices.issue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices/{invoice}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.platform.invoices.pay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/platform/invoices/{invoice}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.platform.invoices.void"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/processing/tasks": {
         parameters: {
             query?: never;
@@ -1220,6 +1380,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/billing/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.billing.summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/two-factor/enable": {
         parameters: {
             query?: never;
@@ -1303,6 +1479,17 @@ export interface components {
             description: string | null;
             created_at: string | null;
             updated_at: string | null;
+        };
+        /** AiQuotaPolicyResource */
+        AiQuotaPolicyResource: {
+            id: string;
+            tenant_id: string;
+            meter_key: string;
+            monthly_limit: number | null;
+            hard_cap: boolean;
+            overage_unit_price: string;
+            currency: string;
+            warn_threshold_pct: number;
         };
         /** ApplicationResource */
         ApplicationResource: {
@@ -1852,6 +2039,15 @@ export interface components {
             /** Format: email */
             email: string;
         };
+        /** GeneratePlatformInvoiceRequest */
+        GeneratePlatformInvoiceRequest: {
+            /** Format: uuid */
+            tenant_id: string;
+            period_month: string;
+            tax_amount?: string | null;
+            due_days?: number;
+            notes?: string | null;
+        };
         /** JournalEntryResource */
         JournalEntryResource: {
             id: string;
@@ -1941,6 +2137,12 @@ export interface components {
             hq_branch_code?: string | null;
             hq_branch_city?: string | null;
         };
+        /** PayPlatformInvoiceRequest */
+        PayPlatformInvoiceRequest: {
+            payment_method: string;
+            payment_reference?: string | null;
+            notes?: string | null;
+        };
         /** PaymentScheduleItemResource */
         PaymentScheduleItemResource: {
             id: string;
@@ -2009,6 +2211,45 @@ export interface components {
             }[];
             created_at: string | null;
             updated_at: string | null;
+        };
+        /** PlatformInvoiceLineResource */
+        PlatformInvoiceLineResource: {
+            id: string;
+            line_no: number;
+            line_type: string;
+            meter_key: string | null;
+            description: string;
+            quantity: string;
+            unit_price: string;
+            amount: string;
+        };
+        /** PlatformInvoiceResource */
+        PlatformInvoiceResource: {
+            id: string;
+            invoice_no: string;
+            tenant_id: string;
+            tenant?: {
+                id: string;
+                name: string;
+                slug: string;
+            } | null;
+            subscription_id: string;
+            billing_period_start: string;
+            billing_period_end: string;
+            currency: string;
+            subtotal_amount: string;
+            tax_amount: string;
+            total_amount: string;
+            paid_amount: string;
+            status: string;
+            due_date: string;
+            issued_at: string | null;
+            paid_at: string | null;
+            payment_method: string | null;
+            payment_reference: string | null;
+            notes: string | null;
+            lines?: components["schemas"]["PlatformInvoiceLineResource"][];
+            created_at: string | null;
         };
         /** PlatformLoginRequest */
         PlatformLoginRequest: {
@@ -2187,6 +2428,17 @@ export interface components {
             notes: string | null;
             created_at: string | null;
             updated_at: string | null;
+        };
+        /** RecordUsageRequest */
+        RecordUsageRequest: {
+            /** Format: uuid */
+            tenant_id: string;
+            /** @enum {string} */
+            meter_key: "ai.ocr" | "ai.matching" | "whatsapp.messages" | "whatsapp.agent";
+            units: number;
+            period_month?: string | null;
+            idempotency_key?: string | null;
+            metadata?: string[] | null;
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -2833,6 +3085,35 @@ export interface components {
             /** @enum {string} */
             status?: "active" | "suspended";
             plan_code?: string;
+        };
+        /** UpdateTenantSubscriptionRequest */
+        UpdateTenantSubscriptionRequest: {
+            plan_code: string;
+            /** @enum {string} */
+            status: "active" | "trialing" | "past_due" | "canceled";
+            /** Format: date-time */
+            ends_at?: string | null;
+        };
+        /** UpsertQuotaPolicyRequest */
+        UpsertQuotaPolicyRequest: {
+            /** @enum {string} */
+            meter_key: "ai.ocr" | "ai.matching" | "whatsapp.messages" | "whatsapp.agent";
+            monthly_limit?: number | null;
+            hard_cap?: boolean;
+            overage_unit_price?: string | null;
+            currency?: string | null;
+            warn_threshold_pct?: number;
+        };
+        /** UsageMeterResource */
+        UsageMeterResource: {
+            id: string;
+            tenant_id: string;
+            meter_key: string;
+            period_month: string;
+            used_units: number;
+            quota_limit: number | null;
+            overage_units: number;
+            last_recorded_at: string | null;
         };
         /** VerifyCandidateDocumentRequest */
         VerifyCandidateDocumentRequest: {
@@ -5786,6 +6067,304 @@ export interface operations {
             };
         };
     };
+    "v1.platform.tenants.subscription.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tenant ID */
+                tenant: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTenantSubscriptionRequest"];
+            };
+        };
+        responses: {
+            /** @description `TenantResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["TenantResource"];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.tenants.quota-policies.upsert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The tenant ID */
+                tenant: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpsertQuotaPolicyRequest"];
+            };
+        };
+        responses: {
+            /** @description `AiQuotaPolicyResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AiQuotaPolicyResource"];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.usage.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            period_month: string;
+                            tenants: {
+                                tenant_id: string;
+                                tenant_name: string;
+                                tenant_slug: string;
+                                tenant_status: string;
+                                plan_name: string | null;
+                                meters: {
+                                    meter_key: string;
+                                    label: string;
+                                    /** @enum {string} */
+                                    feature_key: "ai.ocr" | "ai.matching" | "whatsapp.inbox" | "whatsapp.agent";
+                                    period_month: string;
+                                    enabled: boolean;
+                                    used_units: number;
+                                    quota_limit: number | null;
+                                    overage_units: unknown;
+                                    hard_cap: boolean;
+                                    overage_unit_price: string;
+                                    currency: string;
+                                    warn_threshold_pct: number;
+                                    utilization_pct: number;
+                                    warning_reached: boolean;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "v1.platform.usage.record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordUsageRequest"];
+            };
+        };
+        responses: {
+            /** @description `UsageMeterResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["UsageMeterResource"];
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.invoices.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `PlatformInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["PlatformInvoiceResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+        };
+    };
+    "v1.platform.invoices.generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GeneratePlatformInvoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description `PlatformInvoiceResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlatformInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.invoices.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invoice ID */
+                invoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PlatformInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlatformInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.platform.invoices.issue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invoice ID */
+                invoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PlatformInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlatformInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.invoices.pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invoice ID */
+                invoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayPlatformInvoiceRequest"];
+            };
+        };
+        responses: {
+            /** @description `PlatformInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlatformInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.platform.invoices.void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The invoice ID */
+                invoice: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `PlatformInvoiceResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["PlatformInvoiceResource"] & Record<string, never>;
+                    };
+                };
+            };
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.processing.tasks.index": {
         parameters: {
             query?: {
@@ -6623,6 +7202,75 @@ export interface operations {
             };
             404: components["responses"]["ModelNotFoundException"];
             422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.billing.summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            period_month: string;
+                            subscription: {
+                                id: string;
+                                status: string;
+                                starts_at: string | null;
+                                ends_at: string | null;
+                                plan: {
+                                    id: string;
+                                    code: string;
+                                    name: string;
+                                    monthly_price: string;
+                                    currency: string;
+                                } | null;
+                            } | null;
+                            meters: {
+                                meter_key: string;
+                                label: string;
+                                /** @enum {string} */
+                                feature_key: "ai.ocr" | "ai.matching" | "whatsapp.inbox" | "whatsapp.agent";
+                                period_month: string;
+                                enabled: boolean;
+                                used_units: number;
+                                quota_limit: number | null;
+                                overage_units: unknown;
+                                hard_cap: boolean;
+                                overage_unit_price: string;
+                                currency: string;
+                                warn_threshold_pct: number;
+                                utilization_pct: number;
+                                warning_reached: boolean;
+                            }[];
+                            invoices: unknown[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "Tenant context required.";
+                    } | {
+                        /** @constant */
+                        message: "Forbidden.";
+                    };
+                };
+            };
         };
     };
     "v1.auth.two-factor.enable": {

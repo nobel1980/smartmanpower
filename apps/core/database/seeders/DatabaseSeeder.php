@@ -15,11 +15,17 @@ use App\Domain\Finance\Models\CandidateReceivable;
 use App\Domain\Finance\Models\CommissionRule;
 use App\Domain\Finance\Models\FiscalPeriod;
 use App\Domain\Finance\Services\LedgerService;
+use App\Domain\Platform\Actions\GeneratePlatformInvoice;
+use App\Domain\Platform\Actions\IssuePlatformInvoice;
 use App\Domain\Platform\Actions\SeedDefaultPlans;
+use App\Domain\Platform\Actions\UpsertQuotaPolicy;
 use App\Domain\Platform\Models\Plan;
+use App\Domain\Platform\Models\PlatformInvoice;
 use App\Domain\Platform\Models\PlatformUser;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
+use App\Domain\Platform\Services\UsageMeteringService;
+use App\Domain\Platform\Support\UsageMeterCatalog;
 use App\Domain\Processing\Actions\SeedDefaultProcessingRules;
 use App\Domain\Processing\Models\ProcessingTask;
 use App\Domain\Processing\Support\ProcessingTaskCatalog;
@@ -508,6 +514,32 @@ class DatabaseSeeder extends Seeder
                     );
                 }
             });
+
+            if ($agency['slug'] === 'alpha') {
+                app(UpsertQuotaPolicy::class)->execute($tenant, [
+                    'meter_key' => UsageMeterCatalog::METER_AI_OCR,
+                    'monthly_limit' => 500,
+                    'hard_cap' => false,
+                    'overage_unit_price' => '5.0000',
+                    'currency' => 'BDT',
+                    'warn_threshold_pct' => 80,
+                ]);
+
+                $currentMonth = now()->format('Y-m');
+                app(UsageMeteringService::class)->record(
+                    tenant: $tenant,
+                    meterKey: UsageMeterCatalog::METER_AI_OCR,
+                    units: 45,
+                    idempotencyKey: "seed-alpha-ai-ocr-{$currentMonth}",
+                    metadata: ['source' => 'seed'],
+                    periodMonth: $currentMonth,
+                );
+
+                $invoice = app(GeneratePlatformInvoice::class)->execute($tenant, $currentMonth);
+                if ($invoice->status === PlatformInvoice::STATUS_DRAFT) {
+                    app(IssuePlatformInvoice::class)->execute($invoice);
+                }
+            }
         }
     }
 }

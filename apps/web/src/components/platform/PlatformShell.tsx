@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Building, CreditCard, LogOut, Menu, X } from "lucide-react";
+import { Building, CreditCard, LogOut, Menu, Receipt, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -49,6 +49,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
   const navLinks = [
     { href: "/platform/tenants", label: tNav("platformTenants"), icon: Building },
     { href: "/platform/plans", label: tNav("platformPlans"), icon: CreditCard },
+    { href: "/platform/billing", label: tNav("platformBilling"), icon: Receipt },
   ];
 
   return (

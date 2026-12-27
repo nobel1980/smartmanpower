@@ -57,9 +57,11 @@
     "reports": "Reports",
     "branches": "Branches",
     "auditLogs": "Audit logs",
+    "billing": "Billing & usage",
     "security": "Security",
     "platformTenants": "Agencies",
     "platformPlans": "Plans",
+    "platformBilling": "Billing & metering",
     "menuToggle": "Toggle navigation"
   },
   "Dashboard": {
@@ -835,5 +837,86 @@
       "source": "Source (optional)",
       "savedSuccess": "Exchange rate saved."
     }
+  },
+  "PlatformBilling": {
+    "title": "Platform billing & usage metering",
+    "subtitle": "Manage agency subscriptions, AI/WhatsApp usage quotas, and SaaS invoices (strictly separate from tenant ledgers).",
+    "tabs": {
+      "invoices": "Invoices",
+      "usage": "Usage & quotas",
+      "subscriptions": "Subscriptions"
+    },
+    "invoices": {
+      "generate": "Generate invoice",
+      "tenant": "Agency",
+      "periodMonth": "Billing month (YYYY-MM)",
+      "invoiceNo": "Invoice #",
+      "period": "Period",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions",
+      "issue": "Issue",
+      "markPaid": "Mark paid",
+      "void": "Void",
+      "paymentMethod": "Payment method",
+      "paymentRef": "Payment reference",
+      "empty": "No platform invoices found.",
+      "generatedSuccess": "Platform invoice generated.",
+      "issuedSuccess": "Platform invoice issued.",
+      "paidSuccess": "Platform invoice marked paid.",
+      "voidedSuccess": "Platform invoice voided.",
+      "statuses": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "paid": "Paid",
+        "past_due": "Past due",
+        "void": "Void"
+      }
+    },
+    "usage": {
+      "monthLabel": "Month",
+      "meter": "Meter",
+      "used": "Used",
+      "limit": "Limit",
+      "unlimited": "Unlimited",
+      "overage": "Overage",
+      "hardCap": "Hard cap",
+      "softCap": "Soft cap (bill overage)",
+      "configure": "Quota policy",
+      "recordUsage": "Record usage",
+      "units": "Units",
+      "overagePrice": "Overage unit price",
+      "warnPct": "Warning threshold (%)",
+      "idempotencyKey": "Idempotency key (optional)",
+      "policySaved": "Quota policy saved.",
+      "usageRecorded": "Metered usage recorded.",
+      "disabledByPlan": "Disabled by plan"
+    },
+    "subs": {
+      "plan": "Plan",
+      "status": "Subscription status",
+      "update": "Update subscription",
+      "updatedSuccess": "Subscription updated.",
+      "statuses": {
+        "active": "Active",
+        "trialing": "Trialing",
+        "past_due": "Past due",
+        "canceled": "Canceled"
+      }
+    }
+  },
+  "AgencyBilling": {
+    "title": "Plan, usage & invoices",
+    "subtitle": "Read-only overview of your active subscription, monthly AI/WhatsApp quotas, and platform invoices.",
+    "noPermission": "You do not have permission to view billing information.",
+    "activePlan": "Active subscription",
+    "monthlyFee": "Monthly fee",
+    "usageTitle": "Monthly usage & quotas",
+    "invoicesTitle": "Platform invoices",
+    "emptyInvoices": "No issued platform invoices yet.",
+    "usedOf": "{used} / {limit}",
+    "unlimited": "Unlimited",
+    "overageLabel": "{count} overage",
+    "disabled": "Not included in plan"
   }
 }

@@ -6,7 +6,11 @@ DECLARE
   -- (accessed only via the platform-admin guard). Keep this list short and reviewed.
   exempt  text[] := ARRAY[
     'public.subscriptions',
-    'public.feature_flags'
+    'public.feature_flags',
+    'public.platform_invoices',
+    'public.usage_meters',
+    'public.usage_events',
+    'public.ai_quota_policies'
   ]::text[];
   missing text;
 BEGIN

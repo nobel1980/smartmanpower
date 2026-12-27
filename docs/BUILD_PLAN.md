@@ -9,7 +9,7 @@ Work in vertical slices. Always start a session with:
 | M0 Repo and environment | 1 | ☑ (see ADR 0003) |
 | M1 Tenancy, auth, RBAC, audit | 2–5 | ☑ |
 | M2 Core recruitment ERP | 6–14 | ☑ |
-| M3 Processing and finance (→ pilot release) | 15–24 | ☐ |
+| M3 Processing and finance (→ pilot release) | 15–24 | ☑ |
 | M4 AI Phase 1: extraction and CV parsing | 25–30 | ☐ |
 | M5 AI Phase 2: matching and WhatsApp | 31–38 | ☐ |
 | M6 Hardening and mobile | 39+ | ☐ |

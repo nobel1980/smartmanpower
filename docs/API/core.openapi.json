@@ -6715,6 +6715,638 @@
                 }
             }
         },
+        "/v1/platform/tenants/{tenant}/subscription": {
+            "patch": {
+                "operationId": "v1.platform.tenants.subscription.update",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "required": true,
+                        "description": "The tenant ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateTenantSubscriptionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`TenantResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/TenantResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/tenants/{tenant}/quota-policies": {
+            "put": {
+                "operationId": "v1.platform.tenants.quota-policies.upsert",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "tenant",
+                        "in": "path",
+                        "required": true,
+                        "description": "The tenant ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpsertQuotaPolicyRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`AiQuotaPolicyResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/AiQuotaPolicyResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/usage": {
+            "get": {
+                "operationId": "v1.platform.usage.index",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "period_month": {
+                                                    "type": "string"
+                                                },
+                                                "tenants": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "tenant_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "tenant_name": {
+                                                                "type": "string"
+                                                            },
+                                                            "tenant_slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "tenant_status": {
+                                                                "type": "string"
+                                                            },
+                                                            "plan_name": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "meters": {
+                                                                "type": "array",
+                                                                "items": {
+                                                                    "type": "object",
+                                                                    "properties": {
+                                                                        "meter_key": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "label": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "feature_key": {
+                                                                            "type": "string",
+                                                                            "enum": [
+                                                                                "ai.ocr",
+                                                                                "ai.matching",
+                                                                                "whatsapp.inbox",
+                                                                                "whatsapp.agent"
+                                                                            ]
+                                                                        },
+                                                                        "period_month": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "enabled": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "used_units": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "quota_limit": {
+                                                                            "type": [
+                                                                                "integer",
+                                                                                "null"
+                                                                            ]
+                                                                        },
+                                                                        "overage_units": {},
+                                                                        "hard_cap": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "overage_unit_price": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "currency": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "warn_threshold_pct": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "utilization_pct": {
+                                                                            "type": "integer"
+                                                                        },
+                                                                        "warning_reached": {
+                                                                            "type": "boolean"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "meter_key",
+                                                                        "label",
+                                                                        "feature_key",
+                                                                        "period_month",
+                                                                        "enabled",
+                                                                        "used_units",
+                                                                        "quota_limit",
+                                                                        "overage_units",
+                                                                        "hard_cap",
+                                                                        "overage_unit_price",
+                                                                        "currency",
+                                                                        "warn_threshold_pct",
+                                                                        "utilization_pct",
+                                                                        "warning_reached"
+                                                                    ]
+                                                                }
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "tenant_id",
+                                                            "tenant_name",
+                                                            "tenant_slug",
+                                                            "tenant_status",
+                                                            "plan_name",
+                                                            "meters"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "period_month",
+                                                "tenants"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/platform/usage/record": {
+            "post": {
+                "operationId": "v1.platform.usage.record",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RecordUsageRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`UsageMeterResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/UsageMeterResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices": {
+            "get": {
+                "operationId": "v1.platform.invoices.index",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "tenant",
+                                                            "lines"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices/generate": {
+            "post": {
+                "operationId": "v1.platform.invoices.generate",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/GeneratePlatformInvoiceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "tenant",
+                                                        "lines"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices/{invoice}": {
+            "get": {
+                "operationId": "v1.platform.invoices.show",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "invoice",
+                        "in": "path",
+                        "required": true,
+                        "description": "The invoice ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "tenant",
+                                                        "lines"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices/{invoice}/issue": {
+            "post": {
+                "operationId": "v1.platform.invoices.issue",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "invoice",
+                        "in": "path",
+                        "required": true,
+                        "description": "The invoice ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "tenant",
+                                                        "lines"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices/{invoice}/pay": {
+            "post": {
+                "operationId": "v1.platform.invoices.pay",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "invoice",
+                        "in": "path",
+                        "required": true,
+                        "description": "The invoice ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PayPlatformInvoiceRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "tenant",
+                                                        "lines"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/v1/platform/invoices/{invoice}/void": {
+            "post": {
+                "operationId": "v1.platform.invoices.void",
+                "tags": [
+                    "PlatformBilling"
+                ],
+                "parameters": [
+                    {
+                        "name": "invoice",
+                        "in": "path",
+                        "required": true,
+                        "description": "The invoice ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`PlatformInvoiceResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/PlatformInvoiceResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "tenant",
+                                                        "lines"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
         "/v1/processing/tasks": {
             "get": {
                 "operationId": "v1.processing.tasks.index",
@@ -9033,6 +9665,223 @@
                 }
             }
         },
+        "/v1/billing/summary": {
+            "get": {
+                "operationId": "v1.billing.summary",
+                "tags": [
+                    "TenantBilling"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "object",
+                                            "properties": {
+                                                "period_month": {
+                                                    "type": "string"
+                                                },
+                                                "subscription": {
+                                                    "type": [
+                                                        "object",
+                                                        "null"
+                                                    ],
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "string"
+                                                        },
+                                                        "status": {
+                                                            "type": "string"
+                                                        },
+                                                        "starts_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "ends_at": {
+                                                            "type": [
+                                                                "string",
+                                                                "null"
+                                                            ]
+                                                        },
+                                                        "plan": {
+                                                            "type": [
+                                                                "object",
+                                                                "null"
+                                                            ],
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "code": {
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "monthly_price": {
+                                                                    "type": "string"
+                                                                },
+                                                                "currency": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "code",
+                                                                "name",
+                                                                "monthly_price",
+                                                                "currency"
+                                                            ]
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "status",
+                                                        "starts_at",
+                                                        "ends_at",
+                                                        "plan"
+                                                    ]
+                                                },
+                                                "meters": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "meter_key": {
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "type": "string"
+                                                            },
+                                                            "feature_key": {
+                                                                "type": "string",
+                                                                "enum": [
+                                                                    "ai.ocr",
+                                                                    "ai.matching",
+                                                                    "whatsapp.inbox",
+                                                                    "whatsapp.agent"
+                                                                ]
+                                                            },
+                                                            "period_month": {
+                                                                "type": "string"
+                                                            },
+                                                            "enabled": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "used_units": {
+                                                                "type": "integer"
+                                                            },
+                                                            "quota_limit": {
+                                                                "type": [
+                                                                    "integer",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "overage_units": {},
+                                                            "hard_cap": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "overage_unit_price": {
+                                                                "type": "string"
+                                                            },
+                                                            "currency": {
+                                                                "type": "string"
+                                                            },
+                                                            "warn_threshold_pct": {
+                                                                "type": "integer"
+                                                            },
+                                                            "utilization_pct": {
+                                                                "type": "integer"
+                                                            },
+                                                            "warning_reached": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "meter_key",
+                                                            "label",
+                                                            "feature_key",
+                                                            "period_month",
+                                                            "enabled",
+                                                            "used_units",
+                                                            "quota_limit",
+                                                            "overage_units",
+                                                            "hard_cap",
+                                                            "overage_unit_price",
+                                                            "currency",
+                                                            "warn_threshold_pct",
+                                                            "utilization_pct",
+                                                            "warning_reached"
+                                                        ]
+                                                    }
+                                                },
+                                                "invoices": {
+                                                    "type": "array",
+                                                    "items": {}
+                                                }
+                                            },
+                                            "required": [
+                                                "period_month",
+                                                "subscription",
+                                                "meters",
+                                                "invoices"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "const": "Tenant context required."
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "const": "Forbidden."
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/v1/auth/two-factor/enable": {
             "post": {
                 "operationId": "v1.auth.two-factor.enable",
@@ -9293,6 +10142,49 @@
                     "updated_at"
                 ],
                 "title": "AccountResource"
+            },
+            "AiQuotaPolicyResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "meter_key": {
+                        "type": "string"
+                    },
+                    "monthly_limit": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "hard_cap": {
+                        "type": "boolean"
+                    },
+                    "overage_unit_price": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "warn_threshold_pct": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "meter_key",
+                    "monthly_limit",
+                    "hard_cap",
+                    "overage_unit_price",
+                    "currency",
+                    "warn_threshold_pct"
+                ],
+                "title": "AiQuotaPolicyResource"
             },
             "ApplicationResource": {
                 "type": "object",
@@ -11942,6 +12834,43 @@
                 ],
                 "title": "ForgotPasswordRequest"
             },
+            "GeneratePlatformInvoiceRequest": {
+                "type": "object",
+                "properties": {
+                    "tenant_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "period_month": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}$"
+                    },
+                    "tax_amount": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "due_days": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 180
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "tenant_id",
+                    "period_month"
+                ],
+                "title": "GeneratePlatformInvoiceRequest"
+            },
             "JournalEntryResource": {
                 "type": "object",
                 "properties": {
@@ -12346,6 +13275,33 @@
                 ],
                 "title": "OnboardAgencyRequest"
             },
+            "PayPlatformInvoiceRequest": {
+                "type": "object",
+                "properties": {
+                    "payment_method": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "payment_reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "payment_method"
+                ],
+                "title": "PayPlatformInvoiceRequest"
+            },
             "PaymentScheduleItemResource": {
                 "type": "object",
                 "properties": {
@@ -12644,6 +13600,179 @@
                     "updated_at"
                 ],
                 "title": "PlanResource"
+            },
+            "PlatformInvoiceLineResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "line_no": {
+                        "type": "integer"
+                    },
+                    "line_type": {
+                        "type": "string"
+                    },
+                    "meter_key": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "quantity": {
+                        "type": "string"
+                    },
+                    "unit_price": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "line_no",
+                    "line_type",
+                    "meter_key",
+                    "description",
+                    "quantity",
+                    "unit_price",
+                    "amount"
+                ],
+                "title": "PlatformInvoiceLineResource"
+            },
+            "PlatformInvoiceResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "invoice_no": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "tenant": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "slug": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "slug"
+                        ]
+                    },
+                    "subscription_id": {
+                        "type": "string"
+                    },
+                    "billing_period_start": {
+                        "type": "string"
+                    },
+                    "billing_period_end": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "subtotal_amount": {
+                        "type": "string"
+                    },
+                    "tax_amount": {
+                        "type": "string"
+                    },
+                    "total_amount": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "due_date": {
+                        "type": "string"
+                    },
+                    "issued_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "paid_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "payment_method": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "payment_reference": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "lines": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PlatformInvoiceLineResource"
+                        }
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "invoice_no",
+                    "tenant_id",
+                    "subscription_id",
+                    "billing_period_start",
+                    "billing_period_end",
+                    "currency",
+                    "subtotal_amount",
+                    "tax_amount",
+                    "total_amount",
+                    "paid_amount",
+                    "status",
+                    "due_date",
+                    "issued_at",
+                    "paid_at",
+                    "payment_method",
+                    "payment_reference",
+                    "notes",
+                    "created_at"
+                ],
+                "title": "PlatformInvoiceResource"
             },
             "PlatformLoginRequest": {
                 "type": "object",
@@ -13471,6 +14600,58 @@
                     "updated_at"
                 ],
                 "title": "ProcessingTaskResource"
+            },
+            "RecordUsageRequest": {
+                "type": "object",
+                "properties": {
+                    "tenant_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "meter_key": {
+                        "type": "string",
+                        "enum": [
+                            "ai.ocr",
+                            "ai.matching",
+                            "whatsapp.messages",
+                            "whatsapp.agent"
+                        ]
+                    },
+                    "units": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000000
+                    },
+                    "period_month": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d{4}-\\d{2}$"
+                    },
+                    "idempotency_key": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "metadata": {
+                        "type": [
+                            "array",
+                            "null"
+                        ],
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "required": [
+                    "tenant_id",
+                    "meter_key",
+                    "units"
+                ],
+                "title": "RecordUsageRequest"
             },
             "ResetPasswordRequest": {
                 "type": "object",
@@ -16475,6 +17656,131 @@
                     }
                 },
                 "title": "UpdateTenantRequest"
+            },
+            "UpdateTenantSubscriptionRequest": {
+                "type": "object",
+                "properties": {
+                    "plan_code": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "active",
+                            "trialing",
+                            "past_due",
+                            "canceled"
+                        ]
+                    },
+                    "ends_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "date-time"
+                    }
+                },
+                "required": [
+                    "plan_code",
+                    "status"
+                ],
+                "title": "UpdateTenantSubscriptionRequest"
+            },
+            "UpsertQuotaPolicyRequest": {
+                "type": "object",
+                "properties": {
+                    "meter_key": {
+                        "type": "string",
+                        "enum": [
+                            "ai.ocr",
+                            "ai.matching",
+                            "whatsapp.messages",
+                            "whatsapp.agent"
+                        ]
+                    },
+                    "monthly_limit": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "minimum": 0
+                    },
+                    "hard_cap": {
+                        "type": "boolean"
+                    },
+                    "overage_unit_price": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "currency": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "warn_threshold_pct": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                    }
+                },
+                "required": [
+                    "meter_key"
+                ],
+                "title": "UpsertQuotaPolicyRequest"
+            },
+            "UsageMeterResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "meter_key": {
+                        "type": "string"
+                    },
+                    "period_month": {
+                        "type": "string"
+                    },
+                    "used_units": {
+                        "type": "integer"
+                    },
+                    "quota_limit": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "overage_units": {
+                        "type": "integer"
+                    },
+                    "last_recorded_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "meter_key",
+                    "period_month",
+                    "used_units",
+                    "quota_limit",
+                    "overage_units",
+                    "last_recorded_at"
+                ],
+                "title": "UsageMeterResource"
             },
             "VerifyCandidateDocumentRequest": {
                 "type": "object",
