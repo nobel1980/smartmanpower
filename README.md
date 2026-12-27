@@ -1,148 +1,235 @@
 # ProbashiAI / SmartManpower
 
-Multi-tenant, AI-native overseas recruitment and travel ERP.
+> **Multi-tenant, AI-native SaaS ERP for overseas recruitment and travel agencies.**
+> Engineered with strict PostgreSQL `FORCE RLS` tenant isolation, field-level PII encryption, signed S3 document management, tamper-evident audit logging, and bilingual (`bn` / `en`) operations.
 
-**Stack:** Laravel 12 (core ERP) · FastAPI (AI) · Next.js 15 (web) · PostgreSQL 16 + pgvector · Redis · PWA first, Flutter later.
+**Stack:** Laravel 12 (core ERP) · FastAPI (internal AI service) · Next.js 15 (web / PWA) · PostgreSQL 16 + pgvector · Redis · MinIO / S3 · Mailpit · Docker Compose
 
-## Architecture & security highlights
+---
 
-- **Strict service boundaries:** Next.js talks only to Laravel (`@smartmanpower/api-client`). FastAPI is internal-only and never writes business tables.
-- **PostgreSQL `FORCE RLS` multi-tenancy:** Shared schema with `tenant_id UUID NOT NULL` and `FORCE ROW LEVEL SECURITY` on every tenant table. Three DB roles isolate privileges: `app_migrator` (owner), `app_runtime` (`NOBYPASSRLS`), and `ai_runtime` (confined to `ai` + `extensions` schemas).
-- **Tamper-evident audit trail:** `audit_logs` is append-only at 3 layers (Eloquent guard, `REVOKE UPDATE/DELETE` from `app_runtime`, and `app.forbid_mutation()` trigger) with automatic credential/PII redaction and `X-Request-Id` correlation.
-- **Feature entitlements:** `Feature::enabled(...)` / `feature:<key>` middleware resolves inactive-tenant fail-closed → per-tenant override → global kill-switch → active plan entitlement.
-- **Typed API contract:** Laravel exports `docs/API/core.openapi.json` via Scramble; `packages/api-client/src/schema.d.ts` is generated via `openapi-typescript` with Sanctum CSRF cookie middleware.
-- **Bilingual UI (`bn` / `en`):** `next-intl` with `Noto Sans Bengali`, enforced `bn`/`en` key parity in Vitest, and tenant branding CSS tokens.
+## System Architecture
 
-## Repository layout
+Laravel is the sole system of record. Next.js communicates exclusively with Laravel via the OpenAPI-generated TypeScript client (`@smartmanpower/api-client`). FastAPI is internal-only, never exposed publicly, and never writes business tables directly.
 
+```mermaid
+flowchart LR
+    Browser["Browser / PWA (bn / en)"] -->|HTTP / Sanctum Cookies| Nginx["nginx Reverse Proxy (:8088)"]
+    Browser -->|Presigned PUT (Short-lived)| S3["MinIO / S3 Object Storage"]
+    Nginx -->|"/api, /sanctum, /up"| Core["Laravel 12 Core API"]
+    Nginx -->|"/app (WebSockets)"| Reverb["Laravel Reverb"]
+    Nginx -->|"/*"| Web["Next.js 15 App Router"]
+    Core -->|"app_runtime (NOBYPASSRLS)"| PG[("PostgreSQL 16 + pgvector\nFORCE RLS")]
+    Core -->|"Queues / Cache / Sessions"| Redis[("Redis 7")]
+    Core -->|"Signed Stream / Scan / Watermark"| S3
+    Core -->|"SMTP"| Mailpit["Mailpit (:8025)"]
+    Horizon["Laravel Horizon Worker"] --> Redis
+    Horizon --> PG
+    Horizon --> S3
+    Core -.->|"Internal JWT (no public ingress)"| AI["FastAPI AI Service"]
+    AI -.->|"ai_runtime (ai schema only)"| PG
 ```
+
+---
+
+## Security & Multi-Tenancy Matrix
+
+| Control | Implementation |
+|---|---|
+| **Tenant isolation (DB)** | Shared schema with `tenant_id UUID NOT NULL`, `ENABLE` + `FORCE ROW LEVEL SECURITY`, composite `(tenant_id, id)` foreign keys, and `SELECT set_config('app.current_tenant', ?, true)` per transaction. Verified by CI guard `infra/postgres/checks/rls_coverage.sql`. |
+| **Least-privilege DB roles** | `app_migrator` (owner, migrations only), `app_runtime` (`NOBYPASSRLS`, runtime default), `ai_runtime` (confined to `ai` + `extensions` schemas; `PUBLIC` revoked from `public`). |
+| **Auth & team-scoped RBAC** | Sanctum stateful SPA cookies, encrypted TOTP 2FA + one-time recovery codes, tenant-scoped password resets, and `spatie/laravel-permission` teams mode with per-tenant cache keys (`Agency Admin`, `Recruiter`, `Processing Officer`, `Accountant`, `Field Agent`). |
+| **Field-level PII protection** | Passport numbers, national IDs, and document numbers use Laravel encrypted casts at rest with tenant-scoped HMAC-SHA256 blind indexes (`BLIND_INDEX_KEY`) for exact-match search and duplicate detection. API lists mask sensitive values to `last4`. |
+| **Document security pipeline** | Direct-to-S3/MinIO presigned `PUT` uploads (`tenants/{tenant_id}/documents/{uuid}`), finalize SHA-256 verification, async `TenantAware` virus-scan hook (`StubVirusScanner` with EICAR quarantine / `ClamAvVirusScanner`), per-role sensitivity access matrix, and traceable image (GD) & PDF (FPDI/FPDF) watermarking on download (`Cache-Control: no-store, private`). |
+| **Tamper-evident audit trail** | `audit_logs` is append-only at 3 layers: Eloquent mutation guard, `REVOKE UPDATE, DELETE` from `app_runtime`, and `app.forbid_mutation()` PostgreSQL trigger — with automatic credential/PII redaction and `X-Request-Id` correlation. |
+| **Feature entitlements** | `Feature::enabled(...)` / `feature:<key>` middleware resolves inactive-tenant fail-closed → per-tenant override → global kill-switch → active plan entitlement. |
+| **Typed API contract** | Laravel exports `docs/API/core.openapi.json` via Scramble; `packages/api-client/src/schema.d.ts` is generated via `openapi-typescript`. |
+| **Bilingual UI (`bn` / `en`)** | `next-intl` with `Noto Sans Bengali`, enforced `bn`/`en` key parity in Vitest, and tenant branding CSS tokens. |
+
+---
+
+## Build Progress
+
+**Milestone 1 complete (M0–M1.5). Milestone 2 in progress (M2.1–M2.2 done).** Next up: **M2.3 — Employers & Demands**.
+
+| Milestone | Status | Deliverables |
+|---|---|---|
+| **M0** Repo & environment | Done | Monorepo scaffold, Docker Compose (11 services), PostgreSQL roles & `extensions` schema isolation, `smartmanpower_test` DB, GitHub Actions CI, ADR 0003 |
+| **M1.1** Tenancy core | Done | `tenants` & `platform_users`, `TenantMigration::enableTenantRls()`, `TenantContext::runAs()`, `BelongsToTenant`, `TenantAware` / `SetTenantForJob`, `branches` vertical slice |
+| **M1.2** Auth & RBAC | Done | Sanctum SPA auth, login/logout, tenant-scoped password reset, encrypted TOTP 2FA + recovery codes, team-scoped Spatie RBAC (5 default roles), `GET /api/v1/me` |
+| **M1.3** Audit log | Done | Append-only `audit_logs` (`FORCE RLS`, `REVOKE UPDATE/DELETE`, `app.forbid_mutation()` trigger), `X-Request-Id`, `AuditLogger`, `AuditRedactor`, `Auditable`, `GET /api/v1/audit-logs` |
+| **M1.4** Platform admin & plans | Done | `EnsurePlatformAdmin` guard, atomic agency onboarding (`OnboardAgency`), plans (`NUMERIC(18,4)` + currency), entitlements, `pipeline_definitions` / `pipeline_stages` foundation, `Feature::enabled(...)` & `feature:<key>` |
+| **M1.5** Web shell | Done | Next.js agency shell, login + TOTP 2FA challenge, capability/feature-filtered sidebar, `bn`/`en` switcher, tenant branding tokens, Platform Admin UI, generated TS API client |
+| **M2.1** Candidates | Done | `sub_agents`, `candidates` (soft deletes, encrypted passport & NID + blind indexes, duplicate check), `candidate_skills`, `candidate_experiences`, CRUD API & Next.js views |
+| **M2.2** Candidate documents | Done | `files`, `candidate_documents`, `notifications` (`FORCE RLS`), presigned S3/MinIO uploads, finalize SHA-256 check, async `ScanUploadedFileJob` (EICAR stub + ClamAV adapter), per-role document sensitivity rules, GD/FPDI watermarked downloads, daily expiry reminder scheduler, `/documents/expiring` UI |
+
+See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for upcoming milestones (M2.3–M6).
+
+---
+
+## Repository Layout
+
+```text
 SmartManpower/
-├── CLAUDE.md                 # master AI-coding rules
-├── AGENTS.md                 # pointer for other AI tools
+├── CLAUDE.md                 # Master AI-coding & security rules
+├── AGENTS.md                 # Entry point for coding agents
 ├── docs/
-│   ├── PRD.md                # product brief & scope
-│   ├── ARCHITECTURE.md       # services, boundaries, contracts, tenancy
-│   ├── DOMAIN.md             # bounded contexts, entities, invariants
-│   ├── BUILD_PLAN.md         # milestones + ready-to-paste prompts
-│   ├── QUALITY.md            # session pattern, DoD, review prompts
-│   ├── OPEN_QUESTIONS.md     # business rules to confirm with agencies
-│   ├── DECISIONS/            # ADRs, one file per decision
-│   ├── API/                  # OpenAPI exports (core.openapi.json)
-│   └── RUNBOOKS/
+│   ├── PRD.md                # Product brief & scope
+│   ├── ARCHITECTURE.md       # Services, boundaries, contracts, tenancy
+│   ├── DOMAIN.md             # Bounded contexts, entities, invariants
+│   ├── BUILD_PLAN.md         # Milestones + vertical slice prompts
+│   ├── QUALITY.md            # Definition of done & review gates
+│   ├── OPEN_QUESTIONS.md     # Unconfirmed agency business rules
+│   ├── DECISIONS/            # Architecture Decision Records (ADRs)
+│   └── API/                  # Exported OpenAPI spec (core.openapi.json)
 ├── apps/
-│   ├── core/                 # Laravel  (rules: apps/core/CLAUDE.md)
-│   ├── ai/                   # FastAPI  (rules: apps/ai/CLAUDE.md)
-│   └── web/                  # Next.js  (rules: apps/web/CLAUDE.md)
+│   ├── core/                 # Laravel 12 core API (rules: apps/core/CLAUDE.md)
+│   ├── ai/                   # FastAPI AI service (rules: apps/ai/CLAUDE.md)
+│   └── web/                  # Next.js 15 web/PWA (rules: apps/web/CLAUDE.md)
 ├── packages/
-│   ├── api-client/           # generated TS client (from Laravel OpenAPI)
-│   └── contracts/            # shared JSON schemas for AI jobs
+│   ├── api-client/           # Generated TypeScript client (openapi-fetch)
+│   └── contracts/            # Shared JSON schemas for AI jobs
 ├── infra/
-│   ├── docker/               # Dockerfiles + nginx config
-│   └── postgres/             # init (roles, extensions, test DB, RLS helpers) + checks
-├── .github/workflows/ci.yml
+│   ├── docker/               # Dockerfiles (core with GD, ai, web) & nginx config
+│   └── postgres/             # Init scripts (roles, extensions, test DB) & RLS check
+├── .github/workflows/ci.yml  # CI: secrets scan, lint, types, RLS check, tests
 ├── docker-compose.yml
 ├── .env.example
 └── Makefile
 ```
 
-## Build progress
+---
 
-**Milestone 1 complete (M0–M1.5).** Next up: **Milestone 2.1 — Candidates**.
+## Quickstart (Local Development)
 
-| Milestone | Status | Summary |
-|---|---|---|
-| M0 Repo & environment | Done | Monorepo scaffold, Docker Compose (11 services), PostgreSQL roles & `extensions` schema isolation, `smartmanpower_test` DB, CI workflow, ADR 0003 |
-| M1.1 Tenancy core | Done | `tenants` & `platform_users`, `TenantMigration::enableTenantRls()`, `TenantContext::runAs()`, `BelongsToTenant`, `TenantAware` / `SetTenantForJob`, sample `branches` slice |
-| M1.2 Auth & RBAC | Done | Sanctum SPA auth, login/logout, tenant-scoped password reset, encrypted TOTP 2FA + recovery codes, team-scoped Spatie RBAC (5 default roles), `GET /api/v1/me` |
-| M1.3 Audit log | Done | Append-only `audit_logs` (`FORCE RLS`, `REVOKE UPDATE/DELETE`, `app.forbid_mutation()` trigger), `X-Request-Id` middleware, `AuditLogger`, `AuditRedactor`, `Auditable`, read-only `GET /api/v1/audit-logs` |
-| M1.4 Platform admin & plans | Done | `EnsurePlatformAdmin` guard, atomic agency onboarding (`OnboardAgency`), plans (`NUMERIC(18,4)` + currency), entitlements, `pipeline_definitions`/`pipeline_stages` foundation, `Feature::enabled(...)` & `feature:<key>` middleware |
-| M1.5 Web shell | Done | Next.js authenticated agency shell, login + TOTP 2FA challenge, capability/feature-driven sidebar, `bn`/`en` switcher, tenant branding tokens, Platform Admin UI (agency onboarding, plans, feature overrides), generated TS API client (`packages/api-client`) |
+**Prerequisites:** Docker Desktop, `git`, and `make` (on Windows: run commands via Docker Compose / PowerShell or Git Bash / WSL).
 
-See `docs/BUILD_PLAN.md` for upcoming milestones (M2–M6).
+1. **Configure environment files** (never commit `.env`):
+   ```bash
+   cp .env.example .env
+   cp apps/core/.env.example apps/core/.env
+   ```
+   Replace every `change-me-*` value in `.env` and ensure `S3_PUBLIC_ENDPOINT=http://localhost:9000` is set for browser presigned uploads.
 
-## Getting started
+2. **Generate Laravel app key:**
+   ```bash
+   docker compose run --rm laravel-app php artisan key:generate
+   ```
 
-Prerequisites: Docker Desktop, `make` (on Windows: Git Bash, Chocolatey or WSL), git.
+3. **Start the full stack:**
+   ```bash
+   make up
+   # or: docker compose up -d --build
+   ```
 
-1. `cp .env.example .env` and replace every `change-me-*` value (never commit `.env`).
-2. `cp apps/core/.env.example apps/core/.env`, then
-   `docker compose run --rm laravel-app php artisan key:generate`.
-3. `make up` starts postgres (pgvector), redis, minio (`cgr.dev/chainguard/minio`), mailpit,
-   laravel-app, horizon, reverb, fastapi, ai-worker, next and nginx.
-4. `make migrate seed`, then `make check`.
+4. **Run migrations, initialize MinIO bucket + CORS, and seed demo data:**
+   ```bash
+   docker compose exec -T laravel-app php artisan migrate --database=pgsql_migrator --force
+   docker compose exec -T laravel-app php artisan storage:ensure-bucket
+   docker compose exec -T laravel-app php artisan db:seed
+   ```
+
+5. **Run all quality & security checks:**
+   ```bash
+   make check
+   ```
+
+### Local Service URLs
 
 `HTTP_PORT` defaults to `8088` so nginx does not conflict with WAMP/Apache on port `80`.
 
-| URL | Service |
-|---|---|
-| http://localhost:8088 | Next.js via nginx |
-| http://localhost:8088/api/v1/ping | Laravel API |
-| http://localhost:8088/up | Laravel health |
-| http://localhost:8025 | Mailpit |
-| http://localhost:9001 | MinIO console |
+| Service | URL | Notes |
+|---|---|---|
+| Next.js Web App (via nginx) | http://localhost:8088 | Main browser entry point |
+| Laravel API | http://localhost:8088/api/v1/ping | Versioned REST API |
+| Laravel Health | http://localhost:8088/up | Readiness check |
+| Mailpit UI | http://localhost:8025 | Captures password reset & expiry reminder emails |
+| MinIO Console | http://localhost:9001 | S3 object storage UI (`http://localhost:9000` API) |
+| FastAPI AI Service | *internal only* | `http://fastapi:8000` on Docker network |
 
-FastAPI is internal only (`http://fastapi:8000` on the docker network).
+### Local Subdomain Setup
 
-### Local subdomain testing
-
-Add these entries to your hosts file (`/etc/hosts` or `C:\Windows\System32\drivers\etc\hosts`)
-to exercise subdomain tenant resolution locally:
+Add these entries to your hosts file (`/etc/hosts` or `C:\Windows\System32\drivers\etc\hosts`) to exercise subdomain tenant resolution:
 
 ```text
 127.0.0.1 smartmanpower.test alpha.smartmanpower.test beta.smartmanpower.test
 ```
 
-### Seeded local accounts
+### Seeded Accounts
 
-`make seed` (idempotent) creates a platform owner, 3 plans (`starter`, `growth`, `enterprise`),
-and two sample agencies with default roles, HQ branch, and a 9-stage editable recruitment pipeline:
+`php artisan db:seed` is idempotent and provisions a platform owner, 3 plans (`starter`, `growth`, `enterprise`), and 2 agencies (each with default roles, HQ branch, and a 9-stage editable pipeline). Agency `alpha` also includes 2 sub-agents, sample candidate **Rahim Uddin** (`CND-ALPHA-0001`), and a clean expiring sample passport document.
 
 | Account | Email | Password | Workspace / Plan |
 |---|---|---|---|
-| Platform Owner | `owner@smartmanpower.test` | `password` | Platform admin (`/platform`, `/api/v1/platform/*`) |
-| Agency Admin | `admin@alpha.test` | `password` | `alpha.smartmanpower.test` (Growth) |
-| Agency Admin | `admin@beta.test` | `password` | `beta.smartmanpower.test` (Starter) |
+| Platform Owner | `owner@smartmanpower.test` | `password` | `smartmanpower.test:8088/platform` |
+| Agency Admin | `admin@alpha.test` | `password` | `alpha.smartmanpower.test:8088` (Growth) |
+| Agency Admin | `admin@beta.test` | `password` | `beta.smartmanpower.test:8088` (Starter) |
 
-## Web routes & UI quickstart (`apps/web`)
+---
 
-| Route | Area | Access / Notes |
+## Web Routes (`apps/web`)
+
+| Route | Area | Access / Description |
 |---|---|---|
-| `/login` | Agency | Staff login + TOTP / recovery-code 2FA challenge |
+| `/login` | Agency | Staff login with TOTP / recovery-code 2FA challenge |
 | `/` | Agency | Workspace dashboard (roles, plan entitlements, quick links) |
+| `/candidates` | Agency | Searchable, filterable, paginated candidate list (`candidates.view`) |
+| `/candidates/new` | Agency | Create candidate with real-time duplicate check (`candidates.create`) |
+| `/candidates/[id]` | Agency | Candidate profile, PII reveal toggle, skills, experience & **Documents panel** |
+| `/candidates/[id]/edit` | Agency | Edit candidate profile (`candidates.update`) |
+| `/documents/expiring` | Agency | Agency-wide expiring & expired documents tracker (`documents.view`) |
 | `/branches` | Agency | Branch list (`branches.view`) & create dialog (`branches.manage`) |
-| `/audit-logs` | Agency | Read-only filterable audit log table (`audit_logs.view`) |
-| `/settings/security` | Agency | TOTP 2FA enable, confirm, recovery codes, and disable |
+| `/audit-logs` | Agency | Read-only filterable audit log viewer (`audit_logs.view`) |
+| `/settings/security` | Agency | TOTP 2FA setup, confirmation, recovery codes & disable |
 | `/platform/login` | Platform | Platform Owner login |
-| `/platform`, `/platform/tenants` | Platform | Agencies list, **Onboard agency**, suspend/activate, feature overrides |
-| `/platform/plans` | Platform | Subscription plans (`NUMERIC(18,4)` pricing) and entitlements |
+| `/platform`, `/platform/tenants` | Platform | Agencies directory, **Onboard agency**, suspend/activate & feature overrides |
+| `/platform/plans` | Platform | Subscription plans (`NUMERIC(18,4)` pricing) & feature entitlements |
 
-**Try onboarding a third agency from the UI:**
-1. Open `http://smartmanpower.test:8088/platform/login` and sign in with `owner@smartmanpower.test` / `password`.
-2. On **Agencies**, click **Onboard agency**, enter a name, slug (e.g. `gamma`), plan, HQ branch details, and Agency Admin credentials, then save.
-3. Add `gamma.smartmanpower.test` to your hosts file and sign in at `http://gamma.smartmanpower.test:8088/login` with the new admin account.
+---
 
-## Implemented API endpoints (`apps/core`)
+## API Endpoints (`apps/core`)
 
 | Area | Endpoints |
 |---|---|
-| Ops | `GET /up`, `GET /api/v1/ping` |
-| Tenant auth | `POST /api/v1/auth/login`, `POST /api/v1/auth/two-factor-challenge`, `POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password`, `POST /api/v1/auth/logout` |
-| Current user & 2FA | `GET /api/v1/me` (includes `user`, `tenant`, `roles`, `capabilities`, `features`), `POST /api/v1/auth/two-factor/enable`, `POST /api/v1/auth/two-factor/confirm`, `DELETE /api/v1/auth/two-factor` |
-| Agency ERP | `GET/POST /api/v1/branches`, `GET/PATCH/DELETE /api/v1/branches/{branch}` |
-| Audit trail | `GET /api/v1/audit-logs`, `GET /api/v1/audit-logs/{auditLog}` (read-only, `audit_logs.view`) |
-| Platform admin | `POST /api/v1/platform/auth/login`, `POST /api/v1/platform/auth/logout`, `GET /api/v1/platform/me`, `GET/POST /api/v1/platform/plans`, `PATCH /api/v1/platform/plans/{plan}`, `GET/POST /api/v1/platform/tenants`, `GET/PATCH /api/v1/platform/tenants/{tenant}`, `PUT /api/v1/platform/tenants/{tenant}/feature-flags` |
+| **Ops** | `GET /up`, `GET /api/v1/ping` |
+| **Tenant Auth** | `POST /api/v1/auth/login`, `POST /api/v1/auth/two-factor-challenge`, `POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password`, `POST /api/v1/auth/logout` |
+| **Profile & 2FA** | `GET /api/v1/me`, `POST /api/v1/auth/two-factor/enable`, `POST /api/v1/auth/two-factor/confirm`, `DELETE /api/v1/auth/two-factor` |
+| **Branches** | `GET/POST /api/v1/branches`, `GET/PATCH/DELETE /api/v1/branches/{branch}` |
+| **Candidates & Sub-Agents** | `POST /api/v1/candidates/check-duplicates`, `GET/POST /api/v1/candidates`, `GET/PUT/DELETE /api/v1/candidates/{candidate}`, `GET/POST /api/v1/sub-agents` |
+| **Candidate Documents** | `GET /api/v1/documents/expiring`, `GET /api/v1/candidates/{candidate}/documents`, `POST /api/v1/candidates/{candidate}/documents/presign`, `POST /api/v1/candidates/{candidate}/documents/{document}/finalize`, `PATCH /api/v1/candidates/{candidate}/documents/{document}/verify`, `GET /api/v1/candidates/{candidate}/documents/{document}/download`, `DELETE /api/v1/candidates/{candidate}/documents/{document}` |
+| **Audit Trail** | `GET /api/v1/audit-logs`, `GET /api/v1/audit-logs/{auditLog}` (read-only, `audit_logs.view`) |
+| **Platform Admin** | `POST /api/v1/platform/auth/login`, `POST /api/v1/platform/auth/logout`, `GET /api/v1/platform/me`, `GET/POST /api/v1/platform/plans`, `PATCH /api/v1/platform/plans/{plan}`, `GET/POST /api/v1/platform/tenants`, `GET/PATCH /api/v1/platform/tenants/{tenant}`, `PUT /api/v1/platform/tenants/{tenant}/feature-flags` |
 
-## Quality, security & tooling commands
+### Document Access & Sensitivity Matrix
 
-Feature tests in `apps/core` run against a dedicated PostgreSQL database (`smartmanpower_test`)
-provisioned by `infra/postgres/init/05-test-db.sh` with the same `NOBYPASSRLS` runtime role
-and RLS helper functions as development/production.
+| Document Category | Types | Allowed Roles |
+|---|---|---|
+| **Standard intake** | `passport`, `national_id`, `photo`, `training_certificate`, `flight_ticket`, `cv`, `other` | Agency Admin, Processing Officer, Recruiter, Field Agent |
+| **Processing** | `police_clearance`, `visa`, `bmet_card` | Agency Admin, Processing Officer, Recruiter *(blocked for Field Agent)* |
+| **Medical** | `gamca_medical` | Agency Admin, Processing Officer *(blocked for Recruiter & Field Agent)* |
+| **Verification / Deletion** | Verify/reject (`documents.verify`) · Delete (`documents.delete`) | Verify: Agency Admin, Processing Officer · Delete: Agency Admin *(Accountant has no document access)* |
 
-- `make check` — lint (Pint, Ruff, ESLint), types (Larastan L8, mypy, tsc), tests (Pest, pytest, Vitest), tenant-leakage suite, and RLS coverage check.
-- `make leakage` — runs Pest `--group=tenant-leakage` (cross-tenant SQL & HTTP isolation, append-only audit logs, RBAC cache isolation, platform guard, `FeatureGate`).
-- `make rls-check` — executes `infra/postgres/checks/rls_coverage.sql` (fails if any non-exempt table with `tenant_id` lacks `ENABLE` + `FORCE RLS` or a policy).
-- `make api-client` — exports Laravel's OpenAPI spec (`docs/API/core.openapi.json` via Scramble) and regenerates the typed client (`packages/api-client/src/schema.d.ts`).
+---
 
-Per-app commands are in each app's README. Toolchain decisions: `docs/DECISIONS/0003-toolchain-and-scaffold.md`.
+## Quality Gates & Maintenance Commands
 
-The original playbook is in `docs/ProbashiAI SmartManpower Vibe Coding Playbook.docx`.
+Feature tests in `apps/core` execute against `smartmanpower_test` (PostgreSQL 16) using the `NOBYPASSRLS` runtime role — never SQLite.
+
+| Command | Purpose |
+|---|---|
+| `make check` | Runs lint (Pint, Ruff, ESLint), type checks (Larastan L8, mypy, tsc), tests (Pest, pytest, Vitest), tenant-leakage suite & RLS coverage check |
+| `make leakage` | Runs Pest `--group=tenant-leakage` (cross-tenant SQL & HTTP isolation, append-only audit logs, RBAC cache isolation, document quarantine & scheduler isolation) |
+| `make rls-check` | Runs [infra/postgres/checks/rls_coverage.sql](infra/postgres/checks/rls_coverage.sql) (fails if any non-exempt table with `tenant_id` lacks `ENABLE` + `FORCE RLS` or a policy) |
+| `make api-client` | Exports Laravel OpenAPI (`docs/API/core.openapi.json`) via Scramble and regenerates `packages/api-client/src/schema.d.ts` |
+| `php artisan storage:ensure-bucket` | Creates the S3/MinIO bucket and applies local CORS rules for direct browser presigned uploads |
+| `php artisan documents:send-expiry-reminders` | Manually triggers the daily scheduled expiry reminder dispatcher across all active tenants |
+
+---
+
+## Documentation Index
+
+- [docs/PRD.md](docs/PRD.md) — Product requirements & scope
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Service boundaries, contracts & tenancy design
+- [docs/DOMAIN.md](docs/DOMAIN.md) — Bounded contexts, schema reference & invariants
+- [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) — Milestones & vertical slice build plan
+- [docs/DECISIONS/0003-toolchain-and-scaffold.md](docs/DECISIONS/0003-toolchain-and-scaffold.md) — Toolchain & scaffold ADR
+- [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) — Open business rules to confirm with pilot agencies

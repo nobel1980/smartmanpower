@@ -12,6 +12,7 @@ use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
 use App\Domain\Recruitment\Http\Controllers\CandidateController;
+use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
 use App\Domain\Recruitment\Http\Controllers\SubAgentController;
 use Illuminate\Support\Facades\Route;
 
@@ -82,5 +83,20 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('candidates.check-duplicates');
         Route::apiResource('candidates', CandidateController::class);
         Route::apiResource('sub-agents', SubAgentController::class)->only(['index', 'store']);
+
+        Route::get('/documents/expiring', [CandidateDocumentController::class, 'expiring'])
+            ->name('documents.expiring');
+        Route::get('/candidates/{candidate}/documents', [CandidateDocumentController::class, 'index'])
+            ->name('candidates.documents.index');
+        Route::post('/candidates/{candidate}/documents/presign', [CandidateDocumentController::class, 'presign'])
+            ->name('candidates.documents.presign');
+        Route::post('/candidates/{candidate}/documents/{document}/finalize', [CandidateDocumentController::class, 'finalize'])
+            ->name('candidates.documents.finalize');
+        Route::patch('/candidates/{candidate}/documents/{document}/verify', [CandidateDocumentController::class, 'verify'])
+            ->name('candidates.documents.verify');
+        Route::get('/candidates/{candidate}/documents/{document}/download', [CandidateDocumentController::class, 'download'])
+            ->name('candidates.documents.download');
+        Route::delete('/candidates/{candidate}/documents/{document}', [CandidateDocumentController::class, 'destroy'])
+            ->name('candidates.documents.destroy');
     });
 });

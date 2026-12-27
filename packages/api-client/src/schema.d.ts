@@ -132,6 +132,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/documents/expiring": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.documents.expiring"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.candidates.documents.index"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents/presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.candidates.documents.presign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents/{document}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.candidates.documents.finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents/{document}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1.candidates.documents.verify"];
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents/{document}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.candidates.documents.download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}/documents/{document}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1.candidates.documents.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/login": {
         parameters: {
             query?: never;
@@ -513,6 +625,39 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** CandidateDocumentResource */
+        CandidateDocumentResource: {
+            id: string;
+            tenant_id: string;
+            candidate_id: string;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+            } | null;
+            document_type: string;
+            title: string | null;
+            document_number_last4: string | null;
+            issued_at: string | null;
+            expires_at: string | null;
+            expiry_status: string;
+            verification_status: string;
+            verified_by: string | null;
+            verified_at: string | null;
+            rejection_reason: string | null;
+            file: {
+                id: string;
+                original_name: string;
+                mime_type: string;
+                size_bytes: number;
+                upload_status: string;
+                scan_status: string;
+                scanned_at: string | null;
+            } | null;
+            can_download: boolean;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** CandidateResource */
         CandidateResource: {
             id: string;
@@ -634,6 +779,21 @@ export interface components {
             name: string;
             email: string;
             is_active: boolean;
+        };
+        /** PresignCandidateDocumentRequest */
+        PresignCandidateDocumentRequest: {
+            /** @enum {string} */
+            document_type: "passport" | "national_id" | "photo" | "gamca_medical" | "police_clearance" | "visa" | "training_certificate" | "bmet_card" | "flight_ticket" | "cv" | "other";
+            title?: string | null;
+            document_number?: string | null;
+            original_name: string;
+            /** @enum {string} */
+            mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+            size_bytes: number;
+            /** Format: date-time */
+            issued_at?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
         };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
@@ -851,6 +1011,12 @@ export interface components {
             /** @enum {string} */
             status?: "active" | "suspended";
             plan_code?: string;
+        };
+        /** VerifyCandidateDocumentRequest */
+        VerifyCandidateDocumentRequest: {
+            /** @enum {string} */
+            status: "verified" | "rejected";
+            rejection_reason?: string | null;
         };
     };
     responses: {
@@ -1372,6 +1538,250 @@ export interface operations {
             path: {
                 /** @description The candidate ID */
                 candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.documents.expiring": {
+        parameters: {
+            query?: {
+                days?: number | null;
+                document_type?: "passport" | "national_id" | "photo" | "gamca_medical" | "police_clearance" | "visa" | "training_certificate" | "bmet_card" | "flight_ticket" | "cv" | "other" | null;
+                include_expired?: boolean | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CandidateDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateDocumentResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.documents.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CandidateDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDocumentResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.candidates.documents.presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresignCandidateDocumentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        upload: {
+                            url: string;
+                            headers: {
+                                [key: string]: string;
+                            };
+                            expires_at: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.documents.finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+                /** @description The document ID */
+                document: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDocumentResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.candidates.documents.verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+                /** @description The document ID */
+                document: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyCandidateDocumentRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateDocumentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDocumentResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.documents.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+                /** @description The document ID */
+                document: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "Cache-Control"?: "no-store, private";
+                    "X-Content-Type-Options"?: "nosniff";
+                    "X-Watermark-Applied"?: "true" | "false";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.candidates.documents.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+                /** @description The document ID */
+                document: string;
             };
             cookie?: never;
         };

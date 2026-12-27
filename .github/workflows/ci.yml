@@ -84,7 +84,7 @@ jobs:
         if: steps.detect.outputs.exists == 'true'
         with:
           php-version: "8.3"
-          extensions: pdo_pgsql, redis, bcmath, intl
+          extensions: pdo_pgsql, redis, bcmath, intl, gd
           coverage: none
       - if: steps.detect.outputs.exists == 'true'
         run: composer install --no-interaction --prefer-dist

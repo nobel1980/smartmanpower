@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
+use App\Domain\Agency\Models\StoredFile;
 use App\Domain\Agency\Support\RoleCatalog;
 use App\Domain\Platform\Actions\SeedDefaultPlans;
 use App\Domain\Platform\Models\Plan;
@@ -12,12 +13,17 @@ use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
 use App\Domain\Recruitment\Models\Candidate;
+use App\Domain\Recruitment\Models\CandidateDocument;
 use App\Domain\Recruitment\Models\SubAgent;
+use App\Domain\Recruitment\Support\DocumentTypeCatalog;
 use App\Models\User;
 use App\Support\Crypto\BlindIndexer;
+use App\Support\Storage\Contracts\DocumentStorage;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -173,6 +179,57 @@ class DatabaseSeeder extends Seeder
                             'employer_name' => 'Padma Engineering',
                             'country' => 'Bangladesh',
                             'start_date' => '2021-01-01',
+                        ]);
+                    }
+
+                    $seededCandidate = Candidate::query()->where('candidate_code', 'CND-ALPHA-0001')->first();
+
+                    if ($seededCandidate !== null && ! CandidateDocument::query()
+                        ->where('candidate_id', $seededCandidate->id)
+                        ->where('document_type', DocumentTypeCatalog::PASSPORT)
+                        ->exists()) {
+                        $fileId = (string) Str::uuid();
+                        $storageKey = app(DocumentStorage::class)->generateKey($tenant->id, $fileId);
+                        $samplePng = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAIAAADz+0rKAAAAQElEQVR42u3BAQEAAACCIP+vbkhAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8G9cAAAFt1g6rAAAAAElFTkSuQmCC', true) ?: '';
+                        $sha256 = hash('sha256', $samplePng);
+
+                        try {
+                            Storage::disk((string) config('documents.disk', 's3'))->put($storageKey, $samplePng);
+                        } catch (\Throwable) {
+                            // Local MinIO may not be running during offline seeding.
+                        }
+
+                        $storedFile = StoredFile::query()->create([
+                            'id' => $fileId,
+                            'tenant_id' => $tenant->id,
+                            'disk' => (string) config('documents.disk', 's3'),
+                            'storage_key' => $storageKey,
+                            'original_name' => 'rahim-passport.png',
+                            'mime_type' => 'image/png',
+                            'size_bytes' => strlen($samplePng),
+                            'sha256' => $sha256,
+                            'upload_status' => StoredFile::UPLOAD_UPLOADED,
+                            'scan_status' => StoredFile::SCAN_CLEAN,
+                            'scan_engine' => 'stub',
+                            'scan_message' => 'OK',
+                            'scanned_at' => now(),
+                            'uploaded_by' => $admin->id,
+                        ]);
+
+                        CandidateDocument::query()->create([
+                            'tenant_id' => $tenant->id,
+                            'candidate_id' => $seededCandidate->id,
+                            'file_id' => $storedFile->id,
+                            'document_type' => DocumentTypeCatalog::PASSPORT,
+                            'title' => 'Passport Bio Page',
+                            'document_number_encrypted' => $samplePassport,
+                            'document_number_last4' => $indexer->last4($samplePassport),
+                            'issued_at' => now()->subYears(5)->toDateString(),
+                            'expires_at' => now()->addDays(20)->toDateString(),
+                            'verification_status' => CandidateDocument::STATUS_VERIFIED,
+                            'verified_by' => $admin->id,
+                            'verified_at' => now(),
+                            'created_by' => $admin->id,
                         ]);
                     }
                 }

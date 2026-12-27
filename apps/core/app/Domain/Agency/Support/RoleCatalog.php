@@ -38,6 +38,7 @@ final class RoleCatalog
             'documents.view',
             'documents.upload',
             'documents.verify',
+            'documents.delete',
             'demands.view',
             'demands.manage',
             'pipeline.view',
