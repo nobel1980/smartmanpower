@@ -17,6 +17,7 @@ use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
 use App\Domain\Recruitment\Http\Controllers\DemandController;
 use App\Domain\Recruitment\Http\Controllers\EmployerController;
 use App\Domain\Recruitment\Http\Controllers\PipelineController;
+use App\Domain\Recruitment\Http\Controllers\ReportController;
 use App\Domain\Recruitment\Http\Controllers\SubAgentController;
 use Illuminate\Support\Facades\Route;
 
@@ -120,5 +121,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             ->name('applications.transition');
         Route::patch('/applications/{application}/tasks/{task}', [ApplicationController::class, 'updateTask'])
             ->name('applications.tasks.update');
+
+        Route::prefix('reports')->name('reports.')->group(function (): void {
+            Route::get('/pipeline-funnel', [ReportController::class, 'pipelineFunnel'])->name('pipeline-funnel');
+            Route::get('/demand-fill-rate', [ReportController::class, 'demandFillRate'])->name('demand-fill-rate');
+            Route::get('/document-expiry', [ReportController::class, 'documentExpiry'])->name('document-expiry');
+            Route::get('/recruiter-performance', [ReportController::class, 'recruiterPerformance'])->name('recruiter-performance');
+        });
     });
 });

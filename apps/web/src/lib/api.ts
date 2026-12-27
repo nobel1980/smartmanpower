@@ -442,6 +442,100 @@ export interface ApplicationItem {
   updated_at: string | null;
 }
 
+export interface PipelineFunnelReportData {
+  pipelines: Array<{ id: string; name: string; is_default: boolean }>;
+  pipeline: { id: string; name: string; is_default: boolean } | null;
+  stages: Array<{
+    stage_id: string;
+    stage_name: string;
+    stage_code: string;
+    stage_position: number;
+    is_terminal: boolean;
+    is_rejection: boolean;
+    color: string | null;
+    active_applications_count: number;
+    total_entered_count: number;
+    avg_days_in_stage: string;
+    conversion_rate_pct: string;
+  }>;
+}
+
+export interface DemandFillRateReportData {
+  summary: {
+    demands_count: number;
+    total_quantity: number;
+    filled_quantity: number;
+    overall_fill_rate_pct: string;
+    active_applications_count: number;
+  };
+  items: Array<{
+    demand_id: string;
+    demand_code: string;
+    demand_title: string;
+    employer_id: string;
+    employer_name: string;
+    destination_country: string;
+    status: string;
+    deadline: string | null;
+    positions_count: number;
+    total_quantity: number;
+    filled_quantity: number;
+    active_applications_count: number;
+    fill_rate_pct: string;
+  }>;
+}
+
+export interface DocumentExpiryReportData {
+  summary: {
+    expired: number;
+    expiring_7_days: number;
+    expiring_30_days: number;
+    expiring_60_days: number;
+    valid: number;
+    no_expiry: number;
+    total: number;
+  };
+  by_type: Array<{
+    document_type: string;
+    expired: number;
+    expiring_30_days: number;
+    total: number;
+  }>;
+  items: Array<{
+    document_id: string;
+    candidate_id: string;
+    candidate_code: string;
+    candidate_name: string;
+    document_type: string;
+    verification_status: string;
+    expires_at: string | null;
+    days_remaining: number | null;
+    expiry_bucket: string;
+  }>;
+}
+
+export interface RecruiterPerformanceReportData {
+  totals: {
+    candidates_added: number;
+    applications_created: number;
+    transitions_performed: number;
+    deployments_count: number;
+    open_tasks_count: number;
+    completed_tasks_count: number;
+  };
+  items: Array<{
+    user_id: string;
+    user_name: string;
+    user_email: string;
+    candidates_added: number;
+    applications_created: number;
+    transitions_performed: number;
+    deployments_count: number;
+    open_tasks_count: number;
+    completed_tasks_count: number;
+  }>;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

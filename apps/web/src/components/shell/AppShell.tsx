@@ -2,6 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  BarChart3,
   Briefcase,
   Building2,
   ClipboardList,
@@ -52,6 +53,8 @@ function renderIcon(name: NavIconName) {
       return <ClipboardList className="h-4 w-4 shrink-0" />;
     case "pipeline":
       return <Kanban className="h-4 w-4 shrink-0" />;
+    case "reports":
+      return <BarChart3 className="h-4 w-4 shrink-0" />;
     case "branches":
       return <Building2 className="h-4 w-4 shrink-0" />;
     case "audit":

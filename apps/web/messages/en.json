@@ -51,6 +51,7 @@
     "employers": "Employers",
     "demands": "Demands",
     "pipeline": "Pipeline",
+    "reports": "Reports",
     "branches": "Branches",
     "auditLogs": "Audit logs",
     "security": "Security",
@@ -434,5 +435,70 @@
     "close": "Close",
     "delete": "Remove application",
     "confirmDelete": "Remove this application from the pipeline?"
+  },
+  "Reports": {
+    "title": "Reports & analytics",
+    "subtitle": "Tenant-isolated operational metrics powered by PostgreSQL RLS views.",
+    "noPermission": "You do not have permission to view reports.",
+    "tabs": {
+      "funnel": "Pipeline funnel",
+      "demands": "Demand fill rate",
+      "expiry": "Document expiry",
+      "recruiters": "Recruiter performance"
+    },
+    "funnel": {
+      "pipelineLabel": "Pipeline",
+      "stage": "Stage",
+      "active": "Active",
+      "entered": "Reached",
+      "conversion": "Conversion",
+      "avgDays": "Avg days",
+      "empty": "No pipeline stages found."
+    },
+    "demands": {
+      "totalDemands": "Demands",
+      "totalSlots": "Total slots",
+      "filledSlots": "Filled",
+      "fillRate": "Overall fill rate",
+      "activeApps": "Active applications",
+      "allStatuses": "All statuses",
+      "demand": "Demand",
+      "employer": "Employer",
+      "country": "Country",
+      "filled": "Filled / Total",
+      "rate": "Fill rate",
+      "empty": "No demands match the selected filter."
+    },
+    "expiry": {
+      "expired": "Expired",
+      "within7": "≤ 7 days",
+      "within30": "8–30 days",
+      "within60": "31–60 days",
+      "valid": "Valid",
+      "noExpiry": "No expiry",
+      "byType": "Breakdown by document type",
+      "docType": "Document type",
+      "total": "Total",
+      "urgentList": "Documents requiring attention",
+      "viewAll": "View expiring list",
+      "candidate": "Candidate",
+      "expiresAt": "Expiry date",
+      "daysLeft": "Days left",
+      "allBuckets": "All buckets",
+      "empty": "No documents found.",
+      "summaryOnly": "Aggregate counts only (restricted by role permissions)."
+    },
+    "recruiters": {
+      "searchPlaceholder": "Search staff name or email...",
+      "staff": "Staff member",
+      "candidates": "Candidates",
+      "applications": "Applications",
+      "transitions": "Transitions",
+      "deployments": "Deployments",
+      "openTasks": "Open tasks",
+      "completedTasks": "Completed tasks",
+      "totals": "Totals",
+      "empty": "No staff records found."
+    }
   }
 }
