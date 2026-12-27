@@ -6,6 +6,7 @@ use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
 use App\Support\Audit\AuditLog;
+use App\Support\Features\FeatureGate;
 use App\Support\Http\RequestContext;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Gate;
@@ -20,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(TenantContext::class);
         $this->app->scoped(RequestContext::class);
+        $this->app->scoped(FeatureGate::class);
     }
 
     /**

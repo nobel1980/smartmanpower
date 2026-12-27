@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\AssignRequestId;
+use App\Http\Middleware\EnsureFeatureEnabled;
+use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\EnsureTenantContext;
 use App\Http\Middleware\ResolveTenantFromSubdomain;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -20,6 +22,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
         $middleware->prependToGroup('api', AssignRequestId::class);
+
+        $middleware->alias([
+            'platform.admin' => EnsurePlatformAdmin::class,
+            'feature' => EnsureFeatureEnabled::class,
+        ]);
 
         $middleware->appendToGroup('tenant', [
             ResolveTenantFromSubdomain::class,

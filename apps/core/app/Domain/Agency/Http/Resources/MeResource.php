@@ -4,6 +4,7 @@ namespace App\Domain\Agency\Http\Resources;
 
 use App\Domain\Platform\Models\Tenant;
 use App\Models\User;
+use App\Support\Features\FeatureGate;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -46,6 +47,7 @@ final class MeResource extends JsonResource
                 ->sort()
                 ->values()
                 ->all(),
+            'features' => $tenant !== null ? app(FeatureGate::class)->all($tenant) : [],
         ];
     }
 }

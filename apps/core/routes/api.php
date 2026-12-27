@@ -8,6 +8,9 @@ use App\Domain\Agency\Http\Controllers\Auth\PasswordResetController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorController;
 use App\Domain\Agency\Http\Controllers\BranchController;
+use App\Domain\Platform\Http\Controllers\PlanController;
+use App\Domain\Platform\Http\Controllers\PlatformAuthController;
+use App\Domain\Platform\Http\Controllers\TenantController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,11 +18,35 @@ use Illuminate\Support\Facades\Route;
 | API v1 (versioned).
 |   M1.1 -> tenancy core + sample branches resource.
 |   M1.2 -> Sanctum SPA auth, TOTP 2FA, password reset, RBAC, /api/v1/me.
-| Every endpoint must authorize via Policies + team-scoped permissions.
+|   M1.3 -> append-only RLS audit log + read-only /api/v1/audit-logs.
+|   M1.4 -> platform admin, agency onboarding, plans, FeatureGate.
 |--------------------------------------------------------------------------
 */
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::get('/ping', fn () => response()->json(['status' => 'ok']))->name('ping');
+
+    // Platform-admin routes (non-RLS; restricted strictly to PlatformUser).
+    Route::prefix('platform')->name('platform.')->group(function (): void {
+        Route::post('/auth/login', [PlatformAuthController::class, 'login'])
+            ->middleware('throttle:10,1')
+            ->name('auth.login');
+
+        Route::middleware(['platform.admin'])->group(function (): void {
+            Route::post('/auth/logout', [PlatformAuthController::class, 'logout'])->name('auth.logout');
+            Route::get('/me', [PlatformAuthController::class, 'me'])->name('me');
+
+            Route::get('/plans', [PlanController::class, 'index'])->name('plans.index');
+            Route::post('/plans', [PlanController::class, 'store'])->name('plans.store');
+            Route::patch('/plans/{plan}', [PlanController::class, 'update'])->name('plans.update');
+
+            Route::get('/tenants', [TenantController::class, 'index'])->name('tenants.index');
+            Route::post('/tenants', [TenantController::class, 'store'])->name('tenants.store');
+            Route::get('/tenants/{tenant}', [TenantController::class, 'show'])->name('tenants.show');
+            Route::patch('/tenants/{tenant}', [TenantController::class, 'update'])->name('tenants.update');
+            Route::put('/tenants/{tenant}/feature-flags', [TenantController::class, 'setFeatureFlag'])
+                ->name('tenants.feature-flags.set');
+        });
+    });
 
     // Public tenant-scoped auth routes.
     Route::middleware(['tenant'])->prefix('auth')->name('auth.')->group(function (): void {

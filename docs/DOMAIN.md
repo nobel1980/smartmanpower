@@ -166,3 +166,69 @@ erDiagram
 | user_agent | varchar(512) | nullable |
 | request_id | varchar(100) | nullable (`X-Request-Id`) |
 | created_at | timestamp | NOT NULL (no `updated_at`; UPDATE/DELETE revoked from `app_runtime` + `app.forbid_mutation()` trigger) |
+
+### plans (platform-level, NOT RLS-scoped)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| code | varchar(64) | UNIQUE (`starter`, `growth`, `enterprise`) |
+| name | varchar(255) | |
+| description | text | nullable |
+| monthly_price | numeric(18,4) | never float |
+| currency | char(3) | default `BDT` |
+| is_active | boolean | default `true` |
+| sort_order | integer | default `0` |
+| created_at / updated_at | timestamp | |
+
+### plan_features (platform-level, NOT RLS-scoped)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| plan_id | uuid | FK -> `plans.id` (CASCADE) |
+| feature_key | varchar(100) | UNIQUE(`plan_id`, `feature_key`) |
+| enabled | boolean | default `false` |
+| limit_value | integer | nullable |
+| config | jsonb | default `{}` |
+| created_at / updated_at | timestamp | |
+
+### subscriptions (platform-level, NOT RLS-scoped — exempt in `rls_coverage.sql`)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | FK -> `tenants.id` (RESTRICT) |
+| plan_id | uuid | FK -> `plans.id` (RESTRICT) |
+| status | varchar(32) | `active`, `trialing`, `past_due`, `canceled` |
+| starts_at / ends_at | timestamp | `ends_at` nullable |
+| created_at / updated_at | timestamp | |
+
+### feature_flags (platform-level, NOT RLS-scoped — exempt in `rls_coverage.sql`)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | nullable (NULL = global kill-switch), FK -> `tenants.id` (RESTRICT) |
+| feature_key | varchar(100) | UNIQUE(`tenant_id`, `feature_key`) NULLS NOT DISTINCT |
+| enabled | boolean | |
+| limit_value | integer | nullable |
+| created_at / updated_at | timestamp | |
+
+### pipeline_definitions (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| name | varchar(255) | |
+| slug | varchar(64) | UNIQUE(`tenant_id`, `slug`) |
+| is_default / is_active | boolean | |
+| created_at / updated_at | timestamp | |
+
+### pipeline_stages (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| pipeline_definition_id | uuid | composite FK (`tenant_id`, `pipeline_definition_id`) -> `pipeline_definitions` (CASCADE) |
+| name | varchar(255) | |
+| code | varchar(64) | UNIQUE(`tenant_id`, `pipeline_definition_id`, `code`) |
+| position | smallint | unsigned |
+| is_terminal | boolean | default `false` |
+| created_at / updated_at | timestamp | |

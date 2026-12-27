@@ -5,7 +5,12 @@ namespace Database\Seeders;
 use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Support\RoleCatalog;
+use App\Domain\Platform\Actions\SeedDefaultPlans;
+use App\Domain\Platform\Models\Plan;
+use App\Domain\Platform\Models\PlatformUser;
+use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
+use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
 use App\Models\User;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Database\Seeder;
@@ -15,10 +20,24 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Platform owner account (non-RLS; uses `platform` guard).
+        PlatformUser::query()->firstOrCreate(
+            ['email' => 'owner@smartmanpower.test'],
+            [
+                'name' => 'Platform Owner',
+                'email_verified_at' => now(),
+                'password' => Hash::make('password'),
+                'is_active' => true,
+            ]
+        );
+
+        app(SeedDefaultPlans::class)->execute();
+
         $agencies = [
             [
                 'name' => 'Alpha Overseas Recruiting',
                 'slug' => 'alpha',
+                'plan_code' => 'growth',
                 'admin_name' => 'Alpha Admin',
                 'admin_email' => 'admin@alpha.test',
                 'branch_name' => 'Alpha Dhaka HQ',
@@ -28,6 +47,7 @@ class DatabaseSeeder extends Seeder
             [
                 'name' => 'Beta Global Manpower',
                 'slug' => 'beta',
+                'plan_code' => 'starter',
                 'admin_name' => 'Beta Admin',
                 'admin_email' => 'admin@beta.test',
                 'branch_name' => 'Beta Chattogram HQ',
@@ -37,6 +57,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         $seedTenantRoles = app(SeedTenantRoles::class);
+        $seedDefaultPipeline = app(SeedDefaultPipeline::class);
         $tenantContext = app(TenantContext::class);
 
         foreach ($agencies as $agency) {
@@ -49,7 +70,20 @@ class DatabaseSeeder extends Seeder
                 ]
             );
 
+            $plan = Plan::query()->where('code', $agency['plan_code'])->firstOrFail();
+
+            if (! $tenant->activeSubscription()->exists()) {
+                Subscription::query()->create([
+                    'tenant_id' => $tenant->id,
+                    'plan_id' => $plan->id,
+                    'status' => Subscription::STATUS_ACTIVE,
+                    'starts_at' => now(),
+                    'ends_at' => null,
+                ]);
+            }
+
             $seedTenantRoles->execute($tenant);
+            $seedDefaultPipeline->execute($tenant);
 
             $tenantContext->runAs($tenant, function () use ($agency, $tenant): void {
                 Branch::query()->firstOrCreate(

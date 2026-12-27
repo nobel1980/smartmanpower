@@ -5,8 +5,8 @@ DECLARE
   -- Platform-level tables that carry tenant_id but are intentionally NOT RLS-scoped
   -- (accessed only via the platform-admin guard). Keep this list short and reviewed.
   exempt  text[] := ARRAY[
-    -- 'public.subscriptions',
-    -- 'public.platform_invoices'
+    'public.subscriptions',
+    'public.feature_flags'
   ]::text[];
   missing text;
 BEGIN
