@@ -149,3 +149,20 @@ erDiagram
 | city | varchar(255) | nullable |
 | is_active | boolean | default `true` |
 | created_at / updated_at | timestamp | |
+
+### audit_logs (tenant-scoped, FORCE RLS, append-only)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), indexed, UNIQUE(`tenant_id`, `id`) |
+| event | varchar(64) | e.g. `created`, `updated`, `deleted`, `viewed` |
+| auditable_type | varchar(255) | nullable |
+| auditable_id | uuid | nullable |
+| actor_type | varchar(255) | nullable |
+| actor_id | uuid | nullable |
+| before | jsonb | nullable, redacted diff |
+| after | jsonb | nullable, redacted diff |
+| ip_address | varchar(45) | nullable |
+| user_agent | varchar(512) | nullable |
+| request_id | varchar(100) | nullable (`X-Request-Id`) |
+| created_at | timestamp | NOT NULL (no `updated_at`; UPDATE/DELETE revoked from `app_runtime` + `app.forbid_mutation()` trigger) |

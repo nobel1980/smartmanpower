@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Audit\Auditable;
 use App\Support\Tenancy\BelongsToTenant;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -27,7 +28,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use BelongsToTenant, HasApiTokens, HasFactory, HasRoles, HasUuids, Notifiable;
+    use Auditable, BelongsToTenant, HasApiTokens, HasFactory, HasRoles, HasUuids, Notifiable;
 
     protected string $guard_name = 'web';
 

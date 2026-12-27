@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Agency\Http\Controllers\AuditLogController;
 use App\Domain\Agency\Http\Controllers\Auth\LoginController;
 use App\Domain\Agency\Http\Controllers\Auth\LogoutController;
 use App\Domain\Agency\Http\Controllers\Auth\MeController;
@@ -46,5 +47,6 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         });
 
         Route::apiResource('branches', BranchController::class);
+        Route::apiResource('audit-logs', AuditLogController::class)->only(['index', 'show']);
     });
 });
