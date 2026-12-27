@@ -53,6 +53,7 @@
     "pipeline": "Pipeline",
     "processing": "Processing",
     "ledger": "Ledger",
+    "receivables": "Receivables",
     "reports": "Reports",
     "branches": "Branches",
     "auditLogs": "Audit logs",
@@ -699,6 +700,140 @@
       "lockedSuccess": "Fiscal period locked.",
       "unlockedSuccess": "Fiscal period unlocked.",
       "empty": "No fiscal periods configured yet."
+    }
+  },
+  "Receivables": {
+    "title": "Receivables & commissions",
+    "subtitle": "Candidate payment schedules, receipts, failed-visa refunds, sub-agent commissions, payouts, and exchange rates.",
+    "noPermission": "You do not have permission to view receivables and commissions.",
+    "tabs": {
+      "receivables": "Receivables & receipts",
+      "refunds": "Refunds",
+      "commissions": "Commissions & payouts",
+      "rates": "Exchange rates"
+    },
+    "common": {
+      "amount": "Amount",
+      "currency": "Currency",
+      "date": "Date",
+      "status": "Status",
+      "account": "Account",
+      "method": "Payment method",
+      "reference": "Reference #",
+      "notes": "Notes",
+      "actions": "Actions",
+      "selectOption": "Select...",
+      "empty": "No records found.",
+      "methods": {
+        "cash": "Cash",
+        "bank": "Bank transfer",
+        "mobile_banking": "Mobile banking",
+        "cheque": "Cheque"
+      }
+    },
+    "recv": {
+      "newReceivable": "New receivable",
+      "recordReceipt": "Record receipt",
+      "recognizeRevenue": "Recognize revenue",
+      "recognized": "Revenue recognized",
+      "candidate": "Candidate",
+      "code": "Receivable #",
+      "total": "Total",
+      "paid": "Paid",
+      "remaining": "Remaining",
+      "refunded": "Refunded",
+      "schedule": "Payment schedule",
+      "receipts": "Receipts",
+      "installmentLabel": "Label",
+      "dueDate": "Due date",
+      "addInstallment": "Add installment",
+      "paidCurrency": "Payment currency",
+      "paidAmount": "Payment amount",
+      "appliedRate": "Applied rate",
+      "createdSuccess": "Candidate receivable created and posted to ledger.",
+      "receiptSuccess": "Receipt recorded and posted to ledger.",
+      "recognizedSuccess": "Revenue recognized from Deferred Revenue to Service Revenue.",
+      "statuses": {
+        "open": "Open",
+        "partial": "Partial",
+        "paid": "Paid",
+        "refunded": "Refunded",
+        "cancelled": "Cancelled"
+      },
+      "installmentStatuses": {
+        "pending": "Pending",
+        "partial": "Partial",
+        "paid": "Paid",
+        "cancelled": "Cancelled"
+      }
+    },
+    "refunds": {
+      "requestRefund": "Request refund",
+      "refundNo": "Refund #",
+      "receivable": "Receivable",
+      "reasonType": "Reason type",
+      "reason": "Reason details",
+      "approve": "Approve",
+      "pay": "Pay refund",
+      "requestedSuccess": "Refund request submitted.",
+      "approvedSuccess": "Refund approved.",
+      "paidSuccess": "Refund paid and posted to ledger.",
+      "reasons": {
+        "visa_failed": "Visa failed",
+        "medical_unfit": "Medical unfit",
+        "candidate_withdrew": "Candidate withdrew",
+        "other": "Other"
+      },
+      "statuses": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "paid": "Paid",
+        "rejected": "Rejected"
+      }
+    },
+    "comm": {
+      "rulesTitle": "Commission rules",
+      "newRule": "New rule",
+      "ruleName": "Rule name",
+      "subAgent": "Sub-agent",
+      "allAgents": "All sub-agents (default)",
+      "calcType": "Calculation",
+      "fixedAmount": "Fixed amount",
+      "percentRate": "Percent (%)",
+      "triggerStage": "Trigger stage code",
+      "priority": "Priority",
+      "accrueTitle": "Accrued commissions",
+      "accrue": "Accrue commission",
+      "reverse": "Reverse",
+      "reverseReason": "Reversal reason",
+      "payoutTitle": "Sub-agent payouts",
+      "recordPayout": "Record payout",
+      "selectCommissions": "Select commissions to pay",
+      "payoutCurrency": "Disbursement currency",
+      "ruleCreated": "Commission rule created.",
+      "accruedSuccess": "Commission accrued and posted to ledger.",
+      "reversedSuccess": "Commission accrual reversed.",
+      "payoutSuccess": "Commission payout posted to ledger.",
+      "calcTypes": {
+        "fixed": "Fixed",
+        "percent": "Percent",
+        "per_stage": "Per stage"
+      },
+      "statuses": {
+        "accrued": "Accrued",
+        "partial": "Partial",
+        "paid": "Paid",
+        "reversed": "Reversed"
+      }
+    },
+    "rates": {
+      "saveRate": "Save exchange rate",
+      "base": "Base currency",
+      "quote": "Quote currency",
+      "rate": "Rate (1 base = ? quote)",
+      "effectiveDate": "Effective date",
+      "source": "Source (optional)",
+      "savedSuccess": "Exchange rate saved."
     }
   }
 }

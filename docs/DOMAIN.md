@@ -526,3 +526,17 @@ All reporting views execute with the caller's privileges (`app_runtime`, `NOBYPA
 | memo | varchar(255) | nullable |
 | line_no | smallint | unsigned, 1-indexed order within entry |
 | created_at | timestamp | NOT NULL (no `updated_at`; 3-layer immutability via Eloquent + `REVOKE UPDATE/DELETE` + `app.forbid_mutation()`) |
+
+### Receivables, Refunds, Commissions & FX (tenant-scoped, FORCE RLS, ledger-driven)
+All events post exclusively through `LedgerService::post()` / `LedgerService::reverse()` using exact `bcmath` arithmetic (`NUMERIC(18,4)` money, `NUMERIC(18,8)` FX rates). Cross-currency settlements route through system account `3900` (`FX Currency Clearing`) so every journal entry balances strictly per currency.
+
+| Table | Purpose | Key columns & invariants |
+|---|---|---|
+| `exchange_rates` | Stored FX rates | `base_currency`, `quote_currency`, `rate NUMERIC(18,8)`, `effective_date`, UNIQUE per pair/date, `rate > 0` |
+| `candidate_receivables` | Fee billing header | `receivable_code`, `candidate_id`, `application_id`, `total_amount`, `paid_amount`, `refunded_amount`, `currency`, `status`, `journal_entry_id` (`Dr 1200 / Cr 2100`), `recognition_journal_entry_id` (`Dr 2100 / Cr 4000`) |
+| `payment_schedule_items` | Installment schedule | `installment_no`, `label`, `stage_code`, `due_date`, `amount`, `paid_amount`, `status`; sum equals `total_amount` |
+| `candidate_receipts` | Candidate payments | `receipt_no`, `amount` (receivable ccy), `paid_amount`/`paid_currency`, `exchange_rate_id`, `applied_rate`, `deposit_account_id`, `journal_entry_id` |
+| `candidate_refunds` | Failed-visa/unfit refunds | `refund_no`, `reason_type`, `amount` (capped at net paid minus reserved), `status` (`pending`/`approved`/`paid`), `journal_entry_id` (`Dr 2100 or 4000 / Cr Cash/Bank`) |
+| `commission_rules` | Sub-agent rules | `calculation_type` (`fixed`/`percent`/`per_stage`), `fixed_amount`, `percent_rate`, `trigger_stage_code`, `priority`, `is_active` |
+| `commissions` | Accrued payables | `commission_code`, `sub_agent_id`, `candidate_id`, `application_id`, `stage_code`, `amount`, `paid_amount`, `status`, partial unique preventing duplicate per-stage accruals, `accrual_journal_entry_id` (`Dr 5000 / Cr 2000`) |
+| `commission_payouts` & `commission_payout_items` | Batch & FX payouts | `payout_no`, `total_amount`/`currency`, `paid_amount`/`paid_currency`, `exchange_rate_id`, `applied_rate`, `journal_entry_id` (`Dr 2000 / Cr Cash/Bank`, via `3900` on FX) |

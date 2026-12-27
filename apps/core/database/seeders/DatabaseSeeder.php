@@ -6,8 +6,13 @@ use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Models\StoredFile;
 use App\Domain\Agency\Support\RoleCatalog;
+use App\Domain\Finance\Actions\CreateCandidateReceivable;
+use App\Domain\Finance\Actions\RecordCandidateReceipt;
 use App\Domain\Finance\Actions\SeedDefaultChartOfAccounts;
+use App\Domain\Finance\Actions\UpsertExchangeRate;
 use App\Domain\Finance\Models\Account;
+use App\Domain\Finance\Models\CandidateReceivable;
+use App\Domain\Finance\Models\CommissionRule;
 use App\Domain\Finance\Models\FiscalPeriod;
 use App\Domain\Finance\Services\LedgerService;
 use App\Domain\Platform\Actions\SeedDefaultPlans;
@@ -432,6 +437,75 @@ class DatabaseSeeder extends Seeder
                             ],
                         ], $admin);
                     }
+
+                    $upsertRate = app(UpsertExchangeRate::class);
+                    $upsertRate->execute([
+                        'base_currency' => 'SAR',
+                        'quote_currency' => 'BDT',
+                        'rate' => '32.00000000',
+                        'effective_date' => now()->startOfMonth()->toDateString(),
+                        'source' => 'seed',
+                    ], $admin);
+                    $upsertRate->execute([
+                        'base_currency' => 'USD',
+                        'quote_currency' => 'BDT',
+                        'rate' => '120.00000000',
+                        'effective_date' => now()->startOfMonth()->toDateString(),
+                        'source' => 'seed',
+                    ], $admin);
+
+                    if ($seededCandidate !== null && $bankAccount !== null && ! CandidateReceivable::query()->where('receivable_code', 'RCV-ALPHA-0001')->exists()) {
+                        $receivable = app(CreateCandidateReceivable::class)->execute([
+                            'receivable_code' => 'RCV-ALPHA-0001',
+                            'candidate_id' => $seededCandidate->id,
+                            'application_id' => $seededApp?->id,
+                            'issue_date' => now()->startOfMonth()->toDateString(),
+                            'currency' => 'BDT',
+                            'total_amount' => '150000.0000',
+                            'notes' => 'Standard overseas recruitment service package.',
+                            'installments' => [
+                                [
+                                    'label' => 'Medical & Intake Deposit',
+                                    'stage_code' => 'medical',
+                                    'due_date' => now()->toDateString(),
+                                    'amount' => '50000.0000',
+                                ],
+                                [
+                                    'label' => 'Visa & Departure Balance',
+                                    'stage_code' => 'visa_stamping',
+                                    'due_date' => now()->addDays(30)->toDateString(),
+                                    'amount' => '100000.0000',
+                                ],
+                            ],
+                        ], $admin);
+
+                        app(RecordCandidateReceipt::class)->execute($receivable, [
+                            'receipt_no' => 'RCT-ALPHA-0001',
+                            'receipt_date' => now()->toDateString(),
+                            'paid_amount' => '50000.0000',
+                            'paid_currency' => 'BDT',
+                            'payment_method' => 'bank',
+                            'deposit_account_id' => $bankAccount->id,
+                            'reference_no' => 'SEED-TXN-001',
+                        ], $admin);
+                    }
+
+                    CommissionRule::query()->firstOrCreate(
+                        [
+                            'tenant_id' => $tenant->id,
+                            'name' => 'Visa Stamping Sub-Agent Bonus',
+                        ],
+                        [
+                            'sub_agent_id' => $agentOne->id,
+                            'calculation_type' => CommissionRule::CALC_PER_STAGE,
+                            'fixed_amount' => '15000.0000',
+                            'currency' => 'BDT',
+                            'trigger_stage_code' => 'visa_stamping',
+                            'priority' => 10,
+                            'is_active' => true,
+                            'created_by' => $admin->id,
+                        ]
+                    );
                 }
             });
         }

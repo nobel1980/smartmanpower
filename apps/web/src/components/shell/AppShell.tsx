@@ -16,6 +16,7 @@ import {
   Menu,
   ShieldCheck,
   Users,
+  Wallet,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -59,6 +60,8 @@ function renderIcon(name: NavIconName) {
       return <ClipboardCheck className="h-4 w-4 shrink-0" />;
     case "ledger":
       return <Landmark className="h-4 w-4 shrink-0" />;
+    case "receivables":
+      return <Wallet className="h-4 w-4 shrink-0" />;
     case "reports":
       return <BarChart3 className="h-4 w-4 shrink-0" />;
     case "branches":

@@ -2612,6 +2612,1042 @@
                 }
             }
         },
+        "/v1/finance/receivables": {
+            "get": {
+                "operationId": "v1.finance.receivables.index",
+                "tags": [
+                    "CandidateReceivable"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `CandidateReceivableResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CandidateReceivableResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "candidate",
+                                                            "schedule_items",
+                                                            "receipts",
+                                                            "refunds"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.receivables.store",
+                "tags": [
+                    "CandidateReceivable"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCandidateReceivableRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CandidateReceivableResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateReceivableResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "candidate",
+                                                        "schedule_items",
+                                                        "receipts",
+                                                        "refunds"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/receivables/{receivable}": {
+            "get": {
+                "operationId": "v1.finance.receivables.show",
+                "tags": [
+                    "CandidateReceivable"
+                ],
+                "parameters": [
+                    {
+                        "name": "receivable",
+                        "in": "path",
+                        "required": true,
+                        "description": "The receivable ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`CandidateReceivableResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateReceivableResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "candidate",
+                                                        "schedule_items",
+                                                        "receipts",
+                                                        "refunds"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/receivables/{receivable}/receipts": {
+            "post": {
+                "operationId": "v1.finance.receivables.receipts.store",
+                "tags": [
+                    "CandidateReceivable"
+                ],
+                "parameters": [
+                    {
+                        "name": "receivable",
+                        "in": "path",
+                        "required": true,
+                        "description": "The receivable ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCandidateReceiptRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CandidateReceiptResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateReceiptResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "deposit_account"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/receivables/{receivable}/recognize": {
+            "post": {
+                "operationId": "v1.finance.receivables.recognize",
+                "tags": [
+                    "CandidateReceivable"
+                ],
+                "parameters": [
+                    {
+                        "name": "receivable",
+                        "in": "path",
+                        "required": true,
+                        "description": "The receivable ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "recognition_date": {
+                                        "type": "string",
+                                        "format": "date"
+                                    }
+                                },
+                                "required": [
+                                    "recognition_date"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`CandidateReceivableResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateReceivableResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "candidate",
+                                                        "schedule_items",
+                                                        "receipts",
+                                                        "refunds"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/refunds": {
+            "get": {
+                "operationId": "v1.finance.refunds.index",
+                "tags": [
+                    "CandidateRefund"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `CandidateRefundResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CandidateRefundResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "receivable",
+                                                            "payout_account"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.refunds.store",
+                "tags": [
+                    "CandidateRefund"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCandidateRefundRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CandidateRefundResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateRefundResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "receivable",
+                                                        "payout_account"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/refunds/{refund}/approve": {
+            "post": {
+                "operationId": "v1.finance.refunds.approve",
+                "tags": [
+                    "CandidateRefund"
+                ],
+                "parameters": [
+                    {
+                        "name": "refund",
+                        "in": "path",
+                        "required": true,
+                        "description": "The refund ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "`CandidateRefundResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateRefundResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "receivable",
+                                                        "payout_account"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/refunds/{refund}/pay": {
+            "post": {
+                "operationId": "v1.finance.refunds.pay",
+                "tags": [
+                    "CandidateRefund"
+                ],
+                "parameters": [
+                    {
+                        "name": "refund",
+                        "in": "path",
+                        "required": true,
+                        "description": "The refund ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "payout_date": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "format": "date"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`CandidateRefundResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CandidateRefundResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "receivable",
+                                                        "payout_account"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/commissions": {
+            "get": {
+                "operationId": "v1.finance.commissions.index",
+                "tags": [
+                    "Commission"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `CommissionResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CommissionResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "sub_agent",
+                                                            "candidate",
+                                                            "rule"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.commissions.store",
+                "tags": [
+                    "Commission"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCommissionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CommissionResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CommissionResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "sub_agent",
+                                                        "candidate",
+                                                        "rule"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/commissions/{commission}/reverse": {
+            "post": {
+                "operationId": "v1.finance.commissions.reverse",
+                "tags": [
+                    "Commission"
+                ],
+                "parameters": [
+                    {
+                        "name": "commission",
+                        "in": "path",
+                        "required": true,
+                        "description": "The commission ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ReverseJournalEntryRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`CommissionResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CommissionResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "sub_agent",
+                                                        "candidate",
+                                                        "rule"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/payouts": {
+            "get": {
+                "operationId": "v1.finance.payouts.index",
+                "tags": [
+                    "CommissionPayout"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `CommissionPayoutResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CommissionPayoutResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "sub_agent",
+                                                            "payout_account",
+                                                            "items"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.payouts.store",
+                "tags": [
+                    "CommissionPayout"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCommissionPayoutRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CommissionPayoutResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CommissionPayoutResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "sub_agent",
+                                                        "payout_account",
+                                                        "items"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/commission-rules": {
+            "get": {
+                "operationId": "v1.finance.commission-rules.index",
+                "tags": [
+                    "CommissionRule"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `CommissionRuleResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "allOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CommissionRuleResource"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "required": [
+                                                            "sub_agent",
+                                                            "demand"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.commission-rules.store",
+                "tags": [
+                    "CommissionRule"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreCommissionRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`CommissionRuleResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CommissionRuleResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "sub_agent",
+                                                        "demand"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/commission-rules/{commissionRule}": {
+            "put": {
+                "operationId": "v1.finance.commission-rules.update",
+                "tags": [
+                    "CommissionRule"
+                ],
+                "parameters": [
+                    {
+                        "name": "commissionRule",
+                        "in": "path",
+                        "required": true,
+                        "description": "The commission rule ID",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateCommissionRuleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "`CommissionRuleResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "allOf": [
+                                                {
+                                                    "$ref": "#/components/schemas/CommissionRuleResource"
+                                                },
+                                                {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "sub_agent",
+                                                        "demand"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
         "/v1/demands": {
             "get": {
                 "operationId": "v1.demands.index",
@@ -3770,6 +4806,88 @@
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/v1/finance/exchange-rates": {
+            "get": {
+                "operationId": "v1.finance.exchange-rates.index",
+                "tags": [
+                    "ExchangeRate"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Array of `ExchangeRateResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/ExchangeRateResource"
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "v1.finance.exchange-rates.store",
+                "tags": [
+                    "ExchangeRate"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/StoreExchangeRateRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "`ExchangeRateResource`",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "$ref": "#/components/schemas/ExchangeRateResource"
+                                        }
+                                    },
+                                    "required": [
+                                        "data"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
                     },
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
@@ -9202,6 +10320,393 @@
                 ],
                 "title": "CandidateDocumentResource"
             },
+            "CandidateReceiptResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "receipt_no": {
+                        "type": "string"
+                    },
+                    "candidate_receivable_id": {
+                        "type": "string"
+                    },
+                    "payment_schedule_item_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "receipt_date": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "paid_currency": {
+                        "type": "string"
+                    },
+                    "exchange_rate_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "applied_rate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "payment_method": {
+                        "type": "string"
+                    },
+                    "deposit_account_id": {
+                        "type": "string"
+                    },
+                    "deposit_account": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "code",
+                            "name"
+                        ]
+                    },
+                    "reference_no": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "journal_entry_id": {
+                        "type": "string"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "receipt_no",
+                    "candidate_receivable_id",
+                    "payment_schedule_item_id",
+                    "receipt_date",
+                    "amount",
+                    "currency",
+                    "paid_amount",
+                    "paid_currency",
+                    "exchange_rate_id",
+                    "applied_rate",
+                    "payment_method",
+                    "deposit_account_id",
+                    "reference_no",
+                    "notes",
+                    "journal_entry_id",
+                    "created_at"
+                ],
+                "title": "CandidateReceiptResource"
+            },
+            "CandidateReceivableResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "receivable_code": {
+                        "type": "string"
+                    },
+                    "candidate_id": {
+                        "type": "string"
+                    },
+                    "candidate": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "candidate_code": {
+                                "type": "string"
+                            },
+                            "full_name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "candidate_code",
+                            "full_name"
+                        ]
+                    },
+                    "application_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "total_amount": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "refunded_amount": {
+                        "type": "string"
+                    },
+                    "remaining_amount": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "revenue_recognized_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "journal_entry_id": {
+                        "type": "string"
+                    },
+                    "recognition_journal_entry_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "schedule_items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PaymentScheduleItemResource"
+                        }
+                    },
+                    "receipts": {
+                        "type": "array",
+                        "items": {
+                            "allOf": [
+                                {
+                                    "$ref": "#/components/schemas/CandidateReceiptResource"
+                                },
+                                {
+                                    "type": "object",
+                                    "required": [
+                                        "deposit_account"
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "refunds": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CandidateRefundResource"
+                        }
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "receivable_code",
+                    "candidate_id",
+                    "application_id",
+                    "total_amount",
+                    "paid_amount",
+                    "refunded_amount",
+                    "remaining_amount",
+                    "currency",
+                    "status",
+                    "revenue_recognized_at",
+                    "journal_entry_id",
+                    "recognition_journal_entry_id",
+                    "notes",
+                    "created_at"
+                ],
+                "title": "CandidateReceivableResource"
+            },
+            "CandidateRefundResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "refund_no": {
+                        "type": "string"
+                    },
+                    "candidate_receivable_id": {
+                        "type": "string"
+                    },
+                    "receivable": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "receivable_code": {
+                                "type": "string"
+                            },
+                            "candidate_name": {
+                                "type": [
+                                    "string",
+                                    "null"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "receivable_code",
+                            "candidate_name"
+                        ]
+                    },
+                    "processing_task_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "refund_date": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "reason_type": {
+                        "type": "string"
+                    },
+                    "reason": {
+                        "type": "string"
+                    },
+                    "payout_account_id": {
+                        "type": "string"
+                    },
+                    "payout_account": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "code",
+                            "name"
+                        ]
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "journal_entry_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "approved_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "paid_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "refund_no",
+                    "candidate_receivable_id",
+                    "processing_task_id",
+                    "refund_date",
+                    "amount",
+                    "currency",
+                    "reason_type",
+                    "reason",
+                    "payout_account_id",
+                    "status",
+                    "journal_entry_id",
+                    "approved_at",
+                    "paid_at",
+                    "created_at"
+                ],
+                "title": "CandidateRefundResource"
+            },
             "CandidateResource": {
                 "type": "object",
                 "properties": {
@@ -9370,6 +10875,452 @@
                     }
                 },
                 "title": "CheckCandidateDuplicatesRequest"
+            },
+            "CommissionPayoutResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "payout_no": {
+                        "type": "string"
+                    },
+                    "sub_agent_id": {
+                        "type": "string"
+                    },
+                    "sub_agent": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "code"
+                        ]
+                    },
+                    "payout_date": {
+                        "type": "string"
+                    },
+                    "total_amount": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "paid_currency": {
+                        "type": "string"
+                    },
+                    "exchange_rate_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "applied_rate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "payment_method": {
+                        "type": "string"
+                    },
+                    "payout_account_id": {
+                        "type": "string"
+                    },
+                    "payout_account": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "code",
+                            "name"
+                        ]
+                    },
+                    "reference_no": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "journal_entry_id": {
+                        "type": "string"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "string"
+                                },
+                                "commission_id": {
+                                    "type": "string"
+                                },
+                                "commission_code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ]
+                                },
+                                "amount": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "id",
+                                "commission_id",
+                                "commission_code",
+                                "amount"
+                            ]
+                        }
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "payout_no",
+                    "sub_agent_id",
+                    "payout_date",
+                    "total_amount",
+                    "currency",
+                    "paid_amount",
+                    "paid_currency",
+                    "exchange_rate_id",
+                    "applied_rate",
+                    "payment_method",
+                    "payout_account_id",
+                    "reference_no",
+                    "notes",
+                    "journal_entry_id",
+                    "created_at"
+                ],
+                "title": "CommissionPayoutResource"
+            },
+            "CommissionResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "commission_code": {
+                        "type": "string"
+                    },
+                    "sub_agent_id": {
+                        "type": "string"
+                    },
+                    "sub_agent": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "code"
+                        ]
+                    },
+                    "candidate_id": {
+                        "type": "string"
+                    },
+                    "candidate": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "candidate_code": {
+                                "type": "string"
+                            },
+                            "full_name": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "candidate_code",
+                            "full_name"
+                        ]
+                    },
+                    "application_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "commission_rule_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "rule": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "calculation_type": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "calculation_type"
+                        ]
+                    },
+                    "stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "remaining_amount": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "accrual_journal_entry_id": {
+                        "type": "string"
+                    },
+                    "reversal_journal_entry_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "commission_code",
+                    "sub_agent_id",
+                    "candidate_id",
+                    "application_id",
+                    "commission_rule_id",
+                    "stage_code",
+                    "amount",
+                    "paid_amount",
+                    "remaining_amount",
+                    "currency",
+                    "status",
+                    "accrual_journal_entry_id",
+                    "reversal_journal_entry_id",
+                    "notes",
+                    "created_at"
+                ],
+                "title": "CommissionResource"
+            },
+            "CommissionRuleResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "sub_agent_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "sub_agent": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "name": {
+                                "type": "string"
+                            },
+                            "code": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "name",
+                            "code"
+                        ]
+                    },
+                    "demand_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "demand": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "properties": {
+                            "id": {
+                                "type": "string"
+                            },
+                            "demand_code": {
+                                "type": "string"
+                            },
+                            "title": {
+                                "type": "string"
+                            }
+                        },
+                        "required": [
+                            "id",
+                            "demand_code",
+                            "title"
+                        ]
+                    },
+                    "calculation_type": {
+                        "type": "string"
+                    },
+                    "fixed_amount": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "percent_rate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "currency": {
+                        "type": "string"
+                    },
+                    "trigger_stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "priority": {
+                        "type": "integer"
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "name",
+                    "sub_agent_id",
+                    "demand_id",
+                    "calculation_type",
+                    "fixed_amount",
+                    "percent_rate",
+                    "currency",
+                    "trigger_stage_code",
+                    "priority",
+                    "is_active",
+                    "created_at"
+                ],
+                "title": "CommissionRuleResource"
             },
             "ConfirmTwoFactorRequest": {
                 "type": "object",
@@ -9853,6 +11804,52 @@
                     "updated_at"
                 ],
                 "title": "EmployerResource"
+            },
+            "ExchangeRateResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "tenant_id": {
+                        "type": "string"
+                    },
+                    "base_currency": {
+                        "type": "string"
+                    },
+                    "quote_currency": {
+                        "type": "string"
+                    },
+                    "rate": {
+                        "type": "string"
+                    },
+                    "effective_date": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "tenant_id",
+                    "base_currency",
+                    "quote_currency",
+                    "rate",
+                    "effective_date",
+                    "source",
+                    "created_at"
+                ],
+                "title": "ExchangeRateResource"
             },
             "FiscalPeriodResource": {
                 "type": "object",
@@ -10348,6 +12345,49 @@
                     "admin_password"
                 ],
                 "title": "OnboardAgencyRequest"
+            },
+            "PaymentScheduleItemResource": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "installment_no": {
+                        "type": "integer"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "due_date": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "string"
+                    },
+                    "paid_amount": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "installment_no",
+                    "label",
+                    "stage_code",
+                    "due_date",
+                    "amount",
+                    "paid_amount",
+                    "status"
+                ],
+                "title": "PaymentScheduleItemResource"
             },
             "PipelineDefinitionResource": {
                 "type": "object",
@@ -11945,6 +13985,218 @@
                 ],
                 "title": "StoreBranchRequest"
             },
+            "StoreCandidateReceiptRequest": {
+                "type": "object",
+                "properties": {
+                    "receipt_no": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 40
+                    },
+                    "payment_schedule_item_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "receipt_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "paid_amount": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "paid_currency": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "exchange_rate_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "payment_method": {
+                        "type": "string",
+                        "enum": [
+                            "cash",
+                            "bank",
+                            "mobile_banking",
+                            "cheque"
+                        ]
+                    },
+                    "deposit_account_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "reference_no": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "receipt_date",
+                    "paid_amount",
+                    "payment_method",
+                    "deposit_account_id"
+                ],
+                "title": "StoreCandidateReceiptRequest"
+            },
+            "StoreCandidateReceivableRequest": {
+                "type": "object",
+                "properties": {
+                    "receivable_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 40
+                    },
+                    "candidate_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "application_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "issue_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "total_amount": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    },
+                    "installments": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "label": {
+                                    "type": "string",
+                                    "maxLength": 120
+                                },
+                                "due_date": {
+                                    "type": "string",
+                                    "format": "date"
+                                },
+                                "amount": {
+                                    "type": "string",
+                                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                                },
+                                "stage_code": {
+                                    "type": [
+                                        "string",
+                                        "null"
+                                    ],
+                                    "maxLength": 64
+                                }
+                            },
+                            "required": [
+                                "label",
+                                "due_date",
+                                "amount"
+                            ]
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "candidate_id",
+                    "issue_date",
+                    "currency",
+                    "total_amount",
+                    "installments"
+                ],
+                "title": "StoreCandidateReceivableRequest"
+            },
+            "StoreCandidateRefundRequest": {
+                "type": "object",
+                "properties": {
+                    "candidate_receivable_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "processing_task_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "refund_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "amount": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "reason_type": {
+                        "type": "string",
+                        "enum": [
+                            "visa_failed",
+                            "medical_unfit",
+                            "candidate_withdrew",
+                            "other"
+                        ]
+                    },
+                    "reason": {
+                        "type": "string",
+                        "maxLength": 500
+                    },
+                    "payout_account_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "required": [
+                    "candidate_receivable_id",
+                    "refund_date",
+                    "amount",
+                    "reason_type",
+                    "reason",
+                    "payout_account_id"
+                ],
+                "title": "StoreCandidateRefundRequest"
+            },
             "StoreCandidateRequest": {
                 "type": "object",
                 "properties": {
@@ -12190,6 +14442,237 @@
                     "phone"
                 ],
                 "title": "StoreCandidateRequest"
+            },
+            "StoreCommissionPayoutRequest": {
+                "type": "object",
+                "properties": {
+                    "sub_agent_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "payout_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "payout_account_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "payment_method": {
+                        "type": "string",
+                        "enum": [
+                            "cash",
+                            "bank",
+                            "mobile_banking",
+                            "cheque"
+                        ]
+                    },
+                    "paid_currency": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "exchange_rate_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "reference_no": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 120
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "commission_id": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                "amount": {
+                                    "type": "string",
+                                    "pattern": "^\\d+(\\.\\d{1,4})?$"
+                                }
+                            },
+                            "required": [
+                                "commission_id",
+                                "amount"
+                            ]
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "sub_agent_id",
+                    "payout_date",
+                    "payout_account_id",
+                    "payment_method",
+                    "items"
+                ],
+                "title": "StoreCommissionPayoutRequest"
+            },
+            "StoreCommissionRequest": {
+                "type": "object",
+                "properties": {
+                    "sub_agent_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "candidate_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "application_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "commission_rule_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 64
+                    },
+                    "entry_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "amount": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "base_amount": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "currency": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "notes": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "sub_agent_id",
+                    "candidate_id",
+                    "entry_date"
+                ],
+                "title": "StoreCommissionRequest"
+            },
+            "StoreCommissionRuleRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "sub_agent_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "demand_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "format": "uuid"
+                    },
+                    "calculation_type": {
+                        "type": "string",
+                        "enum": [
+                            "fixed",
+                            "percent",
+                            "per_stage"
+                        ]
+                    },
+                    "fixed_amount": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "percent_rate": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^\\d+(\\.\\d{1,4})?$"
+                    },
+                    "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "trigger_stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 64
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "name",
+                    "calculation_type",
+                    "currency"
+                ],
+                "title": "StoreCommissionRuleRequest"
             },
             "StoreDemandRequest": {
                 "type": "object",
@@ -12491,6 +14974,45 @@
                     "country"
                 ],
                 "title": "StoreEmployerRequest"
+            },
+            "StoreExchangeRateRequest": {
+                "type": "object",
+                "properties": {
+                    "base_currency": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "quote_currency": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z]{3}$",
+                        "minLength": 3,
+                        "maxLength": 3
+                    },
+                    "rate": {
+                        "type": "string",
+                        "pattern": "^\\d+(\\.\\d{1,8})?$"
+                    },
+                    "effective_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "source": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 64
+                    }
+                },
+                "required": [
+                    "base_currency",
+                    "quote_currency",
+                    "rate",
+                    "effective_date"
+                ],
+                "title": "StoreExchangeRateRequest"
             },
             "StoreFiscalPeriodRequest": {
                 "type": "object",
@@ -13427,6 +15949,31 @@
                     }
                 },
                 "title": "UpdateCandidateRequest"
+            },
+            "UpdateCommissionRuleRequest": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "maxLength": 120
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 9999
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    },
+                    "trigger_stage_code": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "maxLength": 64
+                    }
+                },
+                "title": "UpdateCommissionRuleRequest"
             },
             "UpdateDemandRequest": {
                 "type": "object",

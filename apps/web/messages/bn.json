@@ -53,6 +53,7 @@
     "pipeline": "পাইপলাইন",
     "processing": "প্রসেসিং",
     "ledger": "লেজার",
+    "receivables": "রিসিভেবল ও কমিশন",
     "reports": "রিপোর্টসমূহ",
     "branches": "শাখাসমূহ",
     "auditLogs": "অডিট লগ",
@@ -699,6 +700,140 @@
       "lockedSuccess": "পিরিয়ড লক করা হয়েছে।",
       "unlockedSuccess": "পিরিয়ড আনলক করা হয়েছে।",
       "empty": "কোনো পিরিয়ড এখনও তৈরি করা হয়নি।"
+    }
+  },
+  "Receivables": {
+    "title": "রিসিভেবল ও কমিশন",
+    "subtitle": "প্রার্থীর পেমেন্ট সিডিউল, রসিদ, ভিসা বাতিল রিফান্ড, সাব-এজেন্ট কমিশন, পেআউট ও বিনিময় হার।",
+    "noPermission": "রিসিভেবল ও কমিশন দেখার অনুমতি আপনার নেই।",
+    "tabs": {
+      "receivables": "রিসিভেবল ও রসিদ",
+      "refunds": "রিফান্ড",
+      "commissions": "কমিশন ও পেআউট",
+      "rates": "বিনিময় হার"
+    },
+    "common": {
+      "amount": "পরিমাণ",
+      "currency": "মুদ্রা",
+      "date": "তারিখ",
+      "status": "অবস্থা",
+      "account": "হিসাব খাত",
+      "method": "পেমেন্ট পদ্ধতি",
+      "reference": "রেফারেন্স নং",
+      "notes": "মন্তব্য",
+      "actions": "পদক্ষেপ",
+      "selectOption": "নির্বাচন করুন...",
+      "empty": "কোনো রেকর্ড পাওয়া যায়নি।",
+      "methods": {
+        "cash": "নগদ",
+        "bank": "ব্যাংক ট্রান্সফার",
+        "mobile_banking": "মোবাইল ব্যাংকিং",
+        "cheque": "চেক"
+      }
+    },
+    "recv": {
+      "newReceivable": "নতুন রিসিভেবল",
+      "recordReceipt": "রসিদ এন্ট্রি",
+      "recognizeRevenue": "আয় হিসেবে স্বীকৃতি",
+      "recognized": "আয় স্বীকৃত",
+      "candidate": "প্রার্থী",
+      "code": "রিসিভেবল নং",
+      "total": "মোট",
+      "paid": "পরিশোধিত",
+      "remaining": "বাকি",
+      "refunded": "ফেরতকৃত",
+      "schedule": "পেমেন্ট সিডিউল",
+      "receipts": "রসিদসমূহ",
+      "installmentLabel": "বিবরণ",
+      "dueDate": "শেষ তারিখ",
+      "addInstallment": "কিস্তি যোগ করুন",
+      "paidCurrency": "পরিশোধের মুদ্রা",
+      "paidAmount": "পরিশোধিত অর্থ",
+      "appliedRate": "প্রযোজ্য হার",
+      "createdSuccess": "রিসিভেবল তৈরি ও লেজারে পোস্ট হয়েছে।",
+      "receiptSuccess": "রসিদ সংরক্ষিত ও লেজারে পোস্ট হয়েছে।",
+      "recognizedSuccess": "বিলম্বিত আয় থেকে সেবা আয়ে স্থানান্তর সম্পন্ন হয়েছে।",
+      "statuses": {
+        "open": "খোলা",
+        "partial": "আংশিক",
+        "paid": "পরিশোধিত",
+        "refunded": "ফেরতকৃত",
+        "cancelled": "বাতিল"
+      },
+      "installmentStatuses": {
+        "pending": "অপেক্ষমাণ",
+        "partial": "আংশিক",
+        "paid": "পরিশোধিত",
+        "cancelled": "বাতিল"
+      }
+    },
+    "refunds": {
+      "requestRefund": "রিফান্ড আবেদন",
+      "refundNo": "রিফান্ড নং",
+      "receivable": "রিসিভেবল",
+      "reasonType": "কারণের ধরন",
+      "reason": "বিস্তারিত কারণ",
+      "approve": "অনুমোদন",
+      "pay": "রিফান্ড প্রদান",
+      "requestedSuccess": "রিফান্ড আবেদন জমা হয়েছে।",
+      "approvedSuccess": "রিফান্ড অনুমোদিত হয়েছে।",
+      "paidSuccess": "রিফান্ড প্রদান ও লেজারে পোস্ট হয়েছে।",
+      "reasons": {
+        "visa_failed": "ভিসা বাতিল",
+        "medical_unfit": "মেডিকেল আনফিট",
+        "candidate_withdrew": "প্রার্থী প্রত্যাহার",
+        "other": "অন্যান্য"
+      },
+      "statuses": {
+        "pending": "অপেক্ষমাণ",
+        "approved": "অনুমোদিত",
+        "paid": "পরিশোধিত",
+        "rejected": "বাতিল"
+      }
+    },
+    "comm": {
+      "rulesTitle": "কমিশন নিয়মাবলি",
+      "newRule": "নতুন নিয়ম",
+      "ruleName": "নিয়মের নাম",
+      "subAgent": "সাব-এজেন্ট",
+      "allAgents": "সকল সাব-এজেন্ট (ডিফল্ট)",
+      "calcType": "হিসাবের ধরন",
+      "fixedAmount": "নির্দিষ্ট পরিমাণ",
+      "percentRate": "শতাংশ (%)",
+      "triggerStage": "ট্রিগার ধাপ কোড",
+      "priority": "অগ্রাধিকার",
+      "accrueTitle": "অর্জিত কমিশনসমূহ",
+      "accrue": "কমিশন ধার্য করুন",
+      "reverse": "রিভার্স",
+      "reverseReason": "রিভার্স করার কারণ",
+      "payoutTitle": "সাব-এজেন্ট পেআউট",
+      "recordPayout": "পেআউট প্রদান",
+      "selectCommissions": "পরিশোধের জন্য কমিশন নির্বাচন করুন",
+      "payoutCurrency": "প্রদানের মুদ্রা",
+      "ruleCreated": "কমিশন নিয়ম তৈরি হয়েছে।",
+      "accruedSuccess": "কমিশন ধার্য ও লেজারে পোস্ট হয়েছে।",
+      "reversedSuccess": "কমিশন এন্ট্রি রিভার্স করা হয়েছে।",
+      "payoutSuccess": "পেআউট লেজারে পোস্ট হয়েছে।",
+      "calcTypes": {
+        "fixed": "নির্দিষ্ট",
+        "percent": "শতাংশ",
+        "per_stage": "ধাপভিত্তিক"
+      },
+      "statuses": {
+        "accrued": "ধার্যকৃত",
+        "partial": "আংশিক",
+        "paid": "পরিশোধিত",
+        "reversed": "রিভার্সকৃত"
+      }
+    },
+    "rates": {
+      "saveRate": "বিনিময় হার সংরক্ষণ",
+      "base": "মূল মুদ্রা",
+      "quote": "লক্ষ্য মুদ্রা",
+      "rate": "হার (১ মূল = ? লক্ষ্য)",
+      "effectiveDate": "কার্যকর তারিখ",
+      "source": "উৎস (ঐচ্ছিক)",
+      "savedSuccess": "বিনিময় হার সংরক্ষিত হয়েছে।"
     }
   }
 }

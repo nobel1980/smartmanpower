@@ -9,6 +9,12 @@ use App\Domain\Agency\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorController;
 use App\Domain\Agency\Http\Controllers\BranchController;
 use App\Domain\Finance\Http\Controllers\AccountController;
+use App\Domain\Finance\Http\Controllers\CandidateReceivableController;
+use App\Domain\Finance\Http\Controllers\CandidateRefundController;
+use App\Domain\Finance\Http\Controllers\CommissionController;
+use App\Domain\Finance\Http\Controllers\CommissionPayoutController;
+use App\Domain\Finance\Http\Controllers\CommissionRuleController;
+use App\Domain\Finance\Http\Controllers\ExchangeRateController;
 use App\Domain\Finance\Http\Controllers\FiscalPeriodController;
 use App\Domain\Finance\Http\Controllers\JournalEntryController;
 use App\Domain\Finance\Http\Controllers\LedgerReportController;
@@ -171,6 +177,33 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('/periods/{period}/unlock', [FiscalPeriodController::class, 'unlock'])->name('periods.unlock');
 
             Route::get('/trial-balance', [LedgerReportController::class, 'trialBalance'])->name('trial-balance');
+
+            Route::get('/exchange-rates', [ExchangeRateController::class, 'index'])->name('exchange-rates.index');
+            Route::post('/exchange-rates', [ExchangeRateController::class, 'store'])->name('exchange-rates.store');
+
+            Route::get('/receivables', [CandidateReceivableController::class, 'index'])->name('receivables.index');
+            Route::post('/receivables', [CandidateReceivableController::class, 'store'])->name('receivables.store');
+            Route::get('/receivables/{receivable}', [CandidateReceivableController::class, 'show'])->name('receivables.show');
+            Route::post('/receivables/{receivable}/receipts', [CandidateReceivableController::class, 'recordReceipt'])
+                ->name('receivables.receipts.store');
+            Route::post('/receivables/{receivable}/recognize', [CandidateReceivableController::class, 'recognize'])
+                ->name('receivables.recognize');
+
+            Route::get('/refunds', [CandidateRefundController::class, 'index'])->name('refunds.index');
+            Route::post('/refunds', [CandidateRefundController::class, 'store'])->name('refunds.store');
+            Route::post('/refunds/{refund}/approve', [CandidateRefundController::class, 'approve'])->name('refunds.approve');
+            Route::post('/refunds/{refund}/pay', [CandidateRefundController::class, 'pay'])->name('refunds.pay');
+
+            Route::get('/commission-rules', [CommissionRuleController::class, 'index'])->name('commission-rules.index');
+            Route::post('/commission-rules', [CommissionRuleController::class, 'store'])->name('commission-rules.store');
+            Route::put('/commission-rules/{commissionRule}', [CommissionRuleController::class, 'update'])->name('commission-rules.update');
+
+            Route::get('/commissions', [CommissionController::class, 'index'])->name('commissions.index');
+            Route::post('/commissions', [CommissionController::class, 'store'])->name('commissions.store');
+            Route::post('/commissions/{commission}/reverse', [CommissionController::class, 'reverse'])->name('commissions.reverse');
+
+            Route::get('/payouts', [CommissionPayoutController::class, 'index'])->name('payouts.index');
+            Route::post('/payouts', [CommissionPayoutController::class, 'store'])->name('payouts.store');
         });
     });
 });

@@ -729,6 +729,157 @@ export interface AccountStatementData {
   }>;
 }
 
+export interface ExchangeRateItem {
+  id: string;
+  tenant_id: string;
+  base_currency: string;
+  quote_currency: string;
+  rate: string;
+  effective_date: string;
+  source: string | null;
+  created_at: string | null;
+}
+
+export interface PaymentScheduleItemData {
+  id: string;
+  installment_no: number;
+  label: string;
+  stage_code: string | null;
+  due_date: string;
+  amount: string;
+  paid_amount: string;
+  status: "pending" | "partial" | "paid" | "cancelled";
+}
+
+export interface CandidateReceiptItem {
+  id: string;
+  receipt_no: string;
+  candidate_receivable_id: string;
+  payment_schedule_item_id: string | null;
+  receipt_date: string;
+  amount: string;
+  currency: string;
+  paid_amount: string;
+  paid_currency: string;
+  exchange_rate_id: string | null;
+  applied_rate: string | null;
+  payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+  deposit_account_id: string;
+  deposit_account?: { id: string; code: string; name: string } | null;
+  reference_no: string | null;
+  notes: string | null;
+  journal_entry_id: string;
+  created_at: string | null;
+}
+
+export interface CandidateRefundItem {
+  id: string;
+  tenant_id: string;
+  refund_no: string;
+  candidate_receivable_id: string;
+  receivable?: { id: string; receivable_code: string; candidate_name: string | null } | null;
+  processing_task_id: string | null;
+  refund_date: string;
+  amount: string;
+  currency: string;
+  reason_type: "visa_failed" | "medical_unfit" | "candidate_withdrew" | "other";
+  reason: string;
+  payout_account_id: string;
+  payout_account?: { id: string; code: string; name: string } | null;
+  status: "pending" | "approved" | "paid" | "rejected";
+  journal_entry_id: string | null;
+  approved_at: string | null;
+  paid_at: string | null;
+  created_at: string | null;
+}
+
+export interface CandidateReceivableItem {
+  id: string;
+  tenant_id: string;
+  receivable_code: string;
+  candidate_id: string;
+  candidate?: { id: string; candidate_code: string; full_name: string } | null;
+  application_id: string | null;
+  total_amount: string;
+  paid_amount: string;
+  refunded_amount: string;
+  remaining_amount: string;
+  currency: string;
+  status: "open" | "partial" | "paid" | "refunded" | "cancelled";
+  revenue_recognized_at: string | null;
+  journal_entry_id: string;
+  recognition_journal_entry_id: string | null;
+  notes: string | null;
+  schedule_items?: PaymentScheduleItemData[];
+  receipts?: CandidateReceiptItem[];
+  refunds?: CandidateRefundItem[];
+  created_at: string | null;
+}
+
+export interface CommissionRuleItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  sub_agent_id: string | null;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  demand_id: string | null;
+  demand?: { id: string; demand_code: string; title: string } | null;
+  calculation_type: "fixed" | "percent" | "per_stage";
+  fixed_amount: string | null;
+  percent_rate: string | null;
+  currency: string;
+  trigger_stage_code: string | null;
+  priority: number;
+  is_active: boolean;
+  created_at: string | null;
+}
+
+export interface CommissionItem {
+  id: string;
+  tenant_id: string;
+  commission_code: string;
+  sub_agent_id: string;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  candidate_id: string;
+  candidate?: { id: string; candidate_code: string; full_name: string } | null;
+  application_id: string | null;
+  commission_rule_id: string | null;
+  rule?: { id: string; name: string; calculation_type: string } | null;
+  stage_code: string | null;
+  amount: string;
+  paid_amount: string;
+  remaining_amount: string;
+  currency: string;
+  status: "accrued" | "partial" | "paid" | "reversed";
+  accrual_journal_entry_id: string;
+  reversal_journal_entry_id: string | null;
+  notes: string | null;
+  created_at: string | null;
+}
+
+export interface CommissionPayoutItemData {
+  id: string;
+  tenant_id: string;
+  payout_no: string;
+  sub_agent_id: string;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  payout_date: string;
+  total_amount: string;
+  currency: string;
+  paid_amount: string;
+  paid_currency: string;
+  exchange_rate_id: string | null;
+  applied_rate: string | null;
+  payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+  payout_account_id: string;
+  payout_account?: { id: string; code: string; name: string } | null;
+  reference_no: string | null;
+  notes: string | null;
+  journal_entry_id: string;
+  items?: Array<{ id: string; commission_id: string; commission_code: string | null; amount: string }>;
+  created_at: string | null;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

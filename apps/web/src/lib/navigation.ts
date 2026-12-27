@@ -7,6 +7,7 @@ export type NavIconName =
   | "pipeline"
   | "processing"
   | "ledger"
+  | "receivables"
   | "reports"
   | "branches"
   | "audit"
@@ -24,6 +25,7 @@ export interface NavItem {
     | "pipeline"
     | "processing"
     | "ledger"
+    | "receivables"
     | "reports"
     | "branches"
     | "auditLogs"
@@ -87,6 +89,13 @@ export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
     href: "/finance/ledger",
     labelKey: "ledger",
     icon: "ledger",
+    requiredCapability: "finance.view",
+  },
+  {
+    id: "receivables",
+    href: "/finance/receivables",
+    labelKey: "receivables",
+    icon: "receivables",
     requiredCapability: "finance.view",
   },
   {

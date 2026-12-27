@@ -6,6 +6,12 @@ use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
 use App\Domain\Finance\Models\Account;
+use App\Domain\Finance\Models\CandidateReceivable;
+use App\Domain\Finance\Models\CandidateRefund;
+use App\Domain\Finance\Models\Commission;
+use App\Domain\Finance\Models\CommissionPayout;
+use App\Domain\Finance\Models\CommissionRule;
+use App\Domain\Finance\Models\ExchangeRate;
 use App\Domain\Finance\Models\FiscalPeriod;
 use App\Domain\Finance\Models\JournalEntry;
 use App\Domain\Finance\Policies\FinancePolicy;
@@ -83,5 +89,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Account::class, FinancePolicy::class);
         Gate::policy(JournalEntry::class, FinancePolicy::class);
         Gate::policy(FiscalPeriod::class, FinancePolicy::class);
+        Gate::policy(ExchangeRate::class, FinancePolicy::class);
+        Gate::policy(CandidateReceivable::class, FinancePolicy::class);
+        Gate::policy(CandidateRefund::class, FinancePolicy::class);
+        Gate::policy(CommissionRule::class, FinancePolicy::class);
+        Gate::policy(Commission::class, FinancePolicy::class);
+        Gate::policy(CommissionPayout::class, FinancePolicy::class);
     }
 }

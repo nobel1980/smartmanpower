@@ -340,6 +340,198 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/finance/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.receivables.index"];
+        put?: never;
+        post: operations["v1.finance.receivables.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.receivables.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.receivables.receipts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}/recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.receivables.recognize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.refunds.index"];
+        put?: never;
+        post: operations["v1.finance.refunds.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds/{refund}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.refunds.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds/{refund}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.refunds.pay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.commissions.index"];
+        put?: never;
+        post: operations["v1.finance.commissions.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commissions/{commission}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.commissions.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.payouts.index"];
+        put?: never;
+        post: operations["v1.finance.payouts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commission-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.commission-rules.index"];
+        put?: never;
+        post: operations["v1.finance.commission-rules.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commission-rules/{commissionRule}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.finance.commission-rules.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/demands": {
         parameters: {
             query?: never;
@@ -463,6 +655,22 @@ export interface paths {
         put: operations["v1.employers.update"];
         post?: never;
         delete: operations["v1.employers.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/exchange-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.exchange-rates.index"];
+        put?: never;
+        post: operations["v1.finance.exchange-rates.store"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1300,6 +1508,87 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** CandidateReceiptResource */
+        CandidateReceiptResource: {
+            id: string;
+            receipt_no: string;
+            candidate_receivable_id: string;
+            payment_schedule_item_id: string | null;
+            receipt_date: string;
+            amount: string;
+            currency: string;
+            paid_amount: string;
+            paid_currency: string;
+            exchange_rate_id: string | null;
+            applied_rate: string | null;
+            payment_method: string;
+            deposit_account_id: string;
+            deposit_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            reference_no: string | null;
+            notes: string | null;
+            journal_entry_id: string;
+            created_at: string | null;
+        };
+        /** CandidateReceivableResource */
+        CandidateReceivableResource: {
+            id: string;
+            tenant_id: string;
+            receivable_code: string;
+            candidate_id: string;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+            } | null;
+            application_id: string | null;
+            total_amount: string;
+            paid_amount: string;
+            refunded_amount: string;
+            remaining_amount: string;
+            currency: string;
+            status: string;
+            revenue_recognized_at: string | null;
+            journal_entry_id: string;
+            recognition_journal_entry_id: string | null;
+            notes: string | null;
+            schedule_items?: components["schemas"]["PaymentScheduleItemResource"][];
+            receipts?: (components["schemas"]["CandidateReceiptResource"] & Record<string, never>)[];
+            refunds?: components["schemas"]["CandidateRefundResource"][];
+            created_at: string | null;
+        };
+        /** CandidateRefundResource */
+        CandidateRefundResource: {
+            id: string;
+            tenant_id: string;
+            refund_no: string;
+            candidate_receivable_id: string;
+            receivable?: {
+                id: string;
+                receivable_code: string;
+                candidate_name: string | null;
+            } | null;
+            processing_task_id: string | null;
+            refund_date: string;
+            amount: string;
+            currency: string;
+            reason_type: string;
+            reason: string;
+            payout_account_id: string;
+            payout_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            status: string;
+            journal_entry_id: string | null;
+            approved_at: string | null;
+            paid_at: string | null;
+            created_at: string | null;
+        };
         /** CandidateResource */
         CandidateResource: {
             id: string;
@@ -1334,6 +1623,103 @@ export interface components {
             phone?: string | null;
             /** Format: uuid */
             ignore_id?: string | null;
+        };
+        /** CommissionPayoutResource */
+        CommissionPayoutResource: {
+            id: string;
+            tenant_id: string;
+            payout_no: string;
+            sub_agent_id: string;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            payout_date: string;
+            total_amount: string;
+            currency: string;
+            paid_amount: string;
+            paid_currency: string;
+            exchange_rate_id: string | null;
+            applied_rate: string | null;
+            payment_method: string;
+            payout_account_id: string;
+            payout_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            reference_no: string | null;
+            notes: string | null;
+            journal_entry_id: string;
+            items?: {
+                id: string;
+                commission_id: string;
+                commission_code: string | null;
+                amount: string;
+            }[];
+            created_at: string | null;
+        };
+        /** CommissionResource */
+        CommissionResource: {
+            id: string;
+            tenant_id: string;
+            commission_code: string;
+            sub_agent_id: string;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            candidate_id: string;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+            } | null;
+            application_id: string | null;
+            commission_rule_id: string | null;
+            rule?: {
+                id: string;
+                name: string;
+                calculation_type: string;
+            } | null;
+            stage_code: string | null;
+            amount: string;
+            paid_amount: string;
+            remaining_amount: string;
+            currency: string;
+            status: string;
+            accrual_journal_entry_id: string;
+            reversal_journal_entry_id: string | null;
+            notes: string | null;
+            created_at: string | null;
+        };
+        /** CommissionRuleResource */
+        CommissionRuleResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            sub_agent_id: string | null;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            demand_id: string | null;
+            demand?: {
+                id: string;
+                demand_code: string;
+                title: string;
+            } | null;
+            calculation_type: string;
+            fixed_amount: string | null;
+            percent_rate: string | null;
+            currency: string;
+            trigger_stage_code: string | null;
+            priority: number;
+            is_active: boolean;
+            created_at: string | null;
         };
         /** ConfirmTwoFactorRequest */
         ConfirmTwoFactorRequest: {
@@ -1432,6 +1818,17 @@ export interface components {
             }[];
             created_at: string | null;
             updated_at: string | null;
+        };
+        /** ExchangeRateResource */
+        ExchangeRateResource: {
+            id: string;
+            tenant_id: string;
+            base_currency: string;
+            quote_currency: string;
+            rate: string;
+            effective_date: string;
+            source: string | null;
+            created_at: string | null;
         };
         /** FiscalPeriodResource */
         FiscalPeriodResource: {
@@ -1543,6 +1940,17 @@ export interface components {
             hq_branch_name?: string | null;
             hq_branch_code?: string | null;
             hq_branch_city?: string | null;
+        };
+        /** PaymentScheduleItemResource */
+        PaymentScheduleItemResource: {
+            id: string;
+            installment_no: number;
+            label: string;
+            stage_code: string | null;
+            due_date: string;
+            amount: string;
+            paid_amount: string;
+            status: string;
         };
         /** PipelineDefinitionResource */
         PipelineDefinitionResource: {
@@ -1885,6 +2293,59 @@ export interface components {
             city?: string | null;
             is_active?: boolean;
         };
+        /** StoreCandidateReceiptRequest */
+        StoreCandidateReceiptRequest: {
+            receipt_no?: string | null;
+            /** Format: uuid */
+            payment_schedule_item_id?: string | null;
+            /** Format: date */
+            receipt_date: string;
+            paid_amount: string;
+            paid_currency?: string | null;
+            /** Format: uuid */
+            exchange_rate_id?: string | null;
+            /** @enum {string} */
+            payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+            /** Format: uuid */
+            deposit_account_id: string;
+            reference_no?: string | null;
+            notes?: string | null;
+        };
+        /** StoreCandidateReceivableRequest */
+        StoreCandidateReceivableRequest: {
+            receivable_code?: string | null;
+            /** Format: uuid */
+            candidate_id: string;
+            /** Format: uuid */
+            application_id?: string | null;
+            /** Format: date */
+            issue_date: string;
+            currency: string;
+            total_amount: string;
+            notes?: string | null;
+            installments: {
+                label: string;
+                /** Format: date */
+                due_date: string;
+                amount: string;
+                stage_code?: string | null;
+            }[];
+        };
+        /** StoreCandidateRefundRequest */
+        StoreCandidateRefundRequest: {
+            /** Format: uuid */
+            candidate_receivable_id: string;
+            /** Format: uuid */
+            processing_task_id?: string | null;
+            /** Format: date */
+            refund_date: string;
+            amount: string;
+            /** @enum {string} */
+            reason_type: "visa_failed" | "medical_unfit" | "candidate_withdrew" | "other";
+            reason: string;
+            /** Format: uuid */
+            payout_account_id: string;
+        };
         /** StoreCandidateRequest */
         StoreCandidateRequest: {
             candidate_code?: string | null;
@@ -1932,6 +2393,61 @@ export interface components {
                 end_date?: string | null;
                 description?: string | null;
             }[];
+        };
+        /** StoreCommissionPayoutRequest */
+        StoreCommissionPayoutRequest: {
+            /** Format: uuid */
+            sub_agent_id: string;
+            /** Format: date */
+            payout_date: string;
+            /** Format: uuid */
+            payout_account_id: string;
+            /** @enum {string} */
+            payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+            paid_currency?: string | null;
+            /** Format: uuid */
+            exchange_rate_id?: string | null;
+            reference_no?: string | null;
+            notes?: string | null;
+            items: {
+                /** Format: uuid */
+                commission_id: string;
+                amount: string;
+            }[];
+        };
+        /** StoreCommissionRequest */
+        StoreCommissionRequest: {
+            /** Format: uuid */
+            sub_agent_id: string;
+            /** Format: uuid */
+            candidate_id: string;
+            /** Format: uuid */
+            application_id?: string | null;
+            /** Format: uuid */
+            commission_rule_id?: string | null;
+            stage_code?: string | null;
+            /** Format: date */
+            entry_date: string;
+            amount?: string | null;
+            base_amount?: string | null;
+            currency?: string | null;
+            notes?: string | null;
+        };
+        /** StoreCommissionRuleRequest */
+        StoreCommissionRuleRequest: {
+            name: string;
+            /** Format: uuid */
+            sub_agent_id?: string | null;
+            /** Format: uuid */
+            demand_id?: string | null;
+            /** @enum {string} */
+            calculation_type: "fixed" | "percent" | "per_stage";
+            fixed_amount?: string | null;
+            percent_rate?: string | null;
+            currency: string;
+            trigger_stage_code?: string | null;
+            priority?: number;
+            is_active?: boolean;
         };
         /** StoreDemandRequest */
         StoreDemandRequest: {
@@ -1987,6 +2503,15 @@ export interface components {
                 whatsapp?: string | null;
                 is_primary?: boolean | null;
             }[] | null;
+        };
+        /** StoreExchangeRateRequest */
+        StoreExchangeRateRequest: {
+            base_currency: string;
+            quote_currency: string;
+            rate: string;
+            /** Format: date */
+            effective_date: string;
+            source?: string | null;
         };
         /** StoreFiscalPeriodRequest */
         StoreFiscalPeriodRequest: {
@@ -2193,6 +2718,13 @@ export interface components {
                 end_date?: string | null;
                 description?: string | null;
             }[];
+        };
+        /** UpdateCommissionRuleRequest */
+        UpdateCommissionRuleRequest: {
+            name?: string;
+            priority?: number;
+            is_active?: boolean;
+            trigger_stage_code?: string | null;
         };
         /** UpdateDemandRequest */
         UpdateDemandRequest: {
@@ -3420,6 +3952,499 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.finance.receivables.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateReceivableResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.receivables.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateReceivableRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.receivables.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.receivables.receipts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateReceiptRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateReceiptResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.receivables.recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    recognition_date: string;
+                };
+            };
+        };
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateRefundResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.refunds.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateRefundResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The refund ID */
+                refund: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The refund ID */
+                refund: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    payout_date?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commissions.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.commissions.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commissions.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The commission ID */
+                commission: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.payouts.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionPayoutResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionPayoutResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.payouts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionPayoutRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionPayoutResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionPayoutResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commission-rules.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionRuleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionRuleResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.commission-rules.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionRuleResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionRuleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commission-rules.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The commission rule ID */
+                commissionRule: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommissionRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionRuleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionRuleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.demands.index": {
         parameters: {
             query?: {
@@ -3887,6 +4912,59 @@ export interface operations {
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.exchange-rates.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.exchange-rates.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreExchangeRateRequest"];
+            };
+        };
+        responses: {
+            /** @description `ExchangeRateResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.finance.periods.index": {

@@ -27,6 +27,24 @@ final class AccountCatalog
 
     public const BALANCE_CREDIT = 'credit';
 
+    public const CODE_CASH = '1000';
+
+    public const CODE_BANK = '1100';
+
+    public const CODE_CANDIDATE_RECEIVABLES = '1200';
+
+    public const CODE_SUB_AGENT_PAYABLES = '2000';
+
+    public const CODE_DEFERRED_REVENUE = '2100';
+
+    public const CODE_OWNER_EQUITY = '3000';
+
+    public const CODE_FX_CLEARING = '3900';
+
+    public const CODE_SERVICE_REVENUE = '4000';
+
+    public const CODE_COMMISSION_EXPENSE = '5000';
+
     /** @var list<string> */
     public const NORMAL_BALANCES = [
         self::BALANCE_DEBIT,
@@ -105,12 +123,20 @@ final class AccountCatalog
                 'description' => 'Candidate deposits received prior to deployment recognition.',
             ],
             [
-                'code' => '3000',
+                'code' => self::CODE_OWNER_EQUITY,
                 'name' => 'Owner Equity',
                 'type' => self::TYPE_EQUITY,
                 'normal_balance' => self::BALANCE_CREDIT,
                 'is_system' => true,
                 'description' => 'Paid-in capital and retained earnings.',
+            ],
+            [
+                'code' => self::CODE_FX_CLEARING,
+                'name' => 'FX Currency Clearing',
+                'type' => self::TYPE_EQUITY,
+                'normal_balance' => self::BALANCE_CREDIT,
+                'is_system' => true,
+                'description' => 'Multi-currency Selinger trading clearing account keeping cross-currency journal entries balanced per currency.',
             ],
             [
                 'code' => '4000',
