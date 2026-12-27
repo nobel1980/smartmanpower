@@ -14,6 +14,8 @@ use App\Domain\Platform\Models\Tenant;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
 use App\Domain\Recruitment\Models\Candidate;
 use App\Domain\Recruitment\Models\CandidateDocument;
+use App\Domain\Recruitment\Models\Demand;
+use App\Domain\Recruitment\Models\Employer;
 use App\Domain\Recruitment\Models\SubAgent;
 use App\Domain\Recruitment\Support\DocumentTypeCatalog;
 use App\Models\User;
@@ -230,6 +232,83 @@ class DatabaseSeeder extends Seeder
                             'verified_by' => $admin->id,
                             'verified_at' => now(),
                             'created_by' => $admin->id,
+                        ]);
+                    }
+
+                    $employer = Employer::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'employer_code' => 'EMP-ALPHA-0001'],
+                        [
+                            'company_name' => 'Al-Riyadh Technical Contracting',
+                            'country' => 'Saudi Arabia',
+                            'city' => 'Riyadh',
+                            'industry' => 'Engineering & Construction',
+                            'license_number' => 'CR-1010456789',
+                            'is_active' => true,
+                            'created_by' => $admin->id,
+                        ]
+                    );
+
+                    if (! $employer->contacts()->exists()) {
+                        $employer->contacts()->create([
+                            'tenant_id' => $tenant->id,
+                            'name' => 'Faisal Al-Harbi',
+                            'designation' => 'HR Director',
+                            'email' => 'faisal@alriyadh-tech.example',
+                            'phone' => '+966501234567',
+                            'whatsapp' => '+966501234567',
+                            'is_primary' => true,
+                        ]);
+                    }
+
+                    $demand = Demand::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'demand_code' => 'DEM-ALPHA-0001'],
+                        [
+                            'employer_id' => $employer->id,
+                            'branch_id' => $branch?->id,
+                            'title' => 'Riyadh Metro Electrical & Plumbing Crew',
+                            'destination_country' => 'Saudi Arabia',
+                            'status' => Demand::STATUS_OPEN,
+                            'deadline' => now()->addDays(45)->toDateString(),
+                            'notes' => 'Two-year renewable contract with medical coverage.',
+                            'status_changed_at' => now(),
+                            'created_by' => $admin->id,
+                        ]
+                    );
+
+                    if (! $demand->positions()->exists()) {
+                        $demand->positions()->createMany([
+                            [
+                                'tenant_id' => $tenant->id,
+                                'trade' => 'Electrician',
+                                'quantity' => 25,
+                                'filled_quantity' => 0,
+                                'salary_amount' => '1800.0000',
+                                'salary_currency' => 'SAR',
+                                'gender_requirement' => 'male',
+                                'min_age' => 22,
+                                'max_age' => 42,
+                                'min_experience_years' => 2,
+                                'food_provided' => true,
+                                'accommodation_provided' => true,
+                                'overtime_provided' => true,
+                                'deadline' => now()->addDays(45)->toDateString(),
+                            ],
+                            [
+                                'tenant_id' => $tenant->id,
+                                'trade' => 'Plumber',
+                                'quantity' => 15,
+                                'filled_quantity' => 0,
+                                'salary_amount' => '1650.0000',
+                                'salary_currency' => 'SAR',
+                                'gender_requirement' => 'male',
+                                'min_age' => 22,
+                                'max_age' => 42,
+                                'min_experience_years' => 2,
+                                'food_provided' => true,
+                                'accommodation_provided' => true,
+                                'overtime_provided' => true,
+                                'deadline' => now()->addDays(45)->toDateString(),
+                            ],
                         ]);
                     }
                 }

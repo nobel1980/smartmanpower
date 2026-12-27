@@ -2,7 +2,9 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Briefcase,
   Building2,
+  ClipboardList,
   FileSearch,
   FileText,
   LayoutDashboard,
@@ -43,6 +45,10 @@ function renderIcon(name: NavIconName) {
       return <Users className="h-4 w-4 shrink-0" />;
     case "documents":
       return <FileText className="h-4 w-4 shrink-0" />;
+    case "employers":
+      return <Briefcase className="h-4 w-4 shrink-0" />;
+    case "demands":
+      return <ClipboardList className="h-4 w-4 shrink-0" />;
     case "branches":
       return <Building2 className="h-4 w-4 shrink-0" />;
     case "audit":
