@@ -536,6 +536,67 @@ export interface RecruiterPerformanceReportData {
   }>;
 }
 
+export interface ProcessingAttachmentItem {
+  id: string;
+  label: string | null;
+  file: StoredFileSummary | null;
+  can_download: boolean;
+  created_at: string | null;
+}
+
+export interface ProcessingTaskItem {
+  id: string;
+  tenant_id: string;
+  task_code: string;
+  application_id: string;
+  task_type: string;
+  status: string;
+  title: string | null;
+  scheduled_at: string | null;
+  submitted_at: string | null;
+  completed_at: string | null;
+  expires_at: string | null;
+  reference_no_last4: string | null;
+  metadata: Record<string, unknown>;
+  auto_transition_stage_id: string | null;
+  auto_transition_stage?: { id: string; name: string; code: string } | null;
+  assigned_to: string | null;
+  assignee?: { id: string; name: string } | null;
+  application?: {
+    id: string;
+    application_code: string;
+    candidate: { id: string; candidate_code: string; full_name: string } | null;
+    demand: { id: string; demand_code: string; title: string } | null;
+    current_stage: { id: string; name: string; code: string } | null;
+  } | null;
+  attachments?: ProcessingAttachmentItem[];
+  notes: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface ProcessingTaskDetailItem extends ProcessingTaskItem {
+  reference_no: string | null;
+  medical_result: string | null;
+}
+
+export interface AutoTransitionResult {
+  fired: boolean;
+  to_stage_code: string | null;
+  reason: string | null;
+}
+
+export interface ProcessingTransitionRuleItem {
+  id: string;
+  pipeline_definition_id: string;
+  task_type: string;
+  trigger_status: string;
+  target_stage_id: string;
+  target_stage_name: string | null;
+  target_stage_code: string | null;
+  is_active: boolean;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

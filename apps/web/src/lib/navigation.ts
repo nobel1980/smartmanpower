@@ -5,6 +5,7 @@ export type NavIconName =
   | "employers"
   | "demands"
   | "pipeline"
+  | "processing"
   | "reports"
   | "branches"
   | "audit"
@@ -20,6 +21,7 @@ export interface NavItem {
     | "employers"
     | "demands"
     | "pipeline"
+    | "processing"
     | "reports"
     | "branches"
     | "auditLogs"
@@ -70,6 +72,13 @@ export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
     labelKey: "pipeline",
     icon: "pipeline",
     requiredCapability: "pipeline.view",
+  },
+  {
+    id: "processing",
+    href: "/processing",
+    labelKey: "processing",
+    icon: "processing",
+    requiredCapability: "processing.view",
   },
   {
     id: "reports",

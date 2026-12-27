@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
+use App\Domain\Processing\Models\ProcessingTask;
+use App\Domain\Processing\Policies\ProcessingTaskPolicy;
 use App\Domain\Recruitment\Models\Application;
 use App\Domain\Recruitment\Models\Candidate;
 use App\Domain\Recruitment\Models\CandidateDocument;
@@ -72,6 +74,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Demand::class, DemandPolicy::class);
         Gate::policy(PipelineDefinition::class, PipelineDefinitionPolicy::class);
         Gate::policy(Application::class, ApplicationPolicy::class);
+        Gate::policy(ProcessingTask::class, ProcessingTaskPolicy::class);
         Gate::policy(SubAgent::class, SubAgentPolicy::class);
     }
 }

@@ -439,3 +439,38 @@ All reporting views execute with the caller's privileges (`app_runtime`, `NOBYPA
 | `v_report_demand_fill_rate` | Demand-level quota, filled headcount, active applications & fill % | `tenant_id`, `demand_id`, `total_quantity`, `filled_quantity`, `active_applications_count`, `fill_rate_pct` |
 | `v_report_document_expiry` | Uploaded, non-infected documents bucketed by expiry window (no raw document numbers) | `tenant_id`, `document_id`, `candidate_id`, `document_type`, `days_remaining`, `expiry_bucket` |
 | `v_report_recruiter_performance` | Per-staff recruitment & deployment throughput metrics | `tenant_id`, `user_id`, `candidates_added`, `applications_created`, `transitions_performed`, `deployments_count`, `open_tasks_count`, `completed_tasks_count` |
+
+### processing_tasks (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| task_code | varchar(32) | UNIQUE(`tenant_id`, `task_code`) |
+| application_id | uuid | composite FK -> `applications` (CASCADE) |
+| task_type | varchar(40) | `passport`, `gamca_medical`, `visa_application`, `training`, `fingerprint`, `bmet_clearance`, `manpower_card`, `flight_ticket` |
+| status | varchar(24) | `pending`, `in_progress`, `submitted`, `passed`, `approved`, `issued`, `failed`, `rejected`, `cancelled` |
+| scheduled_at / submitted_at / completed_at / expires_at | date | nullable (`expires_at` indexed) |
+| reference_no_encrypted / reference_no_last4 | text / char(4) | nullable, encrypted cast + masked suffix |
+| medical_result_encrypted | text | nullable, encrypted cast, never logged |
+| metadata | jsonb | default `{}` (non-PII details) |
+| auto_transition_stage_id / assigned_to / created_by | uuid | nullable, composite tenant-safe FKs |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### processing_task_attachments (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| processing_task_id / file_id / created_by | uuid | composite tenant-safe FKs; UNIQUE(`tenant_id`, `processing_task_id`, `file_id`) |
+| label | varchar(150) | nullable |
+| created_at / updated_at | timestamp | |
+
+### processing_transition_rules (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| pipeline_definition_id / target_stage_id | uuid | composite FKs (`CASCADE`) |
+| task_type / trigger_status | varchar(40) / varchar(24) | UNIQUE(`tenant_id`, `pipeline_definition_id`, `task_type`, `trigger_status`) |
+| is_active | boolean | default `true` |
+| created_at / updated_at | timestamp | |

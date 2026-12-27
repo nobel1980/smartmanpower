@@ -628,6 +628,102 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/processing/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.index"];
+        put?: never;
+        post: operations["v1.processing.tasks.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.show"];
+        put: operations["v1.processing.tasks.update"];
+        post?: never;
+        delete: operations["v1.processing.tasks.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.processing.tasks.attachments.presign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/{attachment}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.processing.tasks.attachments.finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/{attachment}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.attachments.download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/transition-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.transition-rules.index"];
+        put: operations["v1.processing.transition-rules.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/reports/pipeline-funnel": {
         parameters: {
             query?: never;
@@ -1303,6 +1399,148 @@ export interface components {
             mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
             size_bytes: number;
         };
+        /** PresignProcessingAttachmentRequest */
+        PresignProcessingAttachmentRequest: {
+            label?: string | null;
+            original_name: string;
+            /** @enum {string} */
+            mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+            size_bytes: number;
+        };
+        /** ProcessingTaskDetailResource */
+        ProcessingTaskDetailResource: {
+            id: string;
+            tenant_id: string;
+            task_code: string;
+            application_id: string;
+            task_type: string;
+            status: string;
+            title: string | null;
+            scheduled_at: string | null;
+            submitted_at: string | null;
+            completed_at: string | null;
+            expires_at: string | null;
+            reference_no_last4: string | null;
+            metadata: {
+                [key: string]: unknown;
+            };
+            auto_transition_stage_id: string | null;
+            auto_transition_stage?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            assigned_to: string | null;
+            assignee?: {
+                id: string;
+                name: string;
+            } | null;
+            application?: {
+                id: string;
+                application_code: string;
+                candidate: {
+                    id: string;
+                    candidate_code: string;
+                    full_name: string;
+                } | null;
+                demand: {
+                    id: string;
+                    demand_code: string;
+                    title: string;
+                } | null;
+                current_stage: {
+                    id: string;
+                    name: string;
+                    code: string;
+                } | null;
+            } | null;
+            attachments?: {
+                id: string;
+                label: string | null;
+                file: {
+                    id: string;
+                    original_name: string;
+                    mime_type: string;
+                    size_bytes: number;
+                    upload_status: string;
+                    scan_status: string;
+                    scanned_at: string | null;
+                } | null;
+                can_download: boolean;
+                created_at: string | null;
+            }[];
+            notes: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+            reference_no: string;
+            medical_result: string;
+        };
+        /** ProcessingTaskResource */
+        ProcessingTaskResource: {
+            id: string;
+            tenant_id: string;
+            task_code: string;
+            application_id: string;
+            task_type: string;
+            status: string;
+            title: string | null;
+            scheduled_at: string | null;
+            submitted_at: string | null;
+            completed_at: string | null;
+            expires_at: string | null;
+            reference_no_last4: string | null;
+            metadata: {
+                [key: string]: unknown;
+            };
+            auto_transition_stage_id: string | null;
+            auto_transition_stage?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            assigned_to: string | null;
+            assignee?: {
+                id: string;
+                name: string;
+            } | null;
+            application?: {
+                id: string;
+                application_code: string;
+                candidate: {
+                    id: string;
+                    candidate_code: string;
+                    full_name: string;
+                } | null;
+                demand: {
+                    id: string;
+                    demand_code: string;
+                    title: string;
+                } | null;
+                current_stage: {
+                    id: string;
+                    name: string;
+                    code: string;
+                } | null;
+            } | null;
+            attachments?: {
+                id: string;
+                label: string | null;
+                file: {
+                    id: string;
+                    original_name: string;
+                    mime_type: string;
+                    size_bytes: number;
+                    upload_status: string;
+                    scan_status: string;
+                    scanned_at: string | null;
+                } | null;
+                can_download: boolean;
+                created_at: string | null;
+            }[];
+            notes: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             token: string;
@@ -1343,6 +1581,20 @@ export interface components {
                     assigned_role?: "Agency Admin" | "Recruiter" | "Processing Officer" | "Accountant" | "Field Agent" | null;
                 }[] | null;
             }[] | null;
+        };
+        /** SaveProcessingTransitionRulesRequest */
+        SaveProcessingTransitionRulesRequest: {
+            /** Format: uuid */
+            pipeline_definition_id: string;
+            rules: {
+                /** @enum {string} */
+                task_type: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+                /** @enum {string} */
+                trigger_status: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled";
+                /** Format: uuid */
+                target_stage_id: string;
+                is_active?: boolean | null;
+            }[];
         };
         /** SetTenantFeatureFlagRequest */
         SetTenantFeatureFlagRequest: {
@@ -1493,6 +1745,32 @@ export interface components {
                 limit_value?: number | null;
                 config?: string[];
             }[];
+        };
+        /** StoreProcessingTaskRequest */
+        StoreProcessingTaskRequest: {
+            /** Format: uuid */
+            application_id: string;
+            /** @enum {string} */
+            task_type: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+            /** @enum {string|null} */
+            status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled" | null;
+            title?: string | null;
+            /** Format: date-time */
+            scheduled_at?: string | null;
+            /** Format: date-time */
+            submitted_at?: string | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
+            reference_no?: string | null;
+            medical_result?: string | null;
+            metadata?: string[] | null;
+            /** Format: uuid */
+            auto_transition_stage_id?: string | null;
+            /** Format: uuid */
+            assigned_to?: string | null;
+            notes?: string | null;
         };
         /** StoreSubAgentRequest */
         StoreSubAgentRequest: {
@@ -1688,6 +1966,30 @@ export interface components {
                 limit_value?: number | null;
                 config?: string[];
             }[];
+        };
+        /** UpdateProcessingTaskRequest */
+        UpdateProcessingTaskRequest: {
+            /** @enum {string} */
+            task_type?: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+            /** @enum {string} */
+            status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled";
+            title?: string | null;
+            /** Format: date-time */
+            scheduled_at?: string | null;
+            /** Format: date-time */
+            submitted_at?: string | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
+            reference_no?: string | null;
+            medical_result?: string | null;
+            metadata?: string[] | null;
+            /** Format: uuid */
+            auto_transition_stage_id?: string | null;
+            /** Format: uuid */
+            assigned_to?: string | null;
+            notes?: string | null;
         };
         /** UpdateTenantRequest */
         UpdateTenantRequest: {
@@ -3600,6 +3902,399 @@ export interface operations {
             };
         };
     };
+    "v1.processing.tasks.index": {
+        parameters: {
+            query?: {
+                application_id?: string | null;
+                task_type?: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket" | null;
+                status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled" | null;
+                search?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ProcessingTaskResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ProcessingTaskResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreProcessingTaskRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        auto_transition: {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: string;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: string;
+                            reason: null;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ProcessingTaskDetailResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProcessingTaskDetailResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateProcessingTaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        auto_transition: {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: string;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: string;
+                            reason: null;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.attachments.presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresignProcessingAttachmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            label: string | null;
+                            file: {
+                                id: string;
+                                original_name: string;
+                                mime_type: string;
+                                size_bytes: number;
+                                upload_status: string;
+                                scan_status: string;
+                                scanned_at: string | null;
+                            } | null;
+                            can_download: boolean;
+                            created_at: string | null;
+                        };
+                        upload: {
+                            url: string;
+                            headers: {
+                                [key: string]: string;
+                            };
+                            expires_at: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.attachments.finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+                /** @description The attachment ID */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            label: string | null;
+                            file: {
+                                id: string;
+                                original_name: string;
+                                mime_type: string;
+                                size_bytes: number;
+                                upload_status: string;
+                                scan_status: string;
+                                scanned_at: string | null;
+                            } | null;
+                            can_download: boolean;
+                            created_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.attachments.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+                /** @description The attachment ID */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "Cache-Control"?: "no-store, private";
+                    "X-Content-Type-Options"?: "nosniff";
+                    "X-Watermark-Applied"?: "true" | "false";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.transition-rules.index": {
+        parameters: {
+            query?: {
+                pipeline_definition_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            pipeline_definition_id: string;
+                            task_type: string;
+                            trigger_status: string;
+                            target_stage_id: string;
+                            target_stage_name: string;
+                            target_stage_code: string;
+                            is_active: boolean;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.processing.transition-rules.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveProcessingTransitionRulesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            pipeline_definition_id: string;
+                            task_type: string;
+                            trigger_status: string;
+                            target_stage_id: string;
+                            target_stage_name: string;
+                            target_stage_code: string;
+                            is_active: boolean;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.reports.pipeline-funnel": {
         parameters: {
             query?: {
@@ -3618,11 +4313,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: {
-                            pipelines: {
-                                id: string;
-                                name: string;
-                                is_default: boolean;
-                            }[];
+                            pipelines: unknown[];
                             pipeline: {
                                 id: string;
                                 name: string;
@@ -3642,11 +4333,7 @@ export interface operations {
                                 conversion_rate_pct: string;
                             }[];
                         } | {
-                            pipelines: {
-                                id: string;
-                                name: string;
-                                is_default: boolean;
-                            }[];
+                            pipelines: unknown[];
                             pipeline: null;
                             stages: string[];
                         };

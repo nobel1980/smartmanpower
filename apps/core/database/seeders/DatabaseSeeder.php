@@ -11,6 +11,9 @@ use App\Domain\Platform\Models\Plan;
 use App\Domain\Platform\Models\PlatformUser;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
+use App\Domain\Processing\Actions\SeedDefaultProcessingRules;
+use App\Domain\Processing\Models\ProcessingTask;
+use App\Domain\Processing\Support\ProcessingTaskCatalog;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
 use App\Domain\Recruitment\Models\Application;
 use App\Domain\Recruitment\Models\ApplicationStageHistory;
@@ -72,6 +75,7 @@ class DatabaseSeeder extends Seeder
 
         $seedTenantRoles = app(SeedTenantRoles::class);
         $seedDefaultPipeline = app(SeedDefaultPipeline::class);
+        $seedDefaultProcessingRules = app(SeedDefaultProcessingRules::class);
         $tenantContext = app(TenantContext::class);
 
         foreach ($agencies as $agency) {
@@ -98,6 +102,7 @@ class DatabaseSeeder extends Seeder
 
             $seedTenantRoles->execute($tenant);
             $seedDefaultPipeline->execute($tenant);
+            $seedDefaultProcessingRules->execute($tenant);
 
             $tenantContext->runAs($tenant, function () use ($agency, $tenant): void {
                 Branch::query()->firstOrCreate(
@@ -351,6 +356,38 @@ class DatabaseSeeder extends Seeder
                             'auto_tasks_created' => [],
                             'moved_at' => now(),
                         ]);
+                    }
+
+                    $seededApp = Application::query()->where('application_code', 'APP-ALPHA-0001')->first();
+                    if ($seededApp !== null) {
+                        ProcessingTask::query()->firstOrCreate(
+                            ['tenant_id' => $tenant->id, 'task_code' => 'PRC-ALPHA-0001'],
+                            [
+                                'application_id' => $seededApp->id,
+                                'task_type' => ProcessingTaskCatalog::TYPE_PASSPORT,
+                                'status' => ProcessingTaskCatalog::STATUS_IN_PROGRESS,
+                                'title' => 'Passport custody & verification',
+                                'scheduled_at' => now()->toDateString(),
+                                'reference_no_encrypted' => $samplePassport,
+                                'reference_no_last4' => $indexer->last4($samplePassport),
+                                'metadata' => ['custody_office' => 'Dhaka HQ'],
+                                'assigned_to' => $admin->id,
+                                'created_by' => $admin->id,
+                            ]
+                        );
+                        ProcessingTask::query()->firstOrCreate(
+                            ['tenant_id' => $tenant->id, 'task_code' => 'PRC-ALPHA-0002'],
+                            [
+                                'application_id' => $seededApp->id,
+                                'task_type' => ProcessingTaskCatalog::TYPE_GAMCA_MEDICAL,
+                                'status' => ProcessingTaskCatalog::STATUS_PENDING,
+                                'title' => 'GAMCA / Wafid medical examination',
+                                'scheduled_at' => now()->addDays(3)->toDateString(),
+                                'metadata' => ['center' => 'Dhaka Approved Center'],
+                                'assigned_to' => $admin->id,
+                                'created_by' => $admin->id,
+                            ]
+                        );
                     }
                 }
             });

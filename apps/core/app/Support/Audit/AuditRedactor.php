@@ -23,6 +23,7 @@ final class AuditRedactor
         'passport_no',
         'passport_number',
         'document_number',
+        'reference_no',
         'authorization',
         'api_key',
         'private_key',

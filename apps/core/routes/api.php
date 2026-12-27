@@ -11,6 +11,8 @@ use App\Domain\Agency\Http\Controllers\BranchController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
+use App\Domain\Processing\Http\Controllers\ProcessingTaskController;
+use App\Domain\Processing\Http\Controllers\ProcessingTransitionRuleController;
 use App\Domain\Recruitment\Http\Controllers\ApplicationController;
 use App\Domain\Recruitment\Http\Controllers\CandidateController;
 use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
@@ -127,6 +129,22 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('/demand-fill-rate', [ReportController::class, 'demandFillRate'])->name('demand-fill-rate');
             Route::get('/document-expiry', [ReportController::class, 'documentExpiry'])->name('document-expiry');
             Route::get('/recruiter-performance', [ReportController::class, 'recruiterPerformance'])->name('recruiter-performance');
+        });
+
+        Route::prefix('processing')->name('processing.')->group(function (): void {
+            Route::get('/tasks', [ProcessingTaskController::class, 'index'])->name('tasks.index');
+            Route::post('/tasks', [ProcessingTaskController::class, 'store'])->name('tasks.store');
+            Route::get('/tasks/{task}', [ProcessingTaskController::class, 'show'])->name('tasks.show');
+            Route::put('/tasks/{task}', [ProcessingTaskController::class, 'update'])->name('tasks.update');
+            Route::delete('/tasks/{task}', [ProcessingTaskController::class, 'destroy'])->name('tasks.destroy');
+            Route::post('/tasks/{task}/attachments/presign', [ProcessingTaskController::class, 'presignAttachment'])
+                ->name('tasks.attachments.presign');
+            Route::post('/tasks/{task}/attachments/{attachment}/finalize', [ProcessingTaskController::class, 'finalizeAttachment'])
+                ->name('tasks.attachments.finalize');
+            Route::get('/tasks/{task}/attachments/{attachment}/download', [ProcessingTaskController::class, 'downloadAttachment'])
+                ->name('tasks.attachments.download');
+            Route::get('/transition-rules', [ProcessingTransitionRuleController::class, 'index'])->name('transition-rules.index');
+            Route::put('/transition-rules', [ProcessingTransitionRuleController::class, 'update'])->name('transition-rules.update');
         });
     });
 });
