@@ -3,6 +3,7 @@
 namespace App\Domain\Recruitment\Actions;
 
 use App\Domain\Agency\Models\StoredFile;
+use App\Domain\Finance\Actions\EvaluateStageCommissions;
 use App\Domain\Recruitment\Models\Application;
 use App\Domain\Recruitment\Models\ApplicationStageHistory;
 use App\Domain\Recruitment\Models\ApplicationTask;
@@ -20,7 +21,10 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 final class TransitionApplicationStage
 {
-    public function __construct(private readonly AuditLogger $auditLogger) {}
+    public function __construct(
+        private readonly AuditLogger $auditLogger,
+        private readonly EvaluateStageCommissions $evaluateStageCommissions,
+    ) {}
 
     public function execute(
         Application $application,
@@ -191,6 +195,8 @@ final class TransitionApplicationStage
                 ],
                 actor: $actor,
             );
+
+            $this->evaluateStageCommissions->execute($application, $toStage, $actor);
 
             return $application->fresh([
                 'candidate',

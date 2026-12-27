@@ -20,6 +20,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/finance/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.index"];
+        put?: never;
+        post: operations["v1.finance.accounts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/accounts/{account}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.show"];
+        put: operations["v1.finance.accounts.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/applications": {
         parameters: {
             query?: never;
@@ -308,6 +340,198 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/finance/receivables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.receivables.index"];
+        put?: never;
+        post: operations["v1.finance.receivables.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.receivables.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.receivables.receipts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/receivables/{receivable}/recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.receivables.recognize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.refunds.index"];
+        put?: never;
+        post: operations["v1.finance.refunds.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds/{refund}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.refunds.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/refunds/{refund}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.refunds.pay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.commissions.index"];
+        put?: never;
+        post: operations["v1.finance.commissions.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commissions/{commission}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.commissions.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.payouts.index"];
+        put?: never;
+        post: operations["v1.finance.payouts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commission-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.commission-rules.index"];
+        put?: never;
+        post: operations["v1.finance.commission-rules.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/commission-rules/{commissionRule}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["v1.finance.commission-rules.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/demands": {
         parameters: {
             query?: never;
@@ -431,6 +655,150 @@ export interface paths {
         put: operations["v1.employers.update"];
         post?: never;
         delete: operations["v1.employers.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/exchange-rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.exchange-rates.index"];
+        put?: never;
+        post: operations["v1.finance.exchange-rates.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.periods.index"];
+        put?: never;
+        post: operations["v1.finance.periods.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods/{period}/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.periods.lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods/{period}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.periods.unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.journal-entries.index"];
+        put?: never;
+        post: operations["v1.finance.journal-entries.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries/{journalEntry}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.journal-entries.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries/{journalEntry}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.journal-entries.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/accounts/{account}/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.statement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/trial-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.trial-balance"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -621,6 +989,102 @@ export interface paths {
         };
         get: operations["v1.platform.me"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.index"];
+        put?: never;
+        post: operations["v1.processing.tasks.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.show"];
+        put: operations["v1.processing.tasks.update"];
+        post?: never;
+        delete: operations["v1.processing.tasks.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.processing.tasks.attachments.presign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/{attachment}/finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.processing.tasks.attachments.finalize"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/tasks/{task}/attachments/{attachment}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.tasks.attachments.download"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/processing/transition-rules": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.processing.transition-rules.index"];
+        put: operations["v1.processing.transition-rules.update"];
         post?: never;
         delete?: never;
         options?: never;
@@ -824,6 +1288,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccountResource */
+        AccountResource: {
+            id: string;
+            tenant_id: string;
+            code: string;
+            name: string;
+            type: string;
+            normal_balance: string;
+            parent_id: string | null;
+            currency: string | null;
+            is_system: boolean;
+            is_active: boolean;
+            description: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ApplicationResource */
         ApplicationResource: {
             id: string;
@@ -1028,6 +1508,87 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** CandidateReceiptResource */
+        CandidateReceiptResource: {
+            id: string;
+            receipt_no: string;
+            candidate_receivable_id: string;
+            payment_schedule_item_id: string | null;
+            receipt_date: string;
+            amount: string;
+            currency: string;
+            paid_amount: string;
+            paid_currency: string;
+            exchange_rate_id: string | null;
+            applied_rate: string | null;
+            payment_method: string;
+            deposit_account_id: string;
+            deposit_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            reference_no: string | null;
+            notes: string | null;
+            journal_entry_id: string;
+            created_at: string | null;
+        };
+        /** CandidateReceivableResource */
+        CandidateReceivableResource: {
+            id: string;
+            tenant_id: string;
+            receivable_code: string;
+            candidate_id: string;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+            } | null;
+            application_id: string | null;
+            total_amount: string;
+            paid_amount: string;
+            refunded_amount: string;
+            remaining_amount: string;
+            currency: string;
+            status: string;
+            revenue_recognized_at: string | null;
+            journal_entry_id: string;
+            recognition_journal_entry_id: string | null;
+            notes: string | null;
+            schedule_items?: components["schemas"]["PaymentScheduleItemResource"][];
+            receipts?: (components["schemas"]["CandidateReceiptResource"] & Record<string, never>)[];
+            refunds?: components["schemas"]["CandidateRefundResource"][];
+            created_at: string | null;
+        };
+        /** CandidateRefundResource */
+        CandidateRefundResource: {
+            id: string;
+            tenant_id: string;
+            refund_no: string;
+            candidate_receivable_id: string;
+            receivable?: {
+                id: string;
+                receivable_code: string;
+                candidate_name: string | null;
+            } | null;
+            processing_task_id: string | null;
+            refund_date: string;
+            amount: string;
+            currency: string;
+            reason_type: string;
+            reason: string;
+            payout_account_id: string;
+            payout_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            status: string;
+            journal_entry_id: string | null;
+            approved_at: string | null;
+            paid_at: string | null;
+            created_at: string | null;
+        };
         /** CandidateResource */
         CandidateResource: {
             id: string;
@@ -1062,6 +1623,103 @@ export interface components {
             phone?: string | null;
             /** Format: uuid */
             ignore_id?: string | null;
+        };
+        /** CommissionPayoutResource */
+        CommissionPayoutResource: {
+            id: string;
+            tenant_id: string;
+            payout_no: string;
+            sub_agent_id: string;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            payout_date: string;
+            total_amount: string;
+            currency: string;
+            paid_amount: string;
+            paid_currency: string;
+            exchange_rate_id: string | null;
+            applied_rate: string | null;
+            payment_method: string;
+            payout_account_id: string;
+            payout_account?: {
+                id: string;
+                code: string;
+                name: string;
+            } | null;
+            reference_no: string | null;
+            notes: string | null;
+            journal_entry_id: string;
+            items?: {
+                id: string;
+                commission_id: string;
+                commission_code: string | null;
+                amount: string;
+            }[];
+            created_at: string | null;
+        };
+        /** CommissionResource */
+        CommissionResource: {
+            id: string;
+            tenant_id: string;
+            commission_code: string;
+            sub_agent_id: string;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            candidate_id: string;
+            candidate?: {
+                id: string;
+                candidate_code: string;
+                full_name: string;
+            } | null;
+            application_id: string | null;
+            commission_rule_id: string | null;
+            rule?: {
+                id: string;
+                name: string;
+                calculation_type: string;
+            } | null;
+            stage_code: string | null;
+            amount: string;
+            paid_amount: string;
+            remaining_amount: string;
+            currency: string;
+            status: string;
+            accrual_journal_entry_id: string;
+            reversal_journal_entry_id: string | null;
+            notes: string | null;
+            created_at: string | null;
+        };
+        /** CommissionRuleResource */
+        CommissionRuleResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            sub_agent_id: string | null;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            demand_id: string | null;
+            demand?: {
+                id: string;
+                demand_code: string;
+                title: string;
+            } | null;
+            calculation_type: string;
+            fixed_amount: string | null;
+            percent_rate: string | null;
+            currency: string;
+            trigger_stage_code: string | null;
+            priority: number;
+            is_active: boolean;
+            created_at: string | null;
         };
         /** ConfirmTwoFactorRequest */
         ConfirmTwoFactorRequest: {
@@ -1161,10 +1819,84 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** ExchangeRateResource */
+        ExchangeRateResource: {
+            id: string;
+            tenant_id: string;
+            base_currency: string;
+            quote_currency: string;
+            rate: string;
+            effective_date: string;
+            source: string | null;
+            created_at: string | null;
+        };
+        /** FiscalPeriodResource */
+        FiscalPeriodResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            start_date: string;
+            end_date: string;
+            status: string;
+            locked_by?: {
+                id: string;
+                name: string;
+            } | null;
+            locked_at: string | null;
+            lock_reason: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ForgotPasswordRequest */
         ForgotPasswordRequest: {
             /** Format: email */
             email: string;
+        };
+        /** JournalEntryResource */
+        JournalEntryResource: {
+            id: string;
+            tenant_id: string;
+            entry_no: string;
+            entry_date: string;
+            description: string;
+            reference_type: string | null;
+            reference_id: string | null;
+            reverses_entry_id: string | null;
+            reversed_by_entry_id: string | null;
+            is_reversed: boolean;
+            is_reversal: boolean;
+            idempotency_key: string | null;
+            posted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_at: string | null;
+            totals_by_currency: {
+                currency: string;
+                total: string;
+            }[];
+            lines?: (components["schemas"]["JournalLineResource"] & Record<string, never>)[];
+            created_at: string | null;
+        };
+        /** JournalLineResource */
+        JournalLineResource: {
+            id: string;
+            line_no: number;
+            account_id: string;
+            account?: {
+                id: string;
+                code: string;
+                name: string;
+                type: string;
+            } | null;
+            currency: string;
+            debit: string;
+            credit: string;
+            memo: string | null;
+        };
+        /** LockFiscalPeriodRequest */
+        LockFiscalPeriodRequest: {
+            reason?: string | null;
         };
         /** LoginRequest */
         LoginRequest: {
@@ -1208,6 +1940,17 @@ export interface components {
             hq_branch_name?: string | null;
             hq_branch_code?: string | null;
             hq_branch_city?: string | null;
+        };
+        /** PaymentScheduleItemResource */
+        PaymentScheduleItemResource: {
+            id: string;
+            installment_no: number;
+            label: string;
+            stage_code: string | null;
+            due_date: string;
+            amount: string;
+            paid_amount: string;
+            status: string;
         };
         /** PipelineDefinitionResource */
         PipelineDefinitionResource: {
@@ -1303,6 +2046,148 @@ export interface components {
             mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
             size_bytes: number;
         };
+        /** PresignProcessingAttachmentRequest */
+        PresignProcessingAttachmentRequest: {
+            label?: string | null;
+            original_name: string;
+            /** @enum {string} */
+            mime_type: "application/pdf" | "image/jpeg" | "image/png" | "image/webp";
+            size_bytes: number;
+        };
+        /** ProcessingTaskDetailResource */
+        ProcessingTaskDetailResource: {
+            id: string;
+            tenant_id: string;
+            task_code: string;
+            application_id: string;
+            task_type: string;
+            status: string;
+            title: string | null;
+            scheduled_at: string | null;
+            submitted_at: string | null;
+            completed_at: string | null;
+            expires_at: string | null;
+            reference_no_last4: string | null;
+            metadata: {
+                [key: string]: unknown;
+            };
+            auto_transition_stage_id: string | null;
+            auto_transition_stage?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            assigned_to: string | null;
+            assignee?: {
+                id: string;
+                name: string;
+            } | null;
+            application?: {
+                id: string;
+                application_code: string;
+                candidate: {
+                    id: string;
+                    candidate_code: string;
+                    full_name: string;
+                } | null;
+                demand: {
+                    id: string;
+                    demand_code: string;
+                    title: string;
+                } | null;
+                current_stage: {
+                    id: string;
+                    name: string;
+                    code: string;
+                } | null;
+            } | null;
+            attachments?: {
+                id: string;
+                label: string | null;
+                file: {
+                    id: string;
+                    original_name: string;
+                    mime_type: string;
+                    size_bytes: number;
+                    upload_status: string;
+                    scan_status: string;
+                    scanned_at: string | null;
+                } | null;
+                can_download: boolean;
+                created_at: string | null;
+            }[];
+            notes: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+            reference_no: string | null;
+            medical_result: string | null;
+        };
+        /** ProcessingTaskResource */
+        ProcessingTaskResource: {
+            id: string;
+            tenant_id: string;
+            task_code: string;
+            application_id: string;
+            task_type: string;
+            status: string;
+            title: string | null;
+            scheduled_at: string | null;
+            submitted_at: string | null;
+            completed_at: string | null;
+            expires_at: string | null;
+            reference_no_last4: string | null;
+            metadata: {
+                [key: string]: unknown;
+            };
+            auto_transition_stage_id: string | null;
+            auto_transition_stage?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            assigned_to: string | null;
+            assignee?: {
+                id: string;
+                name: string;
+            } | null;
+            application?: {
+                id: string;
+                application_code: string;
+                candidate: {
+                    id: string;
+                    candidate_code: string;
+                    full_name: string;
+                } | null;
+                demand: {
+                    id: string;
+                    demand_code: string;
+                    title: string;
+                } | null;
+                current_stage: {
+                    id: string;
+                    name: string;
+                    code: string;
+                } | null;
+            } | null;
+            attachments?: {
+                id: string;
+                label: string | null;
+                file: {
+                    id: string;
+                    original_name: string;
+                    mime_type: string;
+                    size_bytes: number;
+                    upload_status: string;
+                    scan_status: string;
+                    scanned_at: string | null;
+                } | null;
+                can_download: boolean;
+                created_at: string | null;
+            }[];
+            notes: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ResetPasswordRequest */
         ResetPasswordRequest: {
             token: string;
@@ -1310,6 +2195,12 @@ export interface components {
             email: string;
             password: string;
             password_confirmation: string;
+        };
+        /** ReverseJournalEntryRequest */
+        ReverseJournalEntryRequest: {
+            /** Format: date */
+            entry_date: string;
+            reason: string;
         };
         /** SavePipelineDefinitionRequest */
         SavePipelineDefinitionRequest: {
@@ -1344,12 +2235,40 @@ export interface components {
                 }[] | null;
             }[] | null;
         };
+        /** SaveProcessingTransitionRulesRequest */
+        SaveProcessingTransitionRulesRequest: {
+            /** Format: uuid */
+            pipeline_definition_id: string;
+            rules: {
+                /** @enum {string} */
+                task_type: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+                /** @enum {string} */
+                trigger_status: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled";
+                /** Format: uuid */
+                target_stage_id: string;
+                is_active?: boolean | null;
+            }[];
+        };
         /** SetTenantFeatureFlagRequest */
         SetTenantFeatureFlagRequest: {
             /** @enum {string} */
             feature_key: "core.erp" | "finance.ledger" | "processing.bmet" | "ai.ocr" | "ai.matching" | "whatsapp.inbox" | "whatsapp.agent";
             enabled: boolean | null;
             limit_value?: number | null;
+        };
+        /** StoreAccountRequest */
+        StoreAccountRequest: {
+            code: string;
+            name: string;
+            /** @enum {string} */
+            type: "asset" | "liability" | "equity" | "revenue" | "expense";
+            /** @enum {string|null} */
+            normal_balance?: "debit" | "credit" | null;
+            /** Format: uuid */
+            parent_id?: string | null;
+            currency?: string | null;
+            is_active?: boolean;
+            description?: string | null;
         };
         /** StoreApplicationRequest */
         StoreApplicationRequest: {
@@ -1373,6 +2292,59 @@ export interface components {
             code: string;
             city?: string | null;
             is_active?: boolean;
+        };
+        /** StoreCandidateReceiptRequest */
+        StoreCandidateReceiptRequest: {
+            receipt_no?: string | null;
+            /** Format: uuid */
+            payment_schedule_item_id?: string | null;
+            /** Format: date */
+            receipt_date: string;
+            paid_amount: string;
+            paid_currency?: string | null;
+            /** Format: uuid */
+            exchange_rate_id?: string | null;
+            /** @enum {string} */
+            payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+            /** Format: uuid */
+            deposit_account_id: string;
+            reference_no?: string | null;
+            notes?: string | null;
+        };
+        /** StoreCandidateReceivableRequest */
+        StoreCandidateReceivableRequest: {
+            receivable_code?: string | null;
+            /** Format: uuid */
+            candidate_id: string;
+            /** Format: uuid */
+            application_id?: string | null;
+            /** Format: date */
+            issue_date: string;
+            currency: string;
+            total_amount: string;
+            notes?: string | null;
+            installments: {
+                label: string;
+                /** Format: date */
+                due_date: string;
+                amount: string;
+                stage_code?: string | null;
+            }[];
+        };
+        /** StoreCandidateRefundRequest */
+        StoreCandidateRefundRequest: {
+            /** Format: uuid */
+            candidate_receivable_id: string;
+            /** Format: uuid */
+            processing_task_id?: string | null;
+            /** Format: date */
+            refund_date: string;
+            amount: string;
+            /** @enum {string} */
+            reason_type: "visa_failed" | "medical_unfit" | "candidate_withdrew" | "other";
+            reason: string;
+            /** Format: uuid */
+            payout_account_id: string;
         };
         /** StoreCandidateRequest */
         StoreCandidateRequest: {
@@ -1421,6 +2393,61 @@ export interface components {
                 end_date?: string | null;
                 description?: string | null;
             }[];
+        };
+        /** StoreCommissionPayoutRequest */
+        StoreCommissionPayoutRequest: {
+            /** Format: uuid */
+            sub_agent_id: string;
+            /** Format: date */
+            payout_date: string;
+            /** Format: uuid */
+            payout_account_id: string;
+            /** @enum {string} */
+            payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+            paid_currency?: string | null;
+            /** Format: uuid */
+            exchange_rate_id?: string | null;
+            reference_no?: string | null;
+            notes?: string | null;
+            items: {
+                /** Format: uuid */
+                commission_id: string;
+                amount: string;
+            }[];
+        };
+        /** StoreCommissionRequest */
+        StoreCommissionRequest: {
+            /** Format: uuid */
+            sub_agent_id: string;
+            /** Format: uuid */
+            candidate_id: string;
+            /** Format: uuid */
+            application_id?: string | null;
+            /** Format: uuid */
+            commission_rule_id?: string | null;
+            stage_code?: string | null;
+            /** Format: date */
+            entry_date: string;
+            amount?: string | null;
+            base_amount?: string | null;
+            currency?: string | null;
+            notes?: string | null;
+        };
+        /** StoreCommissionRuleRequest */
+        StoreCommissionRuleRequest: {
+            name: string;
+            /** Format: uuid */
+            sub_agent_id?: string | null;
+            /** Format: uuid */
+            demand_id?: string | null;
+            /** @enum {string} */
+            calculation_type: "fixed" | "percent" | "per_stage";
+            fixed_amount?: string | null;
+            percent_rate?: string | null;
+            currency: string;
+            trigger_stage_code?: string | null;
+            priority?: number;
+            is_active?: boolean;
         };
         /** StoreDemandRequest */
         StoreDemandRequest: {
@@ -1477,6 +2504,42 @@ export interface components {
                 is_primary?: boolean | null;
             }[] | null;
         };
+        /** StoreExchangeRateRequest */
+        StoreExchangeRateRequest: {
+            base_currency: string;
+            quote_currency: string;
+            rate: string;
+            /** Format: date */
+            effective_date: string;
+            source?: string | null;
+        };
+        /** StoreFiscalPeriodRequest */
+        StoreFiscalPeriodRequest: {
+            name: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+        };
+        /** StoreJournalEntryRequest */
+        StoreJournalEntryRequest: {
+            /** Format: date */
+            entry_date: string;
+            description: string;
+            entry_no?: string | null;
+            reference_type?: string | null;
+            /** Format: uuid */
+            reference_id?: string | null;
+            idempotency_key?: string | null;
+            lines: {
+                /** Format: uuid */
+                account_id: string;
+                currency: string;
+                debit?: string | null;
+                credit?: string | null;
+                memo?: string | null;
+            }[];
+        };
         /** StorePlanRequest */
         StorePlanRequest: {
             code: string;
@@ -1493,6 +2556,32 @@ export interface components {
                 limit_value?: number | null;
                 config?: string[];
             }[];
+        };
+        /** StoreProcessingTaskRequest */
+        StoreProcessingTaskRequest: {
+            /** Format: uuid */
+            application_id: string;
+            /** @enum {string} */
+            task_type: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+            /** @enum {string|null} */
+            status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled" | null;
+            title?: string | null;
+            /** Format: date-time */
+            scheduled_at?: string | null;
+            /** Format: date-time */
+            submitted_at?: string | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
+            reference_no?: string | null;
+            medical_result?: string | null;
+            metadata?: string[] | null;
+            /** Format: uuid */
+            auto_transition_stage_id?: string | null;
+            /** Format: uuid */
+            assigned_to?: string | null;
+            notes?: string | null;
         };
         /** StoreSubAgentRequest */
         StoreSubAgentRequest: {
@@ -1553,6 +2642,24 @@ export interface components {
             code?: string | null;
             recovery_code?: string | null;
         };
+        /** UnlockFiscalPeriodRequest */
+        UnlockFiscalPeriodRequest: {
+            reason: string;
+        };
+        /** UpdateAccountRequest */
+        UpdateAccountRequest: {
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            type?: "asset" | "liability" | "equity" | "revenue" | "expense";
+            /** @enum {string} */
+            normal_balance?: "debit" | "credit";
+            /** Format: uuid */
+            parent_id?: string | null;
+            currency?: string | null;
+            is_active?: boolean;
+            description?: string | null;
+        };
         /** UpdateApplicationTaskRequest */
         UpdateApplicationTaskRequest: {
             /** @enum {string} */
@@ -1611,6 +2718,13 @@ export interface components {
                 end_date?: string | null;
                 description?: string | null;
             }[];
+        };
+        /** UpdateCommissionRuleRequest */
+        UpdateCommissionRuleRequest: {
+            name?: string;
+            priority?: number;
+            is_active?: boolean;
+            trigger_stage_code?: string | null;
         };
         /** UpdateDemandRequest */
         UpdateDemandRequest: {
@@ -1688,6 +2802,30 @@ export interface components {
                 limit_value?: number | null;
                 config?: string[];
             }[];
+        };
+        /** UpdateProcessingTaskRequest */
+        UpdateProcessingTaskRequest: {
+            /** @enum {string} */
+            task_type?: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket";
+            /** @enum {string} */
+            status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled";
+            title?: string | null;
+            /** Format: date-time */
+            scheduled_at?: string | null;
+            /** Format: date-time */
+            submitted_at?: string | null;
+            /** Format: date-time */
+            completed_at?: string | null;
+            /** Format: date-time */
+            expires_at?: string | null;
+            reference_no?: string | null;
+            medical_result?: string | null;
+            metadata?: string[] | null;
+            /** Format: uuid */
+            auto_transition_stage_id?: string | null;
+            /** Format: uuid */
+            assigned_to?: string | null;
+            notes?: string | null;
         };
         /** UpdateTenantRequest */
         UpdateTenantRequest: {
@@ -1784,6 +2922,122 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.finance.accounts.index": {
+        parameters: {
+            query?: {
+                is_active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.accounts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `AccountResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.accounts.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.accounts.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.applications.index": {
@@ -2698,6 +3952,499 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.finance.receivables.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateReceivableResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.receivables.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateReceivableRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.receivables.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.receivables.receipts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateReceiptRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateReceiptResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceiptResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.receivables.recognize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The receivable ID */
+                receivable: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    recognition_date: string;
+                };
+            };
+        };
+        responses: {
+            /** @description `CandidateReceivableResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateReceivableResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateRefundResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.refunds.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateRefundRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateRefundResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The refund ID */
+                refund: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.refunds.pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The refund ID */
+                refund: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: date */
+                    payout_date?: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description `CandidateRefundResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateRefundResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commissions.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.commissions.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commissions.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The commission ID */
+                commission: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.payouts.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionPayoutResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionPayoutResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.payouts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionPayoutRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionPayoutResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionPayoutResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commission-rules.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `CommissionRuleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CommissionRuleResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.commission-rules.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCommissionRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionRuleResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionRuleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.commission-rules.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The commission rule ID */
+                commissionRule: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommissionRuleRequest"];
+            };
+        };
+        responses: {
+            /** @description `CommissionRuleResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CommissionRuleResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.demands.index": {
         parameters: {
             query?: {
@@ -3167,6 +4914,445 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.finance.exchange-rates.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `ExchangeRateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.exchange-rates.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreExchangeRateRequest"];
+            };
+        };
+        responses: {
+            /** @description `ExchangeRateResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ExchangeRateResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.periods.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["FiscalPeriodResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.periods.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.periods.lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The period ID */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LockFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.periods.unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The period ID */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnlockFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.index": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                to_date?: string | null;
+                currency?: string | null;
+                account_id?: string | null;
+                q?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `JournalEntryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["JournalEntryResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `JournalEntryResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The journal entry ID */
+                journalEntry: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `JournalEntryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.journal-entries.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The journal entry ID */
+                journalEntry: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `JournalEntryResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.accounts.statement": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                to_date?: string | null;
+                currency?: string | null;
+            };
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            account: {
+                                id: string;
+                                code: string;
+                                name: string;
+                                type: string;
+                                normal_balance: string;
+                                currency: string;
+                            };
+                            filters: {
+                                from_date: string | null;
+                                to_date: string | null;
+                                currency: string | null;
+                            };
+                            statements: {
+                                currency: string;
+                                opening_balance: string;
+                                total_debits: string;
+                                total_credits: string;
+                                closing_balance: string;
+                                lines: {
+                                    line_id: string;
+                                    journal_entry_id: string;
+                                    entry_no: string;
+                                    entry_date: string;
+                                    description: string;
+                                    memo: string | null;
+                                    reverses_entry_id: string | null;
+                                    debit: string;
+                                    credit: string;
+                                    running_balance: string;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.trial-balance": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                as_of_date?: string | null;
+                currency?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            filters: {
+                                from_date: string | null;
+                                as_of_date: string | null;
+                                currency: string | null;
+                            };
+                            rows: {
+                                account_id: string;
+                                account_code: string;
+                                account_name: string;
+                                account_type: string;
+                                normal_balance: string;
+                                currency: string;
+                                total_debits: string;
+                                total_credits: string;
+                                ending_balance: string;
+                                net_debit: string;
+                                net_credit: string;
+                            }[];
+                            totals_by_currency: {
+                                currency: string;
+                                total_debits: string;
+                                total_credits: string;
+                                total_net_debits: string;
+                                total_net_credits: string;
+                                is_balanced: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.auth.login": {
         parameters: {
             query?: never;
@@ -3600,6 +5786,399 @@ export interface operations {
             };
         };
     };
+    "v1.processing.tasks.index": {
+        parameters: {
+            query?: {
+                application_id?: string | null;
+                task_type?: "passport" | "gamca_medical" | "visa_application" | "training" | "fingerprint" | "bmet_clearance" | "manpower_card" | "flight_ticket" | null;
+                status?: "pending" | "in_progress" | "submitted" | "passed" | "approved" | "issued" | "failed" | "rejected" | "cancelled" | null;
+                search?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `ProcessingTaskResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["ProcessingTaskResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreProcessingTaskRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        auto_transition: {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: string;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: string;
+                            reason: null;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `ProcessingTaskDetailResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["ProcessingTaskDetailResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateProcessingTaskRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown[];
+                        auto_transition: {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: string;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: string;
+                            reason: null;
+                        } | {
+                            fired: boolean;
+                            to_stage_code: null;
+                            reason: null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.attachments.presign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PresignProcessingAttachmentRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            label: string | null;
+                            file: {
+                                id: string;
+                                original_name: string;
+                                mime_type: string;
+                                size_bytes: number;
+                                upload_status: string;
+                                scan_status: string;
+                                scanned_at: string | null;
+                            } | null;
+                            can_download: boolean;
+                            created_at: string | null;
+                        };
+                        upload: {
+                            url: string;
+                            headers: {
+                                [key: string]: string;
+                            };
+                            expires_at: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.processing.tasks.attachments.finalize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+                /** @description The attachment ID */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            label: string | null;
+                            file: {
+                                id: string;
+                                original_name: string;
+                                mime_type: string;
+                                size_bytes: number;
+                                upload_status: string;
+                                scan_status: string;
+                                scanned_at: string | null;
+                            } | null;
+                            can_download: boolean;
+                            created_at: string | null;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.tasks.attachments.download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The task ID */
+                task: string;
+                /** @description The attachment ID */
+                attachment: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "Cache-Control"?: "no-store, private";
+                    "X-Content-Type-Options"?: "nosniff";
+                    "X-Watermark-Applied"?: "true" | "false";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.processing.transition-rules.index": {
+        parameters: {
+            query?: {
+                pipeline_definition_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            pipeline_definition_id: string;
+                            task_type: string;
+                            trigger_status: string;
+                            target_stage_id: string;
+                            target_stage_name: string;
+                            target_stage_code: string;
+                            is_active: boolean;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.processing.transition-rules.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveProcessingTransitionRulesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            pipeline_definition_id: string;
+                            task_type: string;
+                            trigger_status: string;
+                            target_stage_id: string;
+                            target_stage_name: string;
+                            target_stage_code: string;
+                            is_active: boolean;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "v1.reports.pipeline-funnel": {
         parameters: {
             query?: {
@@ -3618,11 +6197,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         data: {
-                            pipelines: {
-                                id: string;
-                                name: string;
-                                is_default: boolean;
-                            }[];
+                            pipelines: unknown[];
                             pipeline: {
                                 id: string;
                                 name: string;
@@ -3642,11 +6217,7 @@ export interface operations {
                                 conversion_rate_pct: string;
                             }[];
                         } | {
-                            pipelines: {
-                                id: string;
-                                name: string;
-                                is_default: boolean;
-                            }[];
+                            pipelines: unknown[];
                             pipeline: null;
                             stages: string[];
                         };

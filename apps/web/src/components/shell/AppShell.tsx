@@ -5,15 +5,18 @@ import {
   BarChart3,
   Briefcase,
   Building2,
+  ClipboardCheck,
   ClipboardList,
   FileSearch,
   FileText,
   Kanban,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
   ShieldCheck,
   Users,
+  Wallet,
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -53,6 +56,12 @@ function renderIcon(name: NavIconName) {
       return <ClipboardList className="h-4 w-4 shrink-0" />;
     case "pipeline":
       return <Kanban className="h-4 w-4 shrink-0" />;
+    case "processing":
+      return <ClipboardCheck className="h-4 w-4 shrink-0" />;
+    case "ledger":
+      return <Landmark className="h-4 w-4 shrink-0" />;
+    case "receivables":
+      return <Wallet className="h-4 w-4 shrink-0" />;
     case "reports":
       return <BarChart3 className="h-4 w-4 shrink-0" />;
     case "branches":

@@ -8,9 +8,21 @@ use App\Domain\Agency\Http\Controllers\Auth\PasswordResetController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorController;
 use App\Domain\Agency\Http\Controllers\BranchController;
+use App\Domain\Finance\Http\Controllers\AccountController;
+use App\Domain\Finance\Http\Controllers\CandidateReceivableController;
+use App\Domain\Finance\Http\Controllers\CandidateRefundController;
+use App\Domain\Finance\Http\Controllers\CommissionController;
+use App\Domain\Finance\Http\Controllers\CommissionPayoutController;
+use App\Domain\Finance\Http\Controllers\CommissionRuleController;
+use App\Domain\Finance\Http\Controllers\ExchangeRateController;
+use App\Domain\Finance\Http\Controllers\FiscalPeriodController;
+use App\Domain\Finance\Http\Controllers\JournalEntryController;
+use App\Domain\Finance\Http\Controllers\LedgerReportController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
+use App\Domain\Processing\Http\Controllers\ProcessingTaskController;
+use App\Domain\Processing\Http\Controllers\ProcessingTransitionRuleController;
 use App\Domain\Recruitment\Http\Controllers\ApplicationController;
 use App\Domain\Recruitment\Http\Controllers\CandidateController;
 use App\Domain\Recruitment\Http\Controllers\CandidateDocumentController;
@@ -127,6 +139,71 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::get('/demand-fill-rate', [ReportController::class, 'demandFillRate'])->name('demand-fill-rate');
             Route::get('/document-expiry', [ReportController::class, 'documentExpiry'])->name('document-expiry');
             Route::get('/recruiter-performance', [ReportController::class, 'recruiterPerformance'])->name('recruiter-performance');
+        });
+
+        Route::prefix('processing')->name('processing.')->group(function (): void {
+            Route::get('/tasks', [ProcessingTaskController::class, 'index'])->name('tasks.index');
+            Route::post('/tasks', [ProcessingTaskController::class, 'store'])->name('tasks.store');
+            Route::get('/tasks/{task}', [ProcessingTaskController::class, 'show'])->name('tasks.show');
+            Route::put('/tasks/{task}', [ProcessingTaskController::class, 'update'])->name('tasks.update');
+            Route::delete('/tasks/{task}', [ProcessingTaskController::class, 'destroy'])->name('tasks.destroy');
+            Route::post('/tasks/{task}/attachments/presign', [ProcessingTaskController::class, 'presignAttachment'])
+                ->name('tasks.attachments.presign');
+            Route::post('/tasks/{task}/attachments/{attachment}/finalize', [ProcessingTaskController::class, 'finalizeAttachment'])
+                ->name('tasks.attachments.finalize');
+            Route::get('/tasks/{task}/attachments/{attachment}/download', [ProcessingTaskController::class, 'downloadAttachment'])
+                ->name('tasks.attachments.download');
+            Route::get('/transition-rules', [ProcessingTransitionRuleController::class, 'index'])->name('transition-rules.index');
+            Route::put('/transition-rules', [ProcessingTransitionRuleController::class, 'update'])->name('transition-rules.update');
+        });
+
+        Route::prefix('finance')->name('finance.')->group(function (): void {
+            Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');
+            Route::post('/accounts', [AccountController::class, 'store'])->name('accounts.store');
+            Route::get('/accounts/{account}', [AccountController::class, 'show'])->name('accounts.show');
+            Route::put('/accounts/{account}', [AccountController::class, 'update'])->name('accounts.update');
+            Route::get('/accounts/{account}/statement', [LedgerReportController::class, 'accountStatement'])
+                ->name('accounts.statement');
+
+            Route::get('/journal-entries', [JournalEntryController::class, 'index'])->name('journal-entries.index');
+            Route::post('/journal-entries', [JournalEntryController::class, 'store'])->name('journal-entries.store');
+            Route::get('/journal-entries/{journalEntry}', [JournalEntryController::class, 'show'])->name('journal-entries.show');
+            Route::post('/journal-entries/{journalEntry}/reverse', [JournalEntryController::class, 'reverse'])
+                ->name('journal-entries.reverse');
+
+            Route::get('/periods', [FiscalPeriodController::class, 'index'])->name('periods.index');
+            Route::post('/periods', [FiscalPeriodController::class, 'store'])->name('periods.store');
+            Route::post('/periods/{period}/lock', [FiscalPeriodController::class, 'lock'])->name('periods.lock');
+            Route::post('/periods/{period}/unlock', [FiscalPeriodController::class, 'unlock'])->name('periods.unlock');
+
+            Route::get('/trial-balance', [LedgerReportController::class, 'trialBalance'])->name('trial-balance');
+
+            Route::get('/exchange-rates', [ExchangeRateController::class, 'index'])->name('exchange-rates.index');
+            Route::post('/exchange-rates', [ExchangeRateController::class, 'store'])->name('exchange-rates.store');
+
+            Route::get('/receivables', [CandidateReceivableController::class, 'index'])->name('receivables.index');
+            Route::post('/receivables', [CandidateReceivableController::class, 'store'])->name('receivables.store');
+            Route::get('/receivables/{receivable}', [CandidateReceivableController::class, 'show'])->name('receivables.show');
+            Route::post('/receivables/{receivable}/receipts', [CandidateReceivableController::class, 'recordReceipt'])
+                ->name('receivables.receipts.store');
+            Route::post('/receivables/{receivable}/recognize', [CandidateReceivableController::class, 'recognize'])
+                ->name('receivables.recognize');
+
+            Route::get('/refunds', [CandidateRefundController::class, 'index'])->name('refunds.index');
+            Route::post('/refunds', [CandidateRefundController::class, 'store'])->name('refunds.store');
+            Route::post('/refunds/{refund}/approve', [CandidateRefundController::class, 'approve'])->name('refunds.approve');
+            Route::post('/refunds/{refund}/pay', [CandidateRefundController::class, 'pay'])->name('refunds.pay');
+
+            Route::get('/commission-rules', [CommissionRuleController::class, 'index'])->name('commission-rules.index');
+            Route::post('/commission-rules', [CommissionRuleController::class, 'store'])->name('commission-rules.store');
+            Route::put('/commission-rules/{commissionRule}', [CommissionRuleController::class, 'update'])->name('commission-rules.update');
+
+            Route::get('/commissions', [CommissionController::class, 'index'])->name('commissions.index');
+            Route::post('/commissions', [CommissionController::class, 'store'])->name('commissions.store');
+            Route::post('/commissions/{commission}/reverse', [CommissionController::class, 'reverse'])->name('commissions.reverse');
+
+            Route::get('/payouts', [CommissionPayoutController::class, 'index'])->name('payouts.index');
+            Route::post('/payouts', [CommissionPayoutController::class, 'store'])->name('payouts.store');
         });
     });
 });

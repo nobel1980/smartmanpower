@@ -536,6 +536,350 @@ export interface RecruiterPerformanceReportData {
   }>;
 }
 
+export interface ProcessingAttachmentItem {
+  id: string;
+  label: string | null;
+  file: StoredFileSummary | null;
+  can_download: boolean;
+  created_at: string | null;
+}
+
+export interface ProcessingTaskItem {
+  id: string;
+  tenant_id: string;
+  task_code: string;
+  application_id: string;
+  task_type: string;
+  status: string;
+  title: string | null;
+  scheduled_at: string | null;
+  submitted_at: string | null;
+  completed_at: string | null;
+  expires_at: string | null;
+  reference_no_last4: string | null;
+  metadata: Record<string, unknown>;
+  auto_transition_stage_id: string | null;
+  auto_transition_stage?: { id: string; name: string; code: string } | null;
+  assigned_to: string | null;
+  assignee?: { id: string; name: string } | null;
+  application?: {
+    id: string;
+    application_code: string;
+    candidate: { id: string; candidate_code: string; full_name: string } | null;
+    demand: { id: string; demand_code: string; title: string } | null;
+    current_stage: { id: string; name: string; code: string } | null;
+  } | null;
+  attachments?: ProcessingAttachmentItem[];
+  notes: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface ProcessingTaskDetailItem extends ProcessingTaskItem {
+  reference_no: string | null;
+  medical_result: string | null;
+}
+
+export interface AutoTransitionResult {
+  fired: boolean;
+  to_stage_code: string | null;
+  reason: string | null;
+}
+
+export interface ProcessingTransitionRuleItem {
+  id: string;
+  pipeline_definition_id: string;
+  task_type: string;
+  trigger_status: string;
+  target_stage_id: string;
+  target_stage_name: string | null;
+  target_stage_code: string | null;
+  is_active: boolean;
+}
+
+export type AccountType = "asset" | "liability" | "equity" | "revenue" | "expense";
+
+export interface LedgerAccountItem {
+  id: string;
+  tenant_id: string;
+  code: string;
+  name: string;
+  type: AccountType;
+  normal_balance: "debit" | "credit";
+  parent_id: string | null;
+  currency: string | null;
+  is_system: boolean;
+  is_active: boolean;
+  description: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface JournalLineItem {
+  id: string;
+  line_no: number;
+  account_id: string;
+  account?: {
+    id: string;
+    code: string;
+    name: string;
+    type: AccountType;
+  };
+  currency: string;
+  debit: string;
+  credit: string;
+  memo: string | null;
+}
+
+export interface JournalEntryItem {
+  id: string;
+  tenant_id: string;
+  entry_no: string;
+  entry_date: string;
+  description: string;
+  reference_type: string | null;
+  reference_id: string | null;
+  reverses_entry_id: string | null;
+  reversed_by_entry_id: string | null;
+  is_reversed: boolean;
+  is_reversal: boolean;
+  idempotency_key: string | null;
+  posted_by?: { id: string; name: string } | null;
+  posted_at: string;
+  totals_by_currency: Array<{ currency: string; total: string }>;
+  lines?: JournalLineItem[];
+  created_at: string | null;
+}
+
+export interface FiscalPeriodItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  start_date: string;
+  end_date: string;
+  status: "open" | "locked";
+  locked_by?: { id: string; name: string } | null;
+  locked_at: string | null;
+  lock_reason: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface TrialBalanceData {
+  filters: {
+    from_date: string | null;
+    as_of_date: string | null;
+    currency: string | null;
+  };
+  rows: Array<{
+    account_id: string;
+    account_code: string;
+    account_name: string;
+    account_type: AccountType;
+    normal_balance: "debit" | "credit";
+    currency: string;
+    total_debits: string;
+    total_credits: string;
+    ending_balance: string;
+    net_debit: string;
+    net_credit: string;
+  }>;
+  totals_by_currency: Array<{
+    currency: string;
+    total_debits: string;
+    total_credits: string;
+    total_net_debits: string;
+    total_net_credits: string;
+    is_balanced: boolean;
+  }>;
+}
+
+export interface AccountStatementData {
+  account: {
+    id: string;
+    code: string;
+    name: string;
+    type: AccountType;
+    normal_balance: "debit" | "credit";
+    currency: string | null;
+  };
+  filters: {
+    from_date: string | null;
+    to_date: string | null;
+    currency: string | null;
+  };
+  statements: Array<{
+    currency: string;
+    opening_balance: string;
+    total_debits: string;
+    total_credits: string;
+    closing_balance: string;
+    lines: Array<{
+      line_id: string;
+      journal_entry_id: string;
+      entry_no: string;
+      entry_date: string;
+      description: string;
+      memo: string | null;
+      reverses_entry_id: string | null;
+      debit: string;
+      credit: string;
+      running_balance: string;
+    }>;
+  }>;
+}
+
+export interface ExchangeRateItem {
+  id: string;
+  tenant_id: string;
+  base_currency: string;
+  quote_currency: string;
+  rate: string;
+  effective_date: string;
+  source: string | null;
+  created_at: string | null;
+}
+
+export interface PaymentScheduleItemData {
+  id: string;
+  installment_no: number;
+  label: string;
+  stage_code: string | null;
+  due_date: string;
+  amount: string;
+  paid_amount: string;
+  status: "pending" | "partial" | "paid" | "cancelled";
+}
+
+export interface CandidateReceiptItem {
+  id: string;
+  receipt_no: string;
+  candidate_receivable_id: string;
+  payment_schedule_item_id: string | null;
+  receipt_date: string;
+  amount: string;
+  currency: string;
+  paid_amount: string;
+  paid_currency: string;
+  exchange_rate_id: string | null;
+  applied_rate: string | null;
+  payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+  deposit_account_id: string;
+  deposit_account?: { id: string; code: string; name: string } | null;
+  reference_no: string | null;
+  notes: string | null;
+  journal_entry_id: string;
+  created_at: string | null;
+}
+
+export interface CandidateRefundItem {
+  id: string;
+  tenant_id: string;
+  refund_no: string;
+  candidate_receivable_id: string;
+  receivable?: { id: string; receivable_code: string; candidate_name: string | null } | null;
+  processing_task_id: string | null;
+  refund_date: string;
+  amount: string;
+  currency: string;
+  reason_type: "visa_failed" | "medical_unfit" | "candidate_withdrew" | "other";
+  reason: string;
+  payout_account_id: string;
+  payout_account?: { id: string; code: string; name: string } | null;
+  status: "pending" | "approved" | "paid" | "rejected";
+  journal_entry_id: string | null;
+  approved_at: string | null;
+  paid_at: string | null;
+  created_at: string | null;
+}
+
+export interface CandidateReceivableItem {
+  id: string;
+  tenant_id: string;
+  receivable_code: string;
+  candidate_id: string;
+  candidate?: { id: string; candidate_code: string; full_name: string } | null;
+  application_id: string | null;
+  total_amount: string;
+  paid_amount: string;
+  refunded_amount: string;
+  remaining_amount: string;
+  currency: string;
+  status: "open" | "partial" | "paid" | "refunded" | "cancelled";
+  revenue_recognized_at: string | null;
+  journal_entry_id: string;
+  recognition_journal_entry_id: string | null;
+  notes: string | null;
+  schedule_items?: PaymentScheduleItemData[];
+  receipts?: CandidateReceiptItem[];
+  refunds?: CandidateRefundItem[];
+  created_at: string | null;
+}
+
+export interface CommissionRuleItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  sub_agent_id: string | null;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  demand_id: string | null;
+  demand?: { id: string; demand_code: string; title: string } | null;
+  calculation_type: "fixed" | "percent" | "per_stage";
+  fixed_amount: string | null;
+  percent_rate: string | null;
+  currency: string;
+  trigger_stage_code: string | null;
+  priority: number;
+  is_active: boolean;
+  created_at: string | null;
+}
+
+export interface CommissionItem {
+  id: string;
+  tenant_id: string;
+  commission_code: string;
+  sub_agent_id: string;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  candidate_id: string;
+  candidate?: { id: string; candidate_code: string; full_name: string } | null;
+  application_id: string | null;
+  commission_rule_id: string | null;
+  rule?: { id: string; name: string; calculation_type: string } | null;
+  stage_code: string | null;
+  amount: string;
+  paid_amount: string;
+  remaining_amount: string;
+  currency: string;
+  status: "accrued" | "partial" | "paid" | "reversed";
+  accrual_journal_entry_id: string;
+  reversal_journal_entry_id: string | null;
+  notes: string | null;
+  created_at: string | null;
+}
+
+export interface CommissionPayoutItemData {
+  id: string;
+  tenant_id: string;
+  payout_no: string;
+  sub_agent_id: string;
+  sub_agent?: { id: string; name: string; code: string } | null;
+  payout_date: string;
+  total_amount: string;
+  currency: string;
+  paid_amount: string;
+  paid_currency: string;
+  exchange_rate_id: string | null;
+  applied_rate: string | null;
+  payment_method: "cash" | "bank" | "mobile_banking" | "cheque";
+  payout_account_id: string;
+  payout_account?: { id: string; code: string; name: string } | null;
+  reference_no: string | null;
+  notes: string | null;
+  journal_entry_id: string;
+  items?: Array<{ id: string; commission_id: string; commission_code: string | null; amount: string }>;
+  created_at: string | null;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

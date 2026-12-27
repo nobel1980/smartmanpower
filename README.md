@@ -49,7 +49,7 @@ flowchart LR
 
 ## Build Progress
 
-**Milestone 1 & Milestone 2 complete (M0–M2.5).** Next up: **M3.1 — Processing**.
+**Milestone 1 & Milestone 2 complete (M0–M2.5). Milestone 3 in progress (M3.1–M3.3 done).** Next up: **M3.4 — Platform Subscription Billing & Usage Metering**.
 
 | Milestone | Status | Deliverables |
 |---|---|---|
@@ -64,6 +64,9 @@ flowchart LR
 | **M2.3** Employers & demands | Done | `employers`, `employer_contacts`, `demands`, `demand_positions` (`NUMERIC(18,4)` salary + currency, `FORCE RLS`), demand status tracking, signed S3 demand letter upload/scan/watermarked download, RBAC & Next.js views |
 | **M2.4** Configurable pipeline | Done | `stage_transitions`, `applications`, `application_stage_history`, `application_tasks` (`FORCE RLS`), editable Bangladesh overseas pipeline (10 stages + transition rules & auto-tasks), rule-validated transition API, Kanban board & pipeline settings UI |
 | **M2.5** Reports v1 | Done | Tenant-safe PostgreSQL `security_invoker = true` reporting views (`pipeline-funnel`, `demand-fill-rate`, `document-expiry`, `recruiter-performance`), `/api/v1/reports/*` API & bilingual `/reports` dashboard |
+| **M3.1** Processing | Done | `processing_tasks`, `processing_task_attachments`, `processing_transition_rules` (`FORCE RLS`, encrypted `reference_no` & `medical_result`), signed S3/virus-scan/watermarked attachments, configurable pipeline auto-transitions, `/processing` workspace UI & `OQ-008..010` |
+| **M3.2** Double-entry ledger | Done | `accounts`, `fiscal_periods`, append-only `journal_entries` & `journal_lines` (`FORCE RLS`, 3-layer immutability, `NUMERIC(18,4)` + `bcmath`), `LedgerService::post()` per-currency balance, idempotency, reversal API, period locking, trial balance, account statements, property-based balance tests & `/finance/ledger` UI |
+| **M3.3** Receivables & commissions | Done | `exchange_rates`, `candidate_receivables`, `payment_schedule_items`, `candidate_receipts`, `candidate_refunds`, `commission_rules`, `commissions`, `commission_payouts` & `commission_payout_items` (`FORCE RLS`, ledger-driven via `LedgerService`, FX clearing `3900`), auto `per_stage` commission hook on pipeline transitions, `/finance/receivables` UI & `OQ-012..013` |
 
 See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for upcoming milestones (M2.3–M6).
 
@@ -183,6 +186,9 @@ Add these entries to your hosts file (`/etc/hosts` or `C:\Windows\System32\drive
 | `/employers` | Agency | Overseas employers directory, nested contacts & CRUD modal (`demands.view` / `demands.manage`) |
 | `/demands`, `/demands/new`, `/demands/[id]`, `/demands/[id]/edit` | Agency | Job orders, positions (`NUMERIC(18,4)` salary), status tracking & demand letter upload/download |
 | `/pipeline`, `/pipeline/settings` | Agency | Configurable Kanban board, stage transitions, auto-tasks, history & rule editor (`pipeline.*`) |
+| `/processing` | Agency | Passport, GAMCA medical, visa, training, fingerprint, BMET, manpower card & ticket processing (`processing.*`) |
+| `/finance/ledger` | Agency | Double-entry ledger: journal entries, chart of accounts, trial balance, statements & fiscal periods (`finance.*`) |
+| `/finance/receivables` | Agency | Candidate payment schedules, receipts, failed-visa refunds, sub-agent commissions, payouts & FX rates (`finance.*`) |
 | `/reports` | Agency | Reports v1: pipeline funnel, demand fill rate, document expiry & recruiter performance (`reports.view`) |
 | `/branches` | Agency | Branch list (`branches.view`) & create dialog (`branches.manage`) |
 | `/audit-logs` | Agency | Read-only filterable audit log viewer (`audit_logs.view`) |
@@ -206,6 +212,9 @@ Add these entries to your hosts file (`/etc/hosts` or `C:\Windows\System32\drive
 | **Employers & Demands** | `GET/POST /api/v1/employers`, `GET/PUT/DELETE /api/v1/employers/{employer}`, `GET/POST /api/v1/demands`, `GET/PUT/DELETE /api/v1/demands/{demand}`, `PATCH /api/v1/demands/{demand}/status`, `POST /api/v1/demands/{demand}/letter/presign`, `POST /api/v1/demands/{demand}/letter/finalize`, `GET /api/v1/demands/{demand}/letter/download` |
 | **Pipeline & Applications** | `GET/POST /api/v1/pipelines`, `GET/PUT /api/v1/pipelines/{pipeline}`, `GET/POST /api/v1/applications`, `GET/DELETE /api/v1/applications/{application}`, `POST /api/v1/applications/{application}/transition`, `PATCH /api/v1/applications/{application}/tasks/{task}` |
 | **Reports v1** | `GET /api/v1/reports/pipeline-funnel`, `GET /api/v1/reports/demand-fill-rate`, `GET /api/v1/reports/document-expiry`, `GET /api/v1/reports/recruiter-performance` |
+| **Processing** | `GET/POST /api/v1/processing/tasks`, `GET/PUT/DELETE /api/v1/processing/tasks/{task}`, `POST /api/v1/processing/tasks/{task}/attachments/presign`, `POST /api/v1/processing/tasks/{task}/attachments/{attachment}/finalize`, `GET /api/v1/processing/tasks/{task}/attachments/{attachment}/download`, `GET/PUT /api/v1/processing/transition-rules` |
+| **Finance Ledger** | `GET/POST /api/v1/finance/accounts`, `GET/PUT /api/v1/finance/accounts/{account}`, `GET /api/v1/finance/accounts/{account}/statement`, `GET/POST /api/v1/finance/journal-entries`, `GET /api/v1/finance/journal-entries/{journalEntry}`, `POST /api/v1/finance/journal-entries/{journalEntry}/reverse`, `GET/POST /api/v1/finance/periods`, `POST /api/v1/finance/periods/{period}/lock`, `POST /api/v1/finance/periods/{period}/unlock`, `GET /api/v1/finance/trial-balance` |
+| **Receivables & Commissions** | `GET/POST /api/v1/finance/exchange-rates`, `GET/POST /api/v1/finance/receivables`, `GET /api/v1/finance/receivables/{receivable}`, `POST /api/v1/finance/receivables/{receivable}/receipts`, `POST /api/v1/finance/receivables/{receivable}/recognize`, `GET/POST /api/v1/finance/refunds`, `POST /api/v1/finance/refunds/{refund}/approve`, `POST /api/v1/finance/refunds/{refund}/pay`, `GET/POST/PUT /api/v1/finance/commission-rules`, `GET/POST /api/v1/finance/commissions`, `POST /api/v1/finance/commissions/{commission}/reverse`, `GET/POST /api/v1/finance/payouts` |
 | **Audit Trail** | `GET /api/v1/audit-logs`, `GET /api/v1/audit-logs/{auditLog}` (read-only, `audit_logs.view`) |
 | **Platform Admin** | `POST /api/v1/platform/auth/login`, `POST /api/v1/platform/auth/logout`, `GET /api/v1/platform/me`, `GET/POST /api/v1/platform/plans`, `PATCH /api/v1/platform/plans/{plan}`, `GET/POST /api/v1/platform/tenants`, `GET/PATCH /api/v1/platform/tenants/{tenant}`, `PUT /api/v1/platform/tenants/{tenant}/feature-flags` |
 

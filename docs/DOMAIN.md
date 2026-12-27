@@ -439,3 +439,104 @@ All reporting views execute with the caller's privileges (`app_runtime`, `NOBYPA
 | `v_report_demand_fill_rate` | Demand-level quota, filled headcount, active applications & fill % | `tenant_id`, `demand_id`, `total_quantity`, `filled_quantity`, `active_applications_count`, `fill_rate_pct` |
 | `v_report_document_expiry` | Uploaded, non-infected documents bucketed by expiry window (no raw document numbers) | `tenant_id`, `document_id`, `candidate_id`, `document_type`, `days_remaining`, `expiry_bucket` |
 | `v_report_recruiter_performance` | Per-staff recruitment & deployment throughput metrics | `tenant_id`, `user_id`, `candidates_added`, `applications_created`, `transitions_performed`, `deployments_count`, `open_tasks_count`, `completed_tasks_count` |
+
+### processing_tasks (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| task_code | varchar(32) | UNIQUE(`tenant_id`, `task_code`) |
+| application_id | uuid | composite FK -> `applications` (CASCADE) |
+| task_type | varchar(40) | `passport`, `gamca_medical`, `visa_application`, `training`, `fingerprint`, `bmet_clearance`, `manpower_card`, `flight_ticket` |
+| status | varchar(24) | `pending`, `in_progress`, `submitted`, `passed`, `approved`, `issued`, `failed`, `rejected`, `cancelled` |
+| scheduled_at / submitted_at / completed_at / expires_at | date | nullable (`expires_at` indexed) |
+| reference_no_encrypted / reference_no_last4 | text / char(4) | nullable, encrypted cast + masked suffix |
+| medical_result_encrypted | text | nullable, encrypted cast, never logged |
+| metadata | jsonb | default `{}` (non-PII details) |
+| auto_transition_stage_id / assigned_to / created_by | uuid | nullable, composite tenant-safe FKs |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### processing_task_attachments (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| processing_task_id / file_id / created_by | uuid | composite tenant-safe FKs; UNIQUE(`tenant_id`, `processing_task_id`, `file_id`) |
+| label | varchar(150) | nullable |
+| created_at / updated_at | timestamp | |
+
+### processing_transition_rules (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT) |
+| pipeline_definition_id / target_stage_id | uuid | composite FKs (`CASCADE`) |
+| task_type / trigger_status | varchar(40) / varchar(24) | UNIQUE(`tenant_id`, `pipeline_definition_id`, `task_type`, `trigger_status`) |
+| is_active | boolean | default `true` |
+| created_at / updated_at | timestamp | |
+
+### accounts (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| code | varchar(32) | UNIQUE(`tenant_id`, `code`) |
+| name | varchar(255) | Display label |
+| type | varchar(24) | CHECK IN (`asset`, `liability`, `equity`, `revenue`, `expense`) |
+| normal_balance | varchar(8) | CHECK IN (`debit`, `credit`) |
+| parent_id | uuid | nullable, composite self-FK -> `accounts` (RESTRICT) |
+| currency | char(3) | nullable ISO-4217 lock (`NULL` = multi-currency) |
+| is_system / is_active | boolean | System accounts protect `code`/`type` from edits |
+| description | text | nullable |
+| created_at / updated_at | timestamp | |
+
+### fiscal_periods (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| name | varchar(64) | UNIQUE(`tenant_id`, `name`) |
+| start_date / end_date | date | CHECK `end_date >= start_date`; non-overlapping enforced by action |
+| status | varchar(16) | CHECK IN (`open`, `locked`); locked periods block `LedgerService::post()` & `reverse()` |
+| locked_by / locked_at / lock_reason | uuid / timestamp / text | nullable, composite FK -> `users` (RESTRICT) |
+| created_at / updated_at | timestamp | |
+
+### journal_entries (tenant-scoped, FORCE RLS, append-only)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| entry_no | varchar(40) | UNIQUE(`tenant_id`, `entry_no`) |
+| entry_date | date | Indexed `(tenant_id, entry_date)` |
+| description | varchar(500) | |
+| reference_type / reference_id | varchar(80) / uuid | nullable source entity link |
+| reverses_entry_id | uuid | nullable, composite self-FK (RESTRICT), partial UNIQUE when non-null (prevents double-reversal) |
+| idempotency_key | varchar(120) | nullable, partial UNIQUE when non-null |
+| posted_by / posted_at | uuid / timestamp | composite FK -> `users` (RESTRICT) |
+| created_at | timestamp | NOT NULL (no `updated_at`; 3-layer immutability via Eloquent + `REVOKE UPDATE/DELETE` + `app.forbid_mutation()`) |
+
+### journal_lines (tenant-scoped, FORCE RLS, append-only)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| journal_entry_id / account_id | uuid | composite FKs -> `journal_entries` / `accounts` (RESTRICT) |
+| currency | char(3) | CHECK `^[A-Z]{3}$`; debits must equal credits strictly per currency |
+| debit / credit | numeric(18,4) | never float; CHECK non-negative & strictly single-sided (`(debit > 0 AND credit = 0) OR (credit > 0 AND debit = 0)`) |
+| memo | varchar(255) | nullable |
+| line_no | smallint | unsigned, 1-indexed order within entry |
+| created_at | timestamp | NOT NULL (no `updated_at`; 3-layer immutability via Eloquent + `REVOKE UPDATE/DELETE` + `app.forbid_mutation()`) |
+
+### Receivables, Refunds, Commissions & FX (tenant-scoped, FORCE RLS, ledger-driven)
+All events post exclusively through `LedgerService::post()` / `LedgerService::reverse()` using exact `bcmath` arithmetic (`NUMERIC(18,4)` money, `NUMERIC(18,8)` FX rates). Cross-currency settlements route through system account `3900` (`FX Currency Clearing`) so every journal entry balances strictly per currency.
+
+| Table | Purpose | Key columns & invariants |
+|---|---|---|
+| `exchange_rates` | Stored FX rates | `base_currency`, `quote_currency`, `rate NUMERIC(18,8)`, `effective_date`, UNIQUE per pair/date, `rate > 0` |
+| `candidate_receivables` | Fee billing header | `receivable_code`, `candidate_id`, `application_id`, `total_amount`, `paid_amount`, `refunded_amount`, `currency`, `status`, `journal_entry_id` (`Dr 1200 / Cr 2100`), `recognition_journal_entry_id` (`Dr 2100 / Cr 4000`) |
+| `payment_schedule_items` | Installment schedule | `installment_no`, `label`, `stage_code`, `due_date`, `amount`, `paid_amount`, `status`; sum equals `total_amount` |
+| `candidate_receipts` | Candidate payments | `receipt_no`, `amount` (receivable ccy), `paid_amount`/`paid_currency`, `exchange_rate_id`, `applied_rate`, `deposit_account_id`, `journal_entry_id` |
+| `candidate_refunds` | Failed-visa/unfit refunds | `refund_no`, `reason_type`, `amount` (capped at net paid minus reserved), `status` (`pending`/`approved`/`paid`), `journal_entry_id` (`Dr 2100 or 4000 / Cr Cash/Bank`) |
+| `commission_rules` | Sub-agent rules | `calculation_type` (`fixed`/`percent`/`per_stage`), `fixed_amount`, `percent_rate`, `trigger_stage_code`, `priority`, `is_active` |
+| `commissions` | Accrued payables | `commission_code`, `sub_agent_id`, `candidate_id`, `application_id`, `stage_code`, `amount`, `paid_amount`, `status`, partial unique preventing duplicate per-stage accruals, `accrual_journal_entry_id` (`Dr 5000 / Cr 2000`) |
+| `commission_payouts` & `commission_payout_items` | Batch & FX payouts | `payout_no`, `total_amount`/`currency`, `paid_amount`/`paid_currency`, `exchange_rate_id`, `applied_rate`, `journal_entry_id` (`Dr 2000 / Cr Cash/Bank`, via `3900` on FX) |

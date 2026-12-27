@@ -6,11 +6,23 @@ use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Models\StoredFile;
 use App\Domain\Agency\Support\RoleCatalog;
+use App\Domain\Finance\Actions\CreateCandidateReceivable;
+use App\Domain\Finance\Actions\RecordCandidateReceipt;
+use App\Domain\Finance\Actions\SeedDefaultChartOfAccounts;
+use App\Domain\Finance\Actions\UpsertExchangeRate;
+use App\Domain\Finance\Models\Account;
+use App\Domain\Finance\Models\CandidateReceivable;
+use App\Domain\Finance\Models\CommissionRule;
+use App\Domain\Finance\Models\FiscalPeriod;
+use App\Domain\Finance\Services\LedgerService;
 use App\Domain\Platform\Actions\SeedDefaultPlans;
 use App\Domain\Platform\Models\Plan;
 use App\Domain\Platform\Models\PlatformUser;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
+use App\Domain\Processing\Actions\SeedDefaultProcessingRules;
+use App\Domain\Processing\Models\ProcessingTask;
+use App\Domain\Processing\Support\ProcessingTaskCatalog;
 use App\Domain\Recruitment\Actions\SeedDefaultPipeline;
 use App\Domain\Recruitment\Models\Application;
 use App\Domain\Recruitment\Models\ApplicationStageHistory;
@@ -72,6 +84,8 @@ class DatabaseSeeder extends Seeder
 
         $seedTenantRoles = app(SeedTenantRoles::class);
         $seedDefaultPipeline = app(SeedDefaultPipeline::class);
+        $seedDefaultProcessingRules = app(SeedDefaultProcessingRules::class);
+        $seedDefaultChartOfAccounts = app(SeedDefaultChartOfAccounts::class);
         $tenantContext = app(TenantContext::class);
 
         foreach ($agencies as $agency) {
@@ -98,6 +112,8 @@ class DatabaseSeeder extends Seeder
 
             $seedTenantRoles->execute($tenant);
             $seedDefaultPipeline->execute($tenant);
+            $seedDefaultProcessingRules->execute($tenant);
+            $seedDefaultChartOfAccounts->execute($tenant);
 
             $tenantContext->runAs($tenant, function () use ($agency, $tenant): void {
                 Branch::query()->firstOrCreate(
@@ -352,6 +368,144 @@ class DatabaseSeeder extends Seeder
                             'moved_at' => now(),
                         ]);
                     }
+
+                    $seededApp = Application::query()->where('application_code', 'APP-ALPHA-0001')->first();
+                    if ($seededApp !== null) {
+                        ProcessingTask::query()->firstOrCreate(
+                            ['tenant_id' => $tenant->id, 'task_code' => 'PRC-ALPHA-0001'],
+                            [
+                                'application_id' => $seededApp->id,
+                                'task_type' => ProcessingTaskCatalog::TYPE_PASSPORT,
+                                'status' => ProcessingTaskCatalog::STATUS_IN_PROGRESS,
+                                'title' => 'Passport custody & verification',
+                                'scheduled_at' => now()->toDateString(),
+                                'reference_no_encrypted' => $samplePassport,
+                                'reference_no_last4' => $indexer->last4($samplePassport),
+                                'metadata' => ['custody_office' => 'Dhaka HQ'],
+                                'assigned_to' => $admin->id,
+                                'created_by' => $admin->id,
+                            ]
+                        );
+                        ProcessingTask::query()->firstOrCreate(
+                            ['tenant_id' => $tenant->id, 'task_code' => 'PRC-ALPHA-0002'],
+                            [
+                                'application_id' => $seededApp->id,
+                                'task_type' => ProcessingTaskCatalog::TYPE_GAMCA_MEDICAL,
+                                'status' => ProcessingTaskCatalog::STATUS_PENDING,
+                                'title' => 'GAMCA / Wafid medical examination',
+                                'scheduled_at' => now()->addDays(3)->toDateString(),
+                                'metadata' => ['center' => 'Dhaka Approved Center'],
+                                'assigned_to' => $admin->id,
+                                'created_by' => $admin->id,
+                            ]
+                        );
+                    }
+
+                    FiscalPeriod::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'name' => now()->format('Y-m')],
+                        [
+                            'start_date' => now()->startOfMonth()->toDateString(),
+                            'end_date' => now()->endOfMonth()->toDateString(),
+                            'status' => FiscalPeriod::STATUS_OPEN,
+                        ]
+                    );
+
+                    $bankAccount = Account::query()->where('code', '1100')->first();
+                    $equityAccount = Account::query()->where('code', '3000')->first();
+
+                    if ($bankAccount !== null && $equityAccount !== null) {
+                        app(LedgerService::class)->post([
+                            'entry_date' => now()->startOfMonth()->toDateString(),
+                            'entry_no' => 'JE-ALPHA-0001',
+                            'description' => 'Opening operating capital deposit',
+                            'idempotency_key' => 'seed-alpha-opening-capital',
+                            'lines' => [
+                                [
+                                    'account_id' => $bankAccount->id,
+                                    'currency' => 'BDT',
+                                    'debit' => '500000.0000',
+                                    'credit' => '0.0000',
+                                    'memo' => 'Initial bank deposit',
+                                ],
+                                [
+                                    'account_id' => $equityAccount->id,
+                                    'currency' => 'BDT',
+                                    'debit' => '0.0000',
+                                    'credit' => '500000.0000',
+                                    'memo' => 'Founder capital contribution',
+                                ],
+                            ],
+                        ], $admin);
+                    }
+
+                    $upsertRate = app(UpsertExchangeRate::class);
+                    $upsertRate->execute([
+                        'base_currency' => 'SAR',
+                        'quote_currency' => 'BDT',
+                        'rate' => '32.00000000',
+                        'effective_date' => now()->startOfMonth()->toDateString(),
+                        'source' => 'seed',
+                    ], $admin);
+                    $upsertRate->execute([
+                        'base_currency' => 'USD',
+                        'quote_currency' => 'BDT',
+                        'rate' => '120.00000000',
+                        'effective_date' => now()->startOfMonth()->toDateString(),
+                        'source' => 'seed',
+                    ], $admin);
+
+                    if ($seededCandidate !== null && $bankAccount !== null && ! CandidateReceivable::query()->where('receivable_code', 'RCV-ALPHA-0001')->exists()) {
+                        $receivable = app(CreateCandidateReceivable::class)->execute([
+                            'receivable_code' => 'RCV-ALPHA-0001',
+                            'candidate_id' => $seededCandidate->id,
+                            'application_id' => $seededApp?->id,
+                            'issue_date' => now()->startOfMonth()->toDateString(),
+                            'currency' => 'BDT',
+                            'total_amount' => '150000.0000',
+                            'notes' => 'Standard overseas recruitment service package.',
+                            'installments' => [
+                                [
+                                    'label' => 'Medical & Intake Deposit',
+                                    'stage_code' => 'medical',
+                                    'due_date' => now()->toDateString(),
+                                    'amount' => '50000.0000',
+                                ],
+                                [
+                                    'label' => 'Visa & Departure Balance',
+                                    'stage_code' => 'visa_stamping',
+                                    'due_date' => now()->addDays(30)->toDateString(),
+                                    'amount' => '100000.0000',
+                                ],
+                            ],
+                        ], $admin);
+
+                        app(RecordCandidateReceipt::class)->execute($receivable, [
+                            'receipt_no' => 'RCT-ALPHA-0001',
+                            'receipt_date' => now()->toDateString(),
+                            'paid_amount' => '50000.0000',
+                            'paid_currency' => 'BDT',
+                            'payment_method' => 'bank',
+                            'deposit_account_id' => $bankAccount->id,
+                            'reference_no' => 'SEED-TXN-001',
+                        ], $admin);
+                    }
+
+                    CommissionRule::query()->firstOrCreate(
+                        [
+                            'tenant_id' => $tenant->id,
+                            'name' => 'Visa Stamping Sub-Agent Bonus',
+                        ],
+                        [
+                            'sub_agent_id' => $agentOne->id,
+                            'calculation_type' => CommissionRule::CALC_PER_STAGE,
+                            'fixed_amount' => '15000.0000',
+                            'currency' => 'BDT',
+                            'trigger_stage_code' => 'visa_stamping',
+                            'priority' => 10,
+                            'is_active' => true,
+                            'created_by' => $admin->id,
+                        ]
+                    );
                 }
             });
         }
