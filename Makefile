@@ -33,13 +33,14 @@ seed:
 lint:
 	$(CORE) ./vendor/bin/pint --test
 	$(AI) uv run ruff check .
+	$(AI) uv run ruff format --check .
 	$(WEB) npm run lint
 
 # ---------- Types / static analysis ----------
 types:
-	$(CORE) ./vendor/bin/phpstan analyse --level=8
+	$(CORE) ./vendor/bin/phpstan analyse --memory-limit=1G
 	$(AI) uv run mypy app
-	$(WEB) npx tsc --noEmit
+	$(WEB) npm run typecheck
 
 # ---------- Tests ----------
 test-core:
@@ -49,7 +50,7 @@ test-ai:
 	$(AI) uv run pytest
 
 test-web:
-	$(WEB) npm test --if-present
+	$(WEB) npm test
 
 leakage:
 	$(CORE) ./vendor/bin/pest --group=tenant-leakage

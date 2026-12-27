@@ -67,15 +67,85 @@ erDiagram
 5. Every state change on a sensitive entity writes an audit log row
    (who, what, before, after, IP, request id).
 
-## Entity detail (to be filled)
+## Entity detail
 
-<!--
-### candidates
+### tenants (platform-level, NOT RLS-scoped)
 | Column | Type | Notes |
 |---|---|---|
 | id | uuid | PK |
-| tenant_id | uuid | NOT NULL, RLS |
-| passport_no_encrypted | text | encrypted cast |
-| passport_no_bidx | text | HMAC blind index |
-...
--->
+| name | varchar(255) | Display name |
+| slug | varchar(255) | UNIQUE; used as subdomain `<slug>.<central_domain>` |
+| status | varchar(32) | `active` or `suspended`, indexed |
+| settings | jsonb | Default `{}` |
+| created_at / updated_at | timestamp | |
+
+### platform_users (platform-level, NOT RLS-scoped)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| name | varchar(255) | |
+| email | varchar(255) | UNIQUE |
+| email_verified_at | timestamp | nullable |
+| password | varchar(255) | hashed |
+| is_active | boolean | default `true` |
+| remember_token | varchar(100) | nullable |
+| created_at / updated_at | timestamp | |
+
+### users (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), indexed, UNIQUE(`tenant_id`, `id`) |
+| name | varchar(255) | |
+| email | varchar(255) | UNIQUE(`tenant_id`, `email`) |
+| email_verified_at | timestamp | nullable |
+| password | varchar(255) | hashed |
+| two_factor_secret | text | nullable, encrypted cast, hidden |
+| two_factor_recovery_codes | text | nullable, encrypted array cast, hidden |
+| two_factor_confirmed_at | timestamp | nullable |
+| remember_token | varchar(100) | nullable |
+| created_at / updated_at | timestamp | |
+
+### password_reset_tokens (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| tenant_id | uuid | NOT NULL, default `app.current_tenant_id()`, FK -> `tenants.id` (RESTRICT), part of PK |
+| email | varchar(255) | part of PK (`tenant_id`, `email`) |
+| token | varchar(255) | hashed reset token |
+| created_at | timestamp | nullable |
+
+### permissions (global capability catalog, NOT RLS-scoped)
+| Column | Type | Notes |
+|---|---|---|
+| id | bigint | PK |
+| name | varchar(255) | UNIQUE(`name`, `guard_name`) |
+| guard_name | varchar(255) | `web` |
+| created_at / updated_at | timestamp | |
+
+### roles (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | bigint | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), indexed, UNIQUE(`tenant_id`, `id`) |
+| name | varchar(255) | UNIQUE(`tenant_id`, `name`, `guard_name`) |
+| guard_name | varchar(255) | `web` |
+| created_at / updated_at | timestamp | |
+
+### model_has_roles / model_has_permissions (tenant-scoped pivots, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), indexed, part of PK |
+| role_id / permission_id | bigint | FK -> `roles.id` / `permissions.id` (CASCADE), part of PK |
+| model_id | uuid | part of PK, indexed with `model_type` |
+| model_type | varchar(255) | part of PK |
+
+### branches (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), indexed, UNIQUE(`tenant_id`, `id`) |
+| name | varchar(255) | |
+| code | varchar(32) | UNIQUE(`tenant_id`, `code`) |
+| city | varchar(255) | nullable |
+| is_active | boolean | default `true` |
+| created_at / updated_at | timestamp | |

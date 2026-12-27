@@ -1,4 +1,4 @@
-# ProbashiAI / SmartManpower
+﻿# ProbashiAI / SmartManpower
 
 Multi-tenant, AI-native overseas recruitment and travel ERP.
 
@@ -36,17 +36,28 @@ SmartManpower/
 └── Makefile
 ```
 
-## Getting started (Milestone 0)
+## Getting started
 
-1. `cp .env.example .env` and fill in secrets (never commit `.env`).
-2. Scaffold the apps (see `docs/BUILD_PLAN.md` → Milestone 0):
-   - `apps/core`: `composer create-project laravel/laravel apps/core`
-   - `apps/ai`: `uv init apps/ai` (Python 3.12, FastAPI)
-   - `apps/web`: `npx create-next-app@latest apps/web --ts --app --tailwind`
-   Keep each app's existing `CLAUDE.md`.
-3. `make up` — starts postgres (pgvector), redis, minio, mailpit, laravel-app,
+Prerequisites: Docker Desktop, `make` (on Windows: Git Bash, Chocolatey or WSL), git.
+
+1. `cp .env.example .env` and replace every `change-me-*` value (never commit `.env`).
+2. `cp apps/core/.env.example apps/core/.env`, then
+   `docker compose run --rm laravel-app php artisan key:generate`.
+3. `make up` starts postgres (pgvector), redis, minio, mailpit, laravel-app,
    horizon, reverb, fastapi, ai-worker, next and nginx.
 4. `make migrate seed`, then `make check`.
+
+| URL | Service |
+|---|---|
+| http://localhost:8088 | Next.js via nginx |
+| http://localhost:8088/api/v1/ping | Laravel API |
+| http://localhost:8088/up | Laravel health |
+| http://localhost:8025 | Mailpit |
+| http://localhost:9001 | MinIO console |
+
+FastAPI is internal only (`http://fastapi:8000` on the docker network).
+
+Per-app commands are in each app's README. Toolchain decisions: `docs/DECISIONS/0003-toolchain-and-scaffold.md`.
 
 The original playbook is in `docs/ProbashiAI SmartManpower Vibe Coding Playbook.docx`.
 # probashi-ai-erp

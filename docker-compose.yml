@@ -69,7 +69,9 @@ services:
       retries: 10
 
   minio:
-    image: minio/minio:latest
+    # MinIO stopped publishing community images (minio/minio is gone from Docker Hub).
+    # Chainguard builds MinIO from source; same env vars and S3 API.
+    image: cgr.dev/chainguard/minio:latest
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -147,7 +149,8 @@ services:
     image: nginx:1.27-alpine
     volumes:
       - ./infra/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-    ports: ["80:80"]
+    # HTTP_PORT lets you avoid clashing with WAMP/Apache on port 80.
+    ports: ["${HTTP_PORT:-8088}:80"]
     depends_on: [laravel-app, laravel-reverb, next]
 
 volumes:
