@@ -6,6 +6,9 @@ use Database\Factories\TenantFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 /**
  * Agency workspace (platform-level table, NOT RLS-scoped).
@@ -15,6 +18,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $slug
  * @property string $status
  * @property array<string, mixed> $settings
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class Tenant extends Model
 {
@@ -46,6 +51,36 @@ class Tenant extends Model
     public function isActive(): bool
     {
         return $this->status === self::STATUS_ACTIVE;
+    }
+
+    /**
+     * @return HasMany<Subscription, $this>
+     */
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    /**
+     * @return HasOne<Subscription, $this>
+     */
+    public function activeSubscription(): HasOne
+    {
+        return $this->hasOne(Subscription::class)
+            ->whereIn('status', [Subscription::STATUS_ACTIVE, Subscription::STATUS_TRIALING])
+            ->where(function ($query): void {
+                $query->whereNull('ends_at')->orWhere('ends_at', '>', now());
+            })
+            ->orderByDesc('starts_at')
+            ->orderByDesc('created_at');
+    }
+
+    /**
+     * @return HasMany<FeatureFlag, $this>
+     */
+    public function featureFlags(): HasMany
+    {
+        return $this->hasMany(FeatureFlag::class);
     }
 
     protected static function newFactory(): TenantFactory

@@ -43,7 +43,7 @@ trait UsesTenantDatabase
         }
 
         DB::connection('pgsql_migrator')->statement(
-            'TRUNCATE TABLE audit_logs, model_has_roles, model_has_permissions, role_has_permissions, roles, permissions, branches, users, platform_users, tenants, personal_access_tokens, password_reset_tokens, sessions CASCADE'
+            'TRUNCATE TABLE pipeline_stages, pipeline_definitions, feature_flags, subscriptions, plan_features, plans, audit_logs, model_has_roles, model_has_permissions, role_has_permissions, roles, permissions, branches, users, platform_users, tenants, personal_access_tokens, password_reset_tokens, sessions CASCADE'
         );
 
         app(TenantContext::class)->clear();
