@@ -84,6 +84,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/candidates/check-duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.candidates.check-duplicates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.candidates.index"];
+        put?: never;
+        post: operations["v1.candidates.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/candidates/{candidate}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.candidates.show"];
+        put: operations["v1.candidates.update"];
+        post?: never;
+        delete: operations["v1.candidates.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/login": {
         parameters: {
             query?: never;
@@ -244,6 +292,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/sub-agents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.sub-agents.index"];
+        put?: never;
+        post: operations["v1.sub-agents.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/platform/tenants": {
         parameters: {
             query?: never;
@@ -391,6 +455,99 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** CandidateDetailResource */
+        CandidateDetailResource: {
+            id: string;
+            tenant_id: string;
+            candidate_code: string;
+            branch_id: string | null;
+            sub_agent_id: string | null;
+            created_by: string | null;
+            full_name: string;
+            father_name: string | null;
+            mother_name: string | null;
+            date_of_birth: string | null;
+            gender: string | null;
+            marital_status: string | null;
+            nationality: string;
+            religion: string | null;
+            education_level: string | null;
+            primary_trade: string | null;
+            phone: string;
+            phone_normalized: string;
+            alternate_phone: string | null;
+            email: string | null;
+            district: string | null;
+            address: string | null;
+            passport_no: string | null;
+            passport_no_last4: string | null;
+            passport_expiry_date: string | null;
+            national_id: string | null;
+            national_id_last4: string | null;
+            notes: string | null;
+            branch?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            skills?: {
+                id: string;
+                name: string;
+                level: string | null;
+                years_of_experience: number | null;
+            }[];
+            experiences?: {
+                id: string;
+                job_title: string;
+                employer_name: string | null;
+                country: string | null;
+                start_date: string | null;
+                end_date: string | null;
+                description: string | null;
+            }[];
+            created_at: string | null;
+            updated_at: string | null;
+        };
+        /** CandidateResource */
+        CandidateResource: {
+            id: string;
+            tenant_id: string;
+            candidate_code: string;
+            full_name: string;
+            gender: string | null;
+            primary_trade: string | null;
+            phone: string;
+            district: string | null;
+            passport_no_last4: string | null;
+            passport_expiry_date: string | null;
+            national_id_last4: string | null;
+            branch_id: string | null;
+            sub_agent_id: string | null;
+            branch?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            sub_agent?: {
+                id: string;
+                name: string;
+                code: string;
+            } | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
+        /** CheckCandidateDuplicatesRequest */
+        CheckCandidateDuplicatesRequest: {
+            passport_no?: string | null;
+            phone?: string | null;
+            /** Format: uuid */
+            ignore_id?: string | null;
+        };
         /** ConfirmTwoFactorRequest */
         ConfirmTwoFactorRequest: {
             code: string;
@@ -500,6 +657,54 @@ export interface components {
             city?: string | null;
             is_active?: boolean;
         };
+        /** StoreCandidateRequest */
+        StoreCandidateRequest: {
+            candidate_code?: string | null;
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            sub_agent_id?: string | null;
+            full_name: string;
+            father_name?: string | null;
+            mother_name?: string | null;
+            /** Format: date-time */
+            date_of_birth?: string | null;
+            /** @enum {string|null} */
+            gender?: "male" | "female" | "other" | null;
+            marital_status?: string | null;
+            nationality?: string;
+            religion?: string | null;
+            education_level?: string | null;
+            primary_trade?: string | null;
+            phone: string;
+            alternate_phone?: string | null;
+            /** Format: email */
+            email?: string | null;
+            district?: string | null;
+            address?: string | null;
+            passport_no?: string | null;
+            /** Format: date-time */
+            passport_expiry_date?: string | null;
+            national_id?: string | null;
+            notes?: string | null;
+            allow_duplicate_phone?: boolean;
+            skills?: {
+                name: string;
+                /** @enum {string|null} */
+                level?: "beginner" | "intermediate" | "expert" | null;
+                years_of_experience?: number | null;
+            }[];
+            experiences?: {
+                job_title: string;
+                employer_name?: string | null;
+                country?: string | null;
+                /** Format: date-time */
+                start_date?: string | null;
+                /** Format: date-time */
+                end_date?: string | null;
+                description?: string | null;
+            }[];
+        };
         /** StorePlanRequest */
         StorePlanRequest: {
             code: string;
@@ -516,6 +721,31 @@ export interface components {
                 limit_value?: number | null;
                 config?: string[];
             }[];
+        };
+        /** StoreSubAgentRequest */
+        StoreSubAgentRequest: {
+            name: string;
+            code: string;
+            phone?: string | null;
+            /** Format: email */
+            email?: string | null;
+            district?: string | null;
+            /** Format: uuid */
+            branch_id?: string | null;
+            is_active?: boolean;
+        };
+        /** SubAgentResource */
+        SubAgentResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            code: string;
+            phone: string | null;
+            email: string | null;
+            district: string | null;
+            branch_id: string | null;
+            is_active: boolean;
+            created_at: string | null;
         };
         /** TenantResource */
         TenantResource: {
@@ -551,6 +781,53 @@ export interface components {
             code?: string;
             city?: string | null;
             is_active?: boolean;
+        };
+        /** UpdateCandidateRequest */
+        UpdateCandidateRequest: {
+            /** Format: uuid */
+            branch_id?: string | null;
+            /** Format: uuid */
+            sub_agent_id?: string | null;
+            full_name?: string;
+            father_name?: string | null;
+            mother_name?: string | null;
+            /** Format: date-time */
+            date_of_birth?: string | null;
+            /** @enum {string|null} */
+            gender?: "male" | "female" | "other" | null;
+            marital_status?: string | null;
+            nationality?: string;
+            religion?: string | null;
+            education_level?: string | null;
+            primary_trade?: string | null;
+            phone?: string;
+            alternate_phone?: string | null;
+            /** Format: email */
+            email?: string | null;
+            district?: string | null;
+            address?: string | null;
+            passport_no?: string | null;
+            /** Format: date-time */
+            passport_expiry_date?: string | null;
+            national_id?: string | null;
+            notes?: string | null;
+            allow_duplicate_phone?: boolean;
+            skills?: {
+                name: string;
+                /** @enum {string|null} */
+                level?: "beginner" | "intermediate" | "expert" | null;
+                years_of_experience?: number | null;
+            }[];
+            experiences?: {
+                job_title: string;
+                employer_name?: string | null;
+                country?: string | null;
+                /** Format: date-time */
+                start_date?: string | null;
+                /** Format: date-time */
+                end_date?: string | null;
+                description?: string | null;
+            }[];
         };
         /** UpdatePlanRequest */
         UpdatePlanRequest: {
@@ -907,6 +1184,211 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "v1.candidates.check-duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CheckCandidateDuplicatesRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: string;
+                            candidate_code: string;
+                            full_name: string;
+                            reasons: ("passport_no" | "phone")[];
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.index": {
+        parameters: {
+            query?: {
+                search?: string | null;
+                branch_id?: string | null;
+                sub_agent_id?: string | null;
+                gender?: "male" | "female" | "other" | null;
+                primary_trade?: string | null;
+                sort?: "newest" | "oldest" | "name_asc" | "name_desc";
+                per_page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `CandidateResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["CandidateResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreCandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateDetailResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDetailResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `CandidateDetailResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDetailResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.candidates.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateCandidateRequest"];
+            };
+        };
+        responses: {
+            /** @description `CandidateDetailResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["CandidateDetailResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.candidates.destroy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The candidate ID */
+                candidate: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
     "v1.auth.login": {
         parameters: {
             query?: never;
@@ -1224,6 +1706,84 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.sub-agents.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `SubAgentResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SubAgentResource"][];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.sub-agents.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreSubAgentRequest"];
+            };
+        };
+        responses: {
+            /** @description `SubAgentResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["SubAgentResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.platform.tenants.index": {

@@ -11,6 +11,8 @@ use App\Domain\Agency\Http\Controllers\BranchController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
+use App\Domain\Recruitment\Http\Controllers\CandidateController;
+use App\Domain\Recruitment\Http\Controllers\SubAgentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -75,5 +77,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::apiResource('branches', BranchController::class);
         Route::apiResource('audit-logs', AuditLogController::class)->only(['index', 'show']);
+
+        Route::post('/candidates/check-duplicates', [CandidateController::class, 'checkDuplicates'])
+            ->name('candidates.check-duplicates');
+        Route::apiResource('candidates', CandidateController::class);
+        Route::apiResource('sub-agents', SubAgentController::class)->only(['index', 'store']);
     });
 });

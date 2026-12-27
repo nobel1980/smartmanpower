@@ -53,6 +53,7 @@ jobs:
       DB_PASSWORD: runtime
       DB_MIGRATOR_USERNAME: app_migrator
       DB_MIGRATOR_PASSWORD: migrator
+      BLIND_INDEX_KEY: ci-blind-index-secret-key-32bytes
       PGHOST: localhost
       PGUSER: postgres
       PGPASSWORD: postgres

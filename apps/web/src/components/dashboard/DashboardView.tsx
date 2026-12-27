@@ -1,6 +1,6 @@
 "use client";
 
-import { Building2, FileSearch, ShieldCheck } from "lucide-react";
+import { Building2, FileSearch, ShieldCheck, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
@@ -14,6 +14,7 @@ function DashboardContent() {
   const tCommon = useTranslations("Common");
   const tNav = useTranslations("Nav");
 
+  const canViewCandidates = me.capabilities.includes("candidates.view");
   const canViewBranches = me.capabilities.includes("branches.view");
   const canViewAuditLogs = me.capabilities.includes("audit_logs.view");
   const featureEntries = Object.entries(me.features).sort(([a], [b]) => a.localeCompare(b));
@@ -69,6 +70,17 @@ function DashboardContent() {
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-foreground">{t("quickActions")}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {canViewCandidates && (
+            <Link href="/candidates">
+              <Card className="h-full transition-colors hover:border-brand/50">
+                <CardHeader>
+                  <Users className="h-5 w-5 text-brand" />
+                  <CardTitle className="mt-2 text-base">{tNav("candidates")}</CardTitle>
+                  <CardDescription>{t("manageCandidates")}</CardDescription>
+                </CardHeader>
+              </Card>
+            </Link>
+          )}
           {canViewBranches && (
             <Link href="/branches">
               <Card className="h-full transition-colors hover:border-brand/50">
