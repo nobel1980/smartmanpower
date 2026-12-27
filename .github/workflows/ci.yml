@@ -44,6 +44,15 @@ jobs:
         image: redis:7-alpine
         ports: ["6379:6379"]
     env:
+      APP_KEY: base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: smartmanpower
+      DB_USERNAME: app_runtime
+      DB_PASSWORD: runtime
+      DB_MIGRATOR_USERNAME: app_migrator
+      DB_MIGRATOR_PASSWORD: migrator
       PGHOST: localhost
       PGUSER: postgres
       PGPASSWORD: postgres
@@ -69,6 +78,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f 02-extensions.sql
           psql -v ON_ERROR_STOP=1 -f 03-rls-helpers.sql
           sh 04-grants.sh
+          sh 05-test-db.sh
       - uses: shivammathur/setup-php@v2
         if: steps.detect.outputs.exists == 'true'
         with:
@@ -82,7 +92,7 @@ jobs:
         run: ./vendor/bin/pint --test
       - name: Static analysis (Larastan L8)
         if: steps.detect.outputs.exists == 'true'
-        run: ./vendor/bin/phpstan analyse --level=8
+        run: ./vendor/bin/phpstan analyse --memory-limit=1G --no-progress
       - name: Migrate (migrator role)
         if: steps.detect.outputs.exists == 'true'
         run: php artisan migrate --database=pgsql_migrator --force
@@ -92,7 +102,9 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f infra/postgres/checks/rls_coverage.sql
       - name: Tests (Pest, incl. tenant-leakage)
         if: steps.detect.outputs.exists == 'true'
-        run: ./vendor/bin/pest
+        run: |
+          ./vendor/bin/pest
+          ./vendor/bin/pest --group=tenant-leakage
 
   ai:
     name: FastAPI (apps/ai)
@@ -111,7 +123,9 @@ jobs:
         run: uv sync
       - name: Lint (Ruff)
         if: steps.detect.outputs.exists == 'true'
-        run: uv run ruff check .
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
       - name: Types (mypy)
         if: steps.detect.outputs.exists == 'true'
         run: uv run mypy app
@@ -139,10 +153,10 @@ jobs:
         run: npm run lint
       - name: Types
         if: steps.detect.outputs.exists == 'true'
-        run: npx tsc --noEmit
+        run: npm run typecheck
       - name: Tests
         if: steps.detect.outputs.exists == 'true'
-        run: npm test --if-present
+        run: npm test
       - name: Build
         if: steps.detect.outputs.exists == 'true'
         run: npm run build

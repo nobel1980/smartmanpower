@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+| Laravel serves the API only. The UI lives in apps/web (Next.js).
+*/
+Route::get('/', fn () => response()->json([
+    'service' => 'smartmanpower-core',
+    'status' => 'ok',
+]));

@@ -21,8 +21,14 @@ REVOKE ALL ON DATABASE :"db" FROM PUBLIC;
 GRANT CONNECT, TEMPORARY ON DATABASE :"db" TO :"migrator", :"runtime", :"ai";
 GRANT CREATE ON DATABASE :"db" TO :"migrator";
 
+-- Shared extensions live in their own schema so PUBLIC needs no access to "public".
+CREATE SCHEMA IF NOT EXISTS extensions;
+GRANT USAGE ON SCHEMA extensions TO PUBLIC;
+ALTER DATABASE :"db" SET search_path TO public, extensions;
+ALTER ROLE :"ai" SET search_path TO ai, extensions;
+
 -- public schema: owned by migrator, runtime gets DML only
-REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
 ALTER SCHEMA public OWNER TO :"migrator";
 GRANT USAGE ON SCHEMA public TO :"runtime";
 

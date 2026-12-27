@@ -6,7 +6,7 @@ Work in vertical slices. Always start a session with:
 
 | Milestone | Weeks | Status |
 |---|---|---|
-| M0 Repo and environment | 1 | ☐ |
+| M0 Repo and environment | 1 | ☑ (see ADR 0003) |
 | M1 Tenancy, auth, RBAC, audit | 2–5 | ☐ |
 | M2 Core recruitment ERP | 6–14 | ☐ |
 | M3 Processing and finance (→ pilot release) | 15–24 | ☐ |
@@ -23,8 +23,8 @@ Work in vertical slices. Always start a session with:
 ```
 Scaffold the monorepo described in docs/ARCHITECTURE.md. Create docker-compose with postgres (pgvector image), redis, minio, mailpit, laravel-app, horizon, fastapi, next and nginx. Add infra/postgres/init that creates three roles: app_migrator (owner), app_runtime (no BYPASSRLS), ai_runtime (limited to the ai schema). Add a Makefile with up, down, test, check, migrate, seed. Add GitHub Actions running lint, type checks and tests for all three apps. Do not add business features yet.
 ```
-> Already in place: docker-compose.yml, Makefile, infra/postgres/init, CI workflow,
-> Dockerfiles. Remaining: scaffold the three apps inside `apps/`.
+> Done: docker-compose.yml, Makefile, infra/postgres/init, CI workflow, Dockerfiles,
+> and the three apps (Laravel 12, FastAPI, Next.js 15). See ADR 0003.
 
 ## Milestone 1: Tenancy, auth, RBAC, audit (weeks 2–5)
 
