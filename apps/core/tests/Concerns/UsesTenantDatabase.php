@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Support\Http\RequestContext;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -42,10 +43,11 @@ trait UsesTenantDatabase
         }
 
         DB::connection('pgsql_migrator')->statement(
-            'TRUNCATE TABLE model_has_roles, model_has_permissions, role_has_permissions, roles, permissions, branches, users, platform_users, tenants, personal_access_tokens, password_reset_tokens, sessions CASCADE'
+            'TRUNCATE TABLE audit_logs, model_has_roles, model_has_permissions, role_has_permissions, roles, permissions, branches, users, platform_users, tenants, personal_access_tokens, password_reset_tokens, sessions CASCADE'
         );
 
         app(TenantContext::class)->clear();
+        app(RequestContext::class)->clear();
 
         $registrar = app(PermissionRegistrar::class);
         $registrar->setPermissionsTeamId(null);

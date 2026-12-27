@@ -48,6 +48,7 @@ final class RoleCatalog
             'finance.view',
             'finance.manage',
             'reports.view',
+            'audit_logs.view',
         ];
     }
 

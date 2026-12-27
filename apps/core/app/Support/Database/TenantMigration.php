@@ -43,4 +43,25 @@ abstract class TenantMigration extends Migration
 
         DB::connection($connection)->statement('SELECT app.enable_tenant_rls(?::regclass)', [$table]);
     }
+
+    /**
+     * Make a table append-only: attach the app.forbid_mutation() trigger and
+     * revoke UPDATE/DELETE from the runtime database role.
+     */
+    protected function makeAppendOnly(string $table): void
+    {
+        if (preg_match('/^[a-z_][a-z0-9_]*$/', $table) !== 1) {
+            throw new InvalidArgumentException("Invalid table name for append-only: {$table}");
+        }
+
+        $runtimeRole = config('database.connections.pgsql.username', 'app_runtime');
+
+        if (! is_string($runtimeRole) || preg_match('/^[a-z_][a-z0-9_]*$/', $runtimeRole) !== 1) {
+            throw new InvalidArgumentException('Invalid runtime database role name.');
+        }
+
+        $connection = $this->getConnection();
+        DB::connection($connection)->statement('SELECT app.make_append_only(?::regclass)', [$table]);
+        DB::connection($connection)->statement(sprintf('REVOKE UPDATE, DELETE ON TABLE %s FROM "%s"', $table, $runtimeRole));
+    }
 }
