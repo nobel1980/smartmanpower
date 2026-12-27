@@ -1,0 +1,150 @@
+import { createApiClient, ensureCsrfCookie } from "@smartmanpower/api-client";
+
+/**
+ * Resolves the Laravel API base URL.
+ * In the browser, default to same-origin `/api` so Sanctum cookies work seamlessly
+ * across tenant subdomains (e.g. alpha.smartmanpower.test:8088).
+ */
+export function resolveApiBaseUrl(): string {
+  if (typeof window !== "undefined") {
+    return "/api";
+  }
+
+  return process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8088/api";
+}
+
+export function getApiClient() {
+  return createApiClient(resolveApiBaseUrl());
+}
+
+export async function primeCsrfCookie(): Promise<void> {
+  await ensureCsrfCookie("");
+}
+
+export interface MePayload {
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    email_verified_at: string | null;
+    two_factor_enabled: boolean;
+  };
+  tenant: {
+    id: string;
+    name: string;
+    slug: string;
+    status: string;
+  } | null;
+  roles: string[];
+  capabilities: string[];
+  features: Record<string, boolean>;
+}
+
+export interface BranchItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  code: string;
+  city: string | null;
+  is_active: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface AuditLogItem {
+  id: string;
+  tenant_id: string;
+  event: string;
+  auditable_type: string | null;
+  auditable_id: string | null;
+  actor_type: string | null;
+  actor_id: string | null;
+  before: Record<string, unknown> | null;
+  after: Record<string, unknown> | null;
+  ip_address: string | null;
+  user_agent: string | null;
+  request_id: string | null;
+  created_at: string | null;
+}
+
+export interface PaginationMeta {
+  current_page: number;
+  last_page: number;
+  per_page: number;
+  total: number;
+}
+
+export interface PlatformUserPayload {
+  id: string;
+  name: string;
+  email: string;
+  is_active: boolean;
+}
+
+export interface PlanItem {
+  id: string;
+  code: string;
+  name: string;
+  description: string | null;
+  monthly_price: string;
+  currency: string;
+  is_active: boolean;
+  sort_order: number;
+  features?: Array<{
+    feature_key: string;
+    enabled: boolean;
+    limit_value: number | null;
+    config: Record<string, unknown>;
+  }>;
+}
+
+export interface PlatformTenantItem {
+  id: string;
+  name: string;
+  slug: string;
+  status: string;
+  subscription: {
+    id: string;
+    status: string;
+    starts_at: string;
+    ends_at: string | null;
+    plan: {
+      id: string;
+      code: string;
+      name: string;
+      monthly_price: string;
+      currency: string;
+    } | null;
+  } | null;
+  features: Record<string, boolean>;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export class ApiRequestError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly body: unknown,
+  ) {
+    super(`API request failed with status ${status}`);
+    this.name = "ApiRequestError";
+  }
+}
+
+export async function fetchMe(): Promise<MePayload> {
+  const { data, error, response } = await getApiClient().GET("/v1/me");
+  if (error !== undefined || !response.ok) {
+    throw new ApiRequestError(response.status, error);
+  }
+
+  return (data as unknown as { data: MePayload }).data;
+}
+
+export async function fetchPlatformMe(): Promise<PlatformUserPayload> {
+  const { data, error, response } = await getApiClient().GET("/v1/platform/me");
+  if (error !== undefined || !response.ok) {
+    throw new ApiRequestError(response.status, error);
+  }
+
+  return (data as unknown as { data: PlatformUserPayload }).data;
+}

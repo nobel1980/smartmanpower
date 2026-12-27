@@ -4,6 +4,15 @@ Multi-tenant, AI-native overseas recruitment and travel ERP.
 
 **Stack:** Laravel 12 (core ERP) · FastAPI (AI) · Next.js 15 (web) · PostgreSQL 16 + pgvector · Redis · PWA first, Flutter later.
 
+## Architecture & security highlights
+
+- **Strict service boundaries:** Next.js talks only to Laravel (`@smartmanpower/api-client`). FastAPI is internal-only and never writes business tables.
+- **PostgreSQL `FORCE RLS` multi-tenancy:** Shared schema with `tenant_id UUID NOT NULL` and `FORCE ROW LEVEL SECURITY` on every tenant table. Three DB roles isolate privileges: `app_migrator` (owner), `app_runtime` (`NOBYPASSRLS`), and `ai_runtime` (confined to `ai` + `extensions` schemas).
+- **Tamper-evident audit trail:** `audit_logs` is append-only at 3 layers (Eloquent guard, `REVOKE UPDATE/DELETE` from `app_runtime`, and `app.forbid_mutation()` trigger) with automatic credential/PII redaction and `X-Request-Id` correlation.
+- **Feature entitlements:** `Feature::enabled(...)` / `feature:<key>` middleware resolves inactive-tenant fail-closed → per-tenant override → global kill-switch → active plan entitlement.
+- **Typed API contract:** Laravel exports `docs/API/core.openapi.json` via Scramble; `packages/api-client/src/schema.d.ts` is generated via `openapi-typescript` with Sanctum CSRF cookie middleware.
+- **Bilingual UI (`bn` / `en`):** `next-intl` with `Noto Sans Bengali`, enforced `bn`/`en` key parity in Vitest, and tenant branding CSS tokens.
+
 ## Repository layout
 
 ```
@@ -18,7 +27,7 @@ SmartManpower/
 │   ├── QUALITY.md            # session pattern, DoD, review prompts
 │   ├── OPEN_QUESTIONS.md     # business rules to confirm with agencies
 │   ├── DECISIONS/            # ADRs, one file per decision
-│   ├── API/                  # OpenAPI exports
+│   ├── API/                  # OpenAPI exports (core.openapi.json)
 │   └── RUNBOOKS/
 ├── apps/
 │   ├── core/                 # Laravel  (rules: apps/core/CLAUDE.md)
@@ -38,6 +47,8 @@ SmartManpower/
 
 ## Build progress
 
+**Milestone 1 complete (M0–M1.5).** Next up: **Milestone 2.1 — Candidates**.
+
 | Milestone | Status | Summary |
 |---|---|---|
 | M0 Repo & environment | Done | Monorepo scaffold, Docker Compose (11 services), PostgreSQL roles & `extensions` schema isolation, `smartmanpower_test` DB, CI workflow, ADR 0003 |
@@ -45,7 +56,7 @@ SmartManpower/
 | M1.2 Auth & RBAC | Done | Sanctum SPA auth, login/logout, tenant-scoped password reset, encrypted TOTP 2FA + recovery codes, team-scoped Spatie RBAC (5 default roles), `GET /api/v1/me` |
 | M1.3 Audit log | Done | Append-only `audit_logs` (`FORCE RLS`, `REVOKE UPDATE/DELETE`, `app.forbid_mutation()` trigger), `X-Request-Id` middleware, `AuditLogger`, `AuditRedactor`, `Auditable`, read-only `GET /api/v1/audit-logs` |
 | M1.4 Platform admin & plans | Done | `EnsurePlatformAdmin` guard, atomic agency onboarding (`OnboardAgency`), plans (`NUMERIC(18,4)` + currency), entitlements, `pipeline_definitions`/`pipeline_stages` foundation, `Feature::enabled(...)` & `feature:<key>` middleware |
-| M1.5 Web shell | Next | Next.js authenticated layout, login, capability-driven sidebar, `bn`/`en` switcher, platform-admin UI, generated TS API client |
+| M1.5 Web shell | Done | Next.js authenticated agency shell, login + TOTP 2FA challenge, capability/feature-driven sidebar, `bn`/`en` switcher, tenant branding tokens, Platform Admin UI (agency onboarding, plans, feature overrides), generated TS API client (`packages/api-client`) |
 
 See `docs/BUILD_PLAN.md` for upcoming milestones (M2–M6).
 
@@ -88,9 +99,27 @@ and two sample agencies with default roles, HQ branch, and a 9-stage editable re
 
 | Account | Email | Password | Workspace / Plan |
 |---|---|---|---|
-| Platform Owner | `owner@smartmanpower.test` | `password` | Platform admin (`/api/v1/platform/*`) |
+| Platform Owner | `owner@smartmanpower.test` | `password` | Platform admin (`/platform`, `/api/v1/platform/*`) |
 | Agency Admin | `admin@alpha.test` | `password` | `alpha.smartmanpower.test` (Growth) |
 | Agency Admin | `admin@beta.test` | `password` | `beta.smartmanpower.test` (Starter) |
+
+## Web routes & UI quickstart (`apps/web`)
+
+| Route | Area | Access / Notes |
+|---|---|---|
+| `/login` | Agency | Staff login + TOTP / recovery-code 2FA challenge |
+| `/` | Agency | Workspace dashboard (roles, plan entitlements, quick links) |
+| `/branches` | Agency | Branch list (`branches.view`) & create dialog (`branches.manage`) |
+| `/audit-logs` | Agency | Read-only filterable audit log table (`audit_logs.view`) |
+| `/settings/security` | Agency | TOTP 2FA enable, confirm, recovery codes, and disable |
+| `/platform/login` | Platform | Platform Owner login |
+| `/platform`, `/platform/tenants` | Platform | Agencies list, **Onboard agency**, suspend/activate, feature overrides |
+| `/platform/plans` | Platform | Subscription plans (`NUMERIC(18,4)` pricing) and entitlements |
+
+**Try onboarding a third agency from the UI:**
+1. Open `http://smartmanpower.test:8088/platform/login` and sign in with `owner@smartmanpower.test` / `password`.
+2. On **Agencies**, click **Onboard agency**, enter a name, slug (e.g. `gamma`), plan, HQ branch details, and Agency Admin credentials, then save.
+3. Add `gamma.smartmanpower.test` to your hosts file and sign in at `http://gamma.smartmanpower.test:8088/login` with the new admin account.
 
 ## Implemented API endpoints (`apps/core`)
 
@@ -103,7 +132,7 @@ and two sample agencies with default roles, HQ branch, and a 9-stage editable re
 | Audit trail | `GET /api/v1/audit-logs`, `GET /api/v1/audit-logs/{auditLog}` (read-only, `audit_logs.view`) |
 | Platform admin | `POST /api/v1/platform/auth/login`, `POST /api/v1/platform/auth/logout`, `GET /api/v1/platform/me`, `GET/POST /api/v1/platform/plans`, `PATCH /api/v1/platform/plans/{plan}`, `GET/POST /api/v1/platform/tenants`, `GET/PATCH /api/v1/platform/tenants/{tenant}`, `PUT /api/v1/platform/tenants/{tenant}/feature-flags` |
 
-## Quality & security checks
+## Quality, security & tooling commands
 
 Feature tests in `apps/core` run against a dedicated PostgreSQL database (`smartmanpower_test`)
 provisioned by `infra/postgres/init/05-test-db.sh` with the same `NOBYPASSRLS` runtime role
@@ -112,6 +141,7 @@ and RLS helper functions as development/production.
 - `make check` — lint (Pint, Ruff, ESLint), types (Larastan L8, mypy, tsc), tests (Pest, pytest, Vitest), tenant-leakage suite, and RLS coverage check.
 - `make leakage` — runs Pest `--group=tenant-leakage` (cross-tenant SQL & HTTP isolation, append-only audit logs, RBAC cache isolation, platform guard, `FeatureGate`).
 - `make rls-check` — executes `infra/postgres/checks/rls_coverage.sql` (fails if any non-exempt table with `tenant_id` lacks `ENABLE` + `FORCE RLS` or a policy).
+- `make api-client` — exports Laravel's OpenAPI spec (`docs/API/core.openapi.json` via Scramble) and regenerates the typed client (`packages/api-client/src/schema.d.ts`).
 
 Per-app commands are in each app's README. Toolchain decisions: `docs/DECISIONS/0003-toolchain-and-scaffold.md`.
 

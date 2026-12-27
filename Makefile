@@ -65,5 +65,5 @@ check: lint types test leakage rls-check
 
 # Regenerate OpenAPI (Scramble) and the TS client
 api-client:
-	$(CORE) php artisan scramble:export --path=../../docs/API/core.openapi.json
+	$(CORE) php artisan scramble:export --path=/var/www/docs-api/core.openapi.json
 	cd packages/api-client && npm run generate

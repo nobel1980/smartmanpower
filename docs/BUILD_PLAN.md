@@ -7,7 +7,7 @@ Work in vertical slices. Always start a session with:
 | Milestone | Weeks | Status |
 |---|---|---|
 | M0 Repo and environment | 1 | ☑ (see ADR 0003) |
-| M1 Tenancy, auth, RBAC, audit | 2–5 | ☐ |
+| M1 Tenancy, auth, RBAC, audit | 2–5 | ☑ |
 | M2 Core recruitment ERP | 6–14 | ☐ |
 | M3 Processing and finance (→ pilot release) | 15–24 | ☐ |
 | M4 AI Phase 1: extraction and CV parsing | 25–30 | ☐ |
