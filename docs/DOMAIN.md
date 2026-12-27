@@ -281,3 +281,50 @@ erDiagram
 | start_date / end_date | date | nullable |
 | description | text | nullable |
 | created_at / updated_at | timestamp | |
+
+### files (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| disk | varchar(32) | default `s3` |
+| storage_key | varchar(512) | UNIQUE(`tenant_id`, `storage_key`); format `tenants/{tenant_id}/documents/{uuid}` |
+| original_name | varchar(255) | sanitized filename |
+| mime_type | varchar(120) | validated MIME type |
+| size_bytes | bigint | unsigned |
+| sha256 | char(64) | nullable, computed on finalize |
+| upload_status | varchar(24) | `pending_upload`, `uploaded`, `failed` |
+| scan_status | varchar(24) | `pending`, `scanning`, `clean`, `infected`, `scan_error`, indexed |
+| scan_engine / scan_message / scanned_at | mixed | nullable virus-scan metadata |
+| uploaded_by | uuid | nullable, composite FK (`tenant_id`, `uploaded_by`) -> `users` |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### candidate_documents (tenant-scoped, FORCE RLS, soft deletes)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| candidate_id | uuid | composite FK (`tenant_id`, `candidate_id`) -> `candidates` (CASCADE) |
+| file_id | uuid | UNIQUE(`tenant_id`, `file_id`), composite FK (`tenant_id`, `file_id`) -> `files` (RESTRICT) |
+| document_type | varchar(48) | `passport`, `national_id`, `photo`, `gamca_medical`, `police_clearance`, `visa`, `training_certificate`, `bmet_card`, `flight_ticket`, `cv`, `other` |
+| title | varchar(255) | nullable |
+| document_number_encrypted / document_number_last4 | text / char(4) | nullable, field-level encrypted cast + masked suffix |
+| issued_at / expires_at | date | nullable (`expires_at` indexed for scheduler/queries) |
+| verification_status | varchar(24) | `pending`, `verified`, `rejected` |
+| verified_by / verified_at / rejection_reason | mixed | nullable (`verified_by` composite FK -> `users`) |
+| last_expiry_reminded_at / last_expiry_reminder_days | timestamp / smallint | nullable, idempotency tracking for reminder scheduler |
+| created_by | uuid | nullable, composite FK (`tenant_id`, `created_by`) -> `users` |
+| created_at / updated_at / deleted_at | timestamp | |
+
+### notifications (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| user_id | uuid | composite FK (`tenant_id`, `user_id`) -> `users` (CASCADE) |
+| type | varchar(80) | e.g. `document_expiry_reminder` |
+| channel | varchar(24) | default `in_app` |
+| title / body | varchar(255) / text | PII-free notification content |
+| data | jsonb | default `{}` |
+| read_at | timestamp | nullable |
+| created_at / updated_at | timestamp | |

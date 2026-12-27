@@ -6,13 +6,20 @@ use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
 use App\Domain\Recruitment\Models\Candidate;
+use App\Domain\Recruitment\Models\CandidateDocument;
 use App\Domain\Recruitment\Models\SubAgent;
+use App\Domain\Recruitment\Policies\CandidateDocumentPolicy;
 use App\Domain\Recruitment\Policies\CandidatePolicy;
 use App\Domain\Recruitment\Policies\SubAgentPolicy;
 use App\Support\Audit\AuditLog;
 use App\Support\Crypto\BlindIndexer;
 use App\Support\Features\FeatureGate;
 use App\Support\Http\RequestContext;
+use App\Support\Storage\ClamAvVirusScanner;
+use App\Support\Storage\Contracts\DocumentStorage;
+use App\Support\Storage\Contracts\VirusScanner;
+use App\Support\Storage\S3DocumentStorage;
+use App\Support\Storage\StubVirusScanner;
 use App\Support\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +35,20 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(RequestContext::class);
         $this->app->scoped(FeatureGate::class);
         $this->app->singleton(BlindIndexer::class);
+        $this->app->singleton(DocumentStorage::class, S3DocumentStorage::class);
+        $this->app->singleton(VirusScanner::class, function (): VirusScanner {
+            $driver = (string) config('documents.virus_scanner', 'stub');
+
+            if ($driver === 'clamav') {
+                return new ClamAvVirusScanner(
+                    host: (string) config('documents.clamav.host', 'clamav'),
+                    port: (int) config('documents.clamav.port', 3310),
+                    timeout: (int) config('documents.clamav.timeout', 10),
+                );
+            }
+
+            return new StubVirusScanner;
+        });
     }
 
     /**
@@ -38,6 +59,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Branch::class, BranchPolicy::class);
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
         Gate::policy(Candidate::class, CandidatePolicy::class);
+        Gate::policy(CandidateDocument::class, CandidateDocumentPolicy::class);
         Gate::policy(SubAgent::class, SubAgentPolicy::class);
     }
 }

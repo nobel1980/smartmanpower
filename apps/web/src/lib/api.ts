@@ -197,6 +197,47 @@ export interface DuplicateMatchItem {
   reasons: string[];
 }
 
+export interface StoredFileSummary {
+  id: string;
+  original_name: string;
+  mime_type: string;
+  size_bytes: number;
+  upload_status: "pending_upload" | "uploaded" | "failed";
+  scan_status: "pending" | "scanning" | "clean" | "infected" | "scan_error";
+  scanned_at: string | null;
+}
+
+export interface CandidateDocumentItem {
+  id: string;
+  tenant_id: string;
+  candidate_id: string;
+  candidate?: {
+    id: string;
+    candidate_code: string;
+    full_name: string;
+  } | null;
+  document_type: string;
+  title: string | null;
+  document_number_last4: string | null;
+  issued_at: string | null;
+  expires_at: string | null;
+  expiry_status: "none" | "expired" | "expiring_soon" | "valid";
+  verification_status: "pending" | "verified" | "rejected";
+  verified_by: string | null;
+  verified_at: string | null;
+  rejection_reason: string | null;
+  file: StoredFileSummary | null;
+  can_download: boolean;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface PresignUploadPayload {
+  url: string;
+  headers: Record<string, string>;
+  expires_at: string;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,

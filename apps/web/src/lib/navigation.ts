@@ -1,9 +1,9 @@
-export type NavIconName = "dashboard" | "candidates" | "branches" | "audit" | "security";
+export type NavIconName = "dashboard" | "candidates" | "documents" | "branches" | "audit" | "security";
 
 export interface NavItem {
   id: string;
   href: string;
-  labelKey: "dashboard" | "candidates" | "branches" | "auditLogs" | "security";
+  labelKey: "dashboard" | "candidates" | "expiringDocuments" | "branches" | "auditLogs" | "security";
   icon: NavIconName;
   requiredCapability?: string;
   requiredFeature?: string;
@@ -22,6 +22,13 @@ export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
     labelKey: "candidates",
     icon: "candidates",
     requiredCapability: "candidates.view",
+  },
+  {
+    id: "expiring-documents",
+    href: "/documents/expiring",
+    labelKey: "expiringDocuments",
+    icon: "documents",
+    requiredCapability: "documents.view",
   },
   {
     id: "branches",

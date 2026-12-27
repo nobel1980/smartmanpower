@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
+import { CandidateDocumentsPanel } from "@/components/candidates/CandidateDocumentsPanel";
 import { AppShell, useMe } from "@/components/shell/AppShell";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +25,7 @@ function CandidateDetailContent({ id }: { id: string }) {
 
   const canUpdate = me.capabilities.includes("candidates.update");
   const canDelete = me.capabilities.includes("candidates.delete");
+  const canViewDocuments = me.capabilities.includes("documents.view");
 
   const { data: candidate, isLoading, error } = useQuery({
     queryKey: ["candidate", id],
@@ -200,6 +202,8 @@ function CandidateDetailContent({ id }: { id: string }) {
           </CardContent>
         </Card>
       </div>
+
+      {canViewDocuments && <CandidateDocumentsPanel candidateId={candidate.id} />}
     </div>
   );
 }

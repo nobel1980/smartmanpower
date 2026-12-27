@@ -13,7 +13,10 @@
         "laravel/reverb": "^1.15",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.10.1",
+        "league/flysystem-aws-s3-v3": "^3.35",
         "pragmarx/google2fa": "^9.1",
+        "setasign/fpdf": "^1.9",
+        "setasign/fpdi": "^2.6",
         "spatie/laravel-permission": "^8.6"
     },
     "require-dev": {

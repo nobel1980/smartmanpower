@@ -151,6 +151,14 @@ class Candidate extends Model
         return $this->hasMany(CandidateExperience::class)->orderByDesc('start_date');
     }
 
+    /**
+     * @return HasMany<CandidateDocument, $this>
+     */
+    public function documents(): HasMany
+    {
+        return $this->hasMany(CandidateDocument::class)->orderByDesc('created_at');
+    }
+
     protected static function newFactory(): CandidateFactory
     {
         return CandidateFactory::new();
