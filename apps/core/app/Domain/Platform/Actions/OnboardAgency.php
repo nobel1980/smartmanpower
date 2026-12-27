@@ -5,6 +5,7 @@ namespace App\Domain\Platform\Actions;
 use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Support\RoleCatalog;
+use App\Domain\Finance\Actions\SeedDefaultChartOfAccounts;
 use App\Domain\Platform\Models\Plan;
 use App\Domain\Platform\Models\Subscription;
 use App\Domain\Platform\Models\Tenant;
@@ -23,6 +24,7 @@ final class OnboardAgency
     public function __construct(
         private readonly SeedTenantRoles $seedTenantRoles,
         private readonly SeedDefaultPipeline $seedDefaultPipeline,
+        private readonly SeedDefaultChartOfAccounts $seedDefaultChartOfAccounts,
         private readonly TenantContext $tenantContext,
     ) {}
 
@@ -66,6 +68,7 @@ final class OnboardAgency
 
             $this->seedTenantRoles->execute($tenant);
             $this->seedDefaultPipeline->execute($tenant);
+            $this->seedDefaultChartOfAccounts->execute($tenant);
 
             $this->tenantContext->runAs($tenant, function () use ($data, $tenant): void {
                 Branch::query()->create([

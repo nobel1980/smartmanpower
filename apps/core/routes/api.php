@@ -8,6 +8,10 @@ use App\Domain\Agency\Http\Controllers\Auth\PasswordResetController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorChallengeController;
 use App\Domain\Agency\Http\Controllers\Auth\TwoFactorController;
 use App\Domain\Agency\Http\Controllers\BranchController;
+use App\Domain\Finance\Http\Controllers\AccountController;
+use App\Domain\Finance\Http\Controllers\FiscalPeriodController;
+use App\Domain\Finance\Http\Controllers\JournalEntryController;
+use App\Domain\Finance\Http\Controllers\LedgerReportController;
 use App\Domain\Platform\Http\Controllers\PlanController;
 use App\Domain\Platform\Http\Controllers\PlatformAuthController;
 use App\Domain\Platform\Http\Controllers\TenantController;
@@ -145,6 +149,28 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
                 ->name('tasks.attachments.download');
             Route::get('/transition-rules', [ProcessingTransitionRuleController::class, 'index'])->name('transition-rules.index');
             Route::put('/transition-rules', [ProcessingTransitionRuleController::class, 'update'])->name('transition-rules.update');
+        });
+
+        Route::prefix('finance')->name('finance.')->group(function (): void {
+            Route::get('/accounts', [AccountController::class, 'index'])->name('accounts.index');
+            Route::post('/accounts', [AccountController::class, 'store'])->name('accounts.store');
+            Route::get('/accounts/{account}', [AccountController::class, 'show'])->name('accounts.show');
+            Route::put('/accounts/{account}', [AccountController::class, 'update'])->name('accounts.update');
+            Route::get('/accounts/{account}/statement', [LedgerReportController::class, 'accountStatement'])
+                ->name('accounts.statement');
+
+            Route::get('/journal-entries', [JournalEntryController::class, 'index'])->name('journal-entries.index');
+            Route::post('/journal-entries', [JournalEntryController::class, 'store'])->name('journal-entries.store');
+            Route::get('/journal-entries/{journalEntry}', [JournalEntryController::class, 'show'])->name('journal-entries.show');
+            Route::post('/journal-entries/{journalEntry}/reverse', [JournalEntryController::class, 'reverse'])
+                ->name('journal-entries.reverse');
+
+            Route::get('/periods', [FiscalPeriodController::class, 'index'])->name('periods.index');
+            Route::post('/periods', [FiscalPeriodController::class, 'store'])->name('periods.store');
+            Route::post('/periods/{period}/lock', [FiscalPeriodController::class, 'lock'])->name('periods.lock');
+            Route::post('/periods/{period}/unlock', [FiscalPeriodController::class, 'unlock'])->name('periods.unlock');
+
+            Route::get('/trial-balance', [LedgerReportController::class, 'trialBalance'])->name('trial-balance');
         });
     });
 });

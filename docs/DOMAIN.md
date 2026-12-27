@@ -474,3 +474,55 @@ All reporting views execute with the caller's privileges (`app_runtime`, `NOBYPA
 | task_type / trigger_status | varchar(40) / varchar(24) | UNIQUE(`tenant_id`, `pipeline_definition_id`, `task_type`, `trigger_status`) |
 | is_active | boolean | default `true` |
 | created_at / updated_at | timestamp | |
+
+### accounts (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| code | varchar(32) | UNIQUE(`tenant_id`, `code`) |
+| name | varchar(255) | Display label |
+| type | varchar(24) | CHECK IN (`asset`, `liability`, `equity`, `revenue`, `expense`) |
+| normal_balance | varchar(8) | CHECK IN (`debit`, `credit`) |
+| parent_id | uuid | nullable, composite self-FK -> `accounts` (RESTRICT) |
+| currency | char(3) | nullable ISO-4217 lock (`NULL` = multi-currency) |
+| is_system / is_active | boolean | System accounts protect `code`/`type` from edits |
+| description | text | nullable |
+| created_at / updated_at | timestamp | |
+
+### fiscal_periods (tenant-scoped, FORCE RLS)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| name | varchar(64) | UNIQUE(`tenant_id`, `name`) |
+| start_date / end_date | date | CHECK `end_date >= start_date`; non-overlapping enforced by action |
+| status | varchar(16) | CHECK IN (`open`, `locked`); locked periods block `LedgerService::post()` & `reverse()` |
+| locked_by / locked_at / lock_reason | uuid / timestamp / text | nullable, composite FK -> `users` (RESTRICT) |
+| created_at / updated_at | timestamp | |
+
+### journal_entries (tenant-scoped, FORCE RLS, append-only)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| entry_no | varchar(40) | UNIQUE(`tenant_id`, `entry_no`) |
+| entry_date | date | Indexed `(tenant_id, entry_date)` |
+| description | varchar(500) | |
+| reference_type / reference_id | varchar(80) / uuid | nullable source entity link |
+| reverses_entry_id | uuid | nullable, composite self-FK (RESTRICT), partial UNIQUE when non-null (prevents double-reversal) |
+| idempotency_key | varchar(120) | nullable, partial UNIQUE when non-null |
+| posted_by / posted_at | uuid / timestamp | composite FK -> `users` (RESTRICT) |
+| created_at | timestamp | NOT NULL (no `updated_at`; 3-layer immutability via Eloquent + `REVOKE UPDATE/DELETE` + `app.forbid_mutation()`) |
+
+### journal_lines (tenant-scoped, FORCE RLS, append-only)
+| Column | Type | Notes |
+|---|---|---|
+| id | uuid | PK |
+| tenant_id | uuid | NOT NULL, FK -> `tenants.id` (RESTRICT), UNIQUE(`tenant_id`, `id`) |
+| journal_entry_id / account_id | uuid | composite FKs -> `journal_entries` / `accounts` (RESTRICT) |
+| currency | char(3) | CHECK `^[A-Z]{3}$`; debits must equal credits strictly per currency |
+| debit / credit | numeric(18,4) | never float; CHECK non-negative & strictly single-sided (`(debit > 0 AND credit = 0) OR (credit > 0 AND debit = 0)`) |
+| memo | varchar(255) | nullable |
+| line_no | smallint | unsigned, 1-indexed order within entry |
+| created_at | timestamp | NOT NULL (no `updated_at`; 3-layer immutability via Eloquent + `REVOKE UPDATE/DELETE` + `app.forbid_mutation()`) |

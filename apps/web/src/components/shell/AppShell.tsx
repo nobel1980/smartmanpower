@@ -10,6 +10,7 @@ import {
   FileSearch,
   FileText,
   Kanban,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -56,6 +57,8 @@ function renderIcon(name: NavIconName) {
       return <Kanban className="h-4 w-4 shrink-0" />;
     case "processing":
       return <ClipboardCheck className="h-4 w-4 shrink-0" />;
+    case "ledger":
+      return <Landmark className="h-4 w-4 shrink-0" />;
     case "reports":
       return <BarChart3 className="h-4 w-4 shrink-0" />;
     case "branches":

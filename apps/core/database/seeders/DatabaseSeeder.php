@@ -6,6 +6,10 @@ use App\Domain\Agency\Actions\SeedTenantRoles;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Models\StoredFile;
 use App\Domain\Agency\Support\RoleCatalog;
+use App\Domain\Finance\Actions\SeedDefaultChartOfAccounts;
+use App\Domain\Finance\Models\Account;
+use App\Domain\Finance\Models\FiscalPeriod;
+use App\Domain\Finance\Services\LedgerService;
 use App\Domain\Platform\Actions\SeedDefaultPlans;
 use App\Domain\Platform\Models\Plan;
 use App\Domain\Platform\Models\PlatformUser;
@@ -76,6 +80,7 @@ class DatabaseSeeder extends Seeder
         $seedTenantRoles = app(SeedTenantRoles::class);
         $seedDefaultPipeline = app(SeedDefaultPipeline::class);
         $seedDefaultProcessingRules = app(SeedDefaultProcessingRules::class);
+        $seedDefaultChartOfAccounts = app(SeedDefaultChartOfAccounts::class);
         $tenantContext = app(TenantContext::class);
 
         foreach ($agencies as $agency) {
@@ -103,6 +108,7 @@ class DatabaseSeeder extends Seeder
             $seedTenantRoles->execute($tenant);
             $seedDefaultPipeline->execute($tenant);
             $seedDefaultProcessingRules->execute($tenant);
+            $seedDefaultChartOfAccounts->execute($tenant);
 
             $tenantContext->runAs($tenant, function () use ($agency, $tenant): void {
                 Branch::query()->firstOrCreate(
@@ -388,6 +394,43 @@ class DatabaseSeeder extends Seeder
                                 'created_by' => $admin->id,
                             ]
                         );
+                    }
+
+                    FiscalPeriod::query()->firstOrCreate(
+                        ['tenant_id' => $tenant->id, 'name' => now()->format('Y-m')],
+                        [
+                            'start_date' => now()->startOfMonth()->toDateString(),
+                            'end_date' => now()->endOfMonth()->toDateString(),
+                            'status' => FiscalPeriod::STATUS_OPEN,
+                        ]
+                    );
+
+                    $bankAccount = Account::query()->where('code', '1100')->first();
+                    $equityAccount = Account::query()->where('code', '3000')->first();
+
+                    if ($bankAccount !== null && $equityAccount !== null) {
+                        app(LedgerService::class)->post([
+                            'entry_date' => now()->startOfMonth()->toDateString(),
+                            'entry_no' => 'JE-ALPHA-0001',
+                            'description' => 'Opening operating capital deposit',
+                            'idempotency_key' => 'seed-alpha-opening-capital',
+                            'lines' => [
+                                [
+                                    'account_id' => $bankAccount->id,
+                                    'currency' => 'BDT',
+                                    'debit' => '500000.0000',
+                                    'credit' => '0.0000',
+                                    'memo' => 'Initial bank deposit',
+                                ],
+                                [
+                                    'account_id' => $equityAccount->id,
+                                    'currency' => 'BDT',
+                                    'debit' => '0.0000',
+                                    'credit' => '500000.0000',
+                                    'memo' => 'Founder capital contribution',
+                                ],
+                            ],
+                        ], $admin);
                     }
                 }
             });

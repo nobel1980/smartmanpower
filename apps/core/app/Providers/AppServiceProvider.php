@@ -5,6 +5,10 @@ namespace App\Providers;
 use App\Domain\Agency\Models\Branch;
 use App\Domain\Agency\Policies\AuditLogPolicy;
 use App\Domain\Agency\Policies\BranchPolicy;
+use App\Domain\Finance\Models\Account;
+use App\Domain\Finance\Models\FiscalPeriod;
+use App\Domain\Finance\Models\JournalEntry;
+use App\Domain\Finance\Policies\FinancePolicy;
 use App\Domain\Processing\Models\ProcessingTask;
 use App\Domain\Processing\Policies\ProcessingTaskPolicy;
 use App\Domain\Recruitment\Models\Application;
@@ -76,5 +80,8 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Application::class, ApplicationPolicy::class);
         Gate::policy(ProcessingTask::class, ProcessingTaskPolicy::class);
         Gate::policy(SubAgent::class, SubAgentPolicy::class);
+        Gate::policy(Account::class, FinancePolicy::class);
+        Gate::policy(JournalEntry::class, FinancePolicy::class);
+        Gate::policy(FiscalPeriod::class, FinancePolicy::class);
     }
 }

@@ -6,6 +6,7 @@ export type NavIconName =
   | "demands"
   | "pipeline"
   | "processing"
+  | "ledger"
   | "reports"
   | "branches"
   | "audit"
@@ -22,6 +23,7 @@ export interface NavItem {
     | "demands"
     | "pipeline"
     | "processing"
+    | "ledger"
     | "reports"
     | "branches"
     | "auditLogs"
@@ -79,6 +81,13 @@ export const AGENCY_NAV_ITEMS: readonly NavItem[] = [
     labelKey: "processing",
     icon: "processing",
     requiredCapability: "processing.view",
+  },
+  {
+    id: "ledger",
+    href: "/finance/ledger",
+    labelKey: "ledger",
+    icon: "ledger",
+    requiredCapability: "finance.view",
   },
   {
     id: "reports",

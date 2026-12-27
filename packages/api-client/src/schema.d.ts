@@ -20,6 +20,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/finance/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.index"];
+        put?: never;
+        post: operations["v1.finance.accounts.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/accounts/{account}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.show"];
+        put: operations["v1.finance.accounts.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/applications": {
         parameters: {
             query?: never;
@@ -431,6 +463,134 @@ export interface paths {
         put: operations["v1.employers.update"];
         post?: never;
         delete: operations["v1.employers.destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.periods.index"];
+        put?: never;
+        post: operations["v1.finance.periods.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods/{period}/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.periods.lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/periods/{period}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.periods.unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.journal-entries.index"];
+        put?: never;
+        post: operations["v1.finance.journal-entries.store"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries/{journalEntry}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.journal-entries.show"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/journal-entries/{journalEntry}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1.finance.journal-entries.reverse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/accounts/{account}/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.accounts.statement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/finance/trial-balance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1.finance.trial-balance"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -920,6 +1080,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AccountResource */
+        AccountResource: {
+            id: string;
+            tenant_id: string;
+            code: string;
+            name: string;
+            type: string;
+            normal_balance: string;
+            parent_id: string | null;
+            currency: string | null;
+            is_system: boolean;
+            is_active: boolean;
+            description: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ApplicationResource */
         ApplicationResource: {
             id: string;
@@ -1257,10 +1433,73 @@ export interface components {
             created_at: string | null;
             updated_at: string | null;
         };
+        /** FiscalPeriodResource */
+        FiscalPeriodResource: {
+            id: string;
+            tenant_id: string;
+            name: string;
+            start_date: string;
+            end_date: string;
+            status: string;
+            locked_by?: {
+                id: string;
+                name: string;
+            } | null;
+            locked_at: string | null;
+            lock_reason: string | null;
+            created_at: string | null;
+            updated_at: string | null;
+        };
         /** ForgotPasswordRequest */
         ForgotPasswordRequest: {
             /** Format: email */
             email: string;
+        };
+        /** JournalEntryResource */
+        JournalEntryResource: {
+            id: string;
+            tenant_id: string;
+            entry_no: string;
+            entry_date: string;
+            description: string;
+            reference_type: string | null;
+            reference_id: string | null;
+            reverses_entry_id: string | null;
+            reversed_by_entry_id: string | null;
+            is_reversed: boolean;
+            is_reversal: boolean;
+            idempotency_key: string | null;
+            posted_by?: {
+                id: string;
+                name: string;
+            } | null;
+            posted_at: string | null;
+            totals_by_currency: {
+                currency: string;
+                total: string;
+            }[];
+            lines?: (components["schemas"]["JournalLineResource"] & Record<string, never>)[];
+            created_at: string | null;
+        };
+        /** JournalLineResource */
+        JournalLineResource: {
+            id: string;
+            line_no: number;
+            account_id: string;
+            account?: {
+                id: string;
+                code: string;
+                name: string;
+                type: string;
+            } | null;
+            currency: string;
+            debit: string;
+            credit: string;
+            memo: string | null;
+        };
+        /** LockFiscalPeriodRequest */
+        LockFiscalPeriodRequest: {
+            reason?: string | null;
         };
         /** LoginRequest */
         LoginRequest: {
@@ -1472,8 +1711,8 @@ export interface components {
             notes: string | null;
             created_at: string | null;
             updated_at: string | null;
-            reference_no: string;
-            medical_result: string;
+            reference_no: string | null;
+            medical_result: string | null;
         };
         /** ProcessingTaskResource */
         ProcessingTaskResource: {
@@ -1549,6 +1788,12 @@ export interface components {
             password: string;
             password_confirmation: string;
         };
+        /** ReverseJournalEntryRequest */
+        ReverseJournalEntryRequest: {
+            /** Format: date */
+            entry_date: string;
+            reason: string;
+        };
         /** SavePipelineDefinitionRequest */
         SavePipelineDefinitionRequest: {
             name: string;
@@ -1602,6 +1847,20 @@ export interface components {
             feature_key: "core.erp" | "finance.ledger" | "processing.bmet" | "ai.ocr" | "ai.matching" | "whatsapp.inbox" | "whatsapp.agent";
             enabled: boolean | null;
             limit_value?: number | null;
+        };
+        /** StoreAccountRequest */
+        StoreAccountRequest: {
+            code: string;
+            name: string;
+            /** @enum {string} */
+            type: "asset" | "liability" | "equity" | "revenue" | "expense";
+            /** @enum {string|null} */
+            normal_balance?: "debit" | "credit" | null;
+            /** Format: uuid */
+            parent_id?: string | null;
+            currency?: string | null;
+            is_active?: boolean;
+            description?: string | null;
         };
         /** StoreApplicationRequest */
         StoreApplicationRequest: {
@@ -1729,6 +1988,33 @@ export interface components {
                 is_primary?: boolean | null;
             }[] | null;
         };
+        /** StoreFiscalPeriodRequest */
+        StoreFiscalPeriodRequest: {
+            name: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+        };
+        /** StoreJournalEntryRequest */
+        StoreJournalEntryRequest: {
+            /** Format: date */
+            entry_date: string;
+            description: string;
+            entry_no?: string | null;
+            reference_type?: string | null;
+            /** Format: uuid */
+            reference_id?: string | null;
+            idempotency_key?: string | null;
+            lines: {
+                /** Format: uuid */
+                account_id: string;
+                currency: string;
+                debit?: string | null;
+                credit?: string | null;
+                memo?: string | null;
+            }[];
+        };
         /** StorePlanRequest */
         StorePlanRequest: {
             code: string;
@@ -1830,6 +2116,24 @@ export interface components {
         TwoFactorChallengeRequest: {
             code?: string | null;
             recovery_code?: string | null;
+        };
+        /** UnlockFiscalPeriodRequest */
+        UnlockFiscalPeriodRequest: {
+            reason: string;
+        };
+        /** UpdateAccountRequest */
+        UpdateAccountRequest: {
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            type?: "asset" | "liability" | "equity" | "revenue" | "expense";
+            /** @enum {string} */
+            normal_balance?: "debit" | "credit";
+            /** Format: uuid */
+            parent_id?: string | null;
+            currency?: string | null;
+            is_active?: boolean;
+            description?: string | null;
         };
         /** UpdateApplicationTaskRequest */
         UpdateApplicationTaskRequest: {
@@ -2086,6 +2390,122 @@ export interface operations {
                     };
                 };
             };
+        };
+    };
+    "v1.finance.accounts.index": {
+        parameters: {
+            query?: {
+                is_active?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"][];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.accounts.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `AccountResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.accounts.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.accounts.update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UpdateAccountRequest"];
+            };
+        };
+        responses: {
+            /** @description `AccountResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["AccountResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.applications.index": {
@@ -3467,6 +3887,392 @@ export interface operations {
             401: components["responses"]["AuthenticationException"];
             403: components["responses"]["AuthorizationException"];
             404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.periods.index": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Array of `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["FiscalPeriodResource"] & Record<string, never>)[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+        };
+    };
+    "v1.finance.periods.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.periods.lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The period ID */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["LockFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.periods.unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The period ID */
+                period: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnlockFiscalPeriodRequest"];
+            };
+        };
+        responses: {
+            /** @description `FiscalPeriodResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["FiscalPeriodResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.index": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                to_date?: string | null;
+                currency?: string | null;
+                account_id?: string | null;
+                q?: string | null;
+                per_page?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated set of `JournalEntryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: (components["schemas"]["JournalEntryResource"] & Record<string, never>)[];
+                        links: {
+                            first: string | null;
+                            last: string | null;
+                            prev: string | null;
+                            next: string | null;
+                        };
+                        meta: {
+                            current_page: number;
+                            from: number | null;
+                            last_page: number;
+                            /** @description Generated paginator links. */
+                            links: {
+                                url: string | null;
+                                label: string;
+                                active: boolean;
+                            }[];
+                            /** @description Base path for paginator generated URLs. */
+                            path: string | null;
+                            /** @description Number of items shown per page. */
+                            per_page: number;
+                            /** @description Number of the last item in the slice. */
+                            to: number | null;
+                            /** @description Total number of items being paginated. */
+                            total: number;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoreJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `JournalEntryResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.journal-entries.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The journal entry ID */
+                journalEntry: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description `JournalEntryResource` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "v1.finance.journal-entries.reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The journal entry ID */
+                journalEntry: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReverseJournalEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description `JournalEntryResource` */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["JournalEntryResource"] & Record<string, never>;
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.accounts.statement": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                to_date?: string | null;
+                currency?: string | null;
+            };
+            header?: never;
+            path: {
+                /** @description The account ID */
+                account: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            account: {
+                                id: string;
+                                code: string;
+                                name: string;
+                                type: string;
+                                normal_balance: string;
+                                currency: string;
+                            };
+                            filters: {
+                                from_date: string | null;
+                                to_date: string | null;
+                                currency: string | null;
+                            };
+                            statements: {
+                                currency: string;
+                                opening_balance: string;
+                                total_debits: string;
+                                total_credits: string;
+                                closing_balance: string;
+                                lines: {
+                                    line_id: string;
+                                    journal_entry_id: string;
+                                    entry_no: string;
+                                    entry_date: string;
+                                    description: string;
+                                    memo: string | null;
+                                    reverses_entry_id: string | null;
+                                    debit: string;
+                                    credit: string;
+                                    running_balance: string;
+                                }[];
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "v1.finance.trial-balance": {
+        parameters: {
+            query?: {
+                from_date?: string | null;
+                as_of_date?: string | null;
+                currency?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            filters: {
+                                from_date: string | null;
+                                as_of_date: string | null;
+                                currency: string | null;
+                            };
+                            rows: {
+                                account_id: string;
+                                account_code: string;
+                                account_name: string;
+                                account_type: string;
+                                normal_balance: string;
+                                currency: string;
+                                total_debits: string;
+                                total_credits: string;
+                                ending_balance: string;
+                                net_debit: string;
+                                net_credit: string;
+                            }[];
+                            totals_by_currency: {
+                                currency: string;
+                                total_debits: string;
+                                total_credits: string;
+                                total_net_debits: string;
+                                total_net_credits: string;
+                                is_balanced: boolean;
+                            }[];
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            422: components["responses"]["ValidationException"];
         };
     };
     "v1.auth.login": {

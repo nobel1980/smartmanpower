@@ -15,3 +15,4 @@
 | OQ-008 | GAMCA/Wafid medical validity windows and unfit/re-test cooling-off periods per destination country (KSA, UAE, Qatar, Oman, Kuwait, Malaysia) | Processing | Open | |
 | OQ-009 | BMET clearance prerequisites, PDO training certificate vs smart manpower card sequence, and whether official portal/API integrations are available | Processing | Open | |
 | OQ-010 | Passport custody consent/receipt rules, embassy visa stamping validity windows, and biometric fingerprint enrollment timing per destination | Processing | Open | |
+| OQ-011 | Fiscal year boundaries (Bangladesh July–June vs agency-configurable calendar year) and approval/audit policy for unlocking a locked fiscal period | Finance | Open | |

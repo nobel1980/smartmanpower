@@ -597,6 +597,138 @@ export interface ProcessingTransitionRuleItem {
   is_active: boolean;
 }
 
+export type AccountType = "asset" | "liability" | "equity" | "revenue" | "expense";
+
+export interface LedgerAccountItem {
+  id: string;
+  tenant_id: string;
+  code: string;
+  name: string;
+  type: AccountType;
+  normal_balance: "debit" | "credit";
+  parent_id: string | null;
+  currency: string | null;
+  is_system: boolean;
+  is_active: boolean;
+  description: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface JournalLineItem {
+  id: string;
+  line_no: number;
+  account_id: string;
+  account?: {
+    id: string;
+    code: string;
+    name: string;
+    type: AccountType;
+  };
+  currency: string;
+  debit: string;
+  credit: string;
+  memo: string | null;
+}
+
+export interface JournalEntryItem {
+  id: string;
+  tenant_id: string;
+  entry_no: string;
+  entry_date: string;
+  description: string;
+  reference_type: string | null;
+  reference_id: string | null;
+  reverses_entry_id: string | null;
+  reversed_by_entry_id: string | null;
+  is_reversed: boolean;
+  is_reversal: boolean;
+  idempotency_key: string | null;
+  posted_by?: { id: string; name: string } | null;
+  posted_at: string;
+  totals_by_currency: Array<{ currency: string; total: string }>;
+  lines?: JournalLineItem[];
+  created_at: string | null;
+}
+
+export interface FiscalPeriodItem {
+  id: string;
+  tenant_id: string;
+  name: string;
+  start_date: string;
+  end_date: string;
+  status: "open" | "locked";
+  locked_by?: { id: string; name: string } | null;
+  locked_at: string | null;
+  lock_reason: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+}
+
+export interface TrialBalanceData {
+  filters: {
+    from_date: string | null;
+    as_of_date: string | null;
+    currency: string | null;
+  };
+  rows: Array<{
+    account_id: string;
+    account_code: string;
+    account_name: string;
+    account_type: AccountType;
+    normal_balance: "debit" | "credit";
+    currency: string;
+    total_debits: string;
+    total_credits: string;
+    ending_balance: string;
+    net_debit: string;
+    net_credit: string;
+  }>;
+  totals_by_currency: Array<{
+    currency: string;
+    total_debits: string;
+    total_credits: string;
+    total_net_debits: string;
+    total_net_credits: string;
+    is_balanced: boolean;
+  }>;
+}
+
+export interface AccountStatementData {
+  account: {
+    id: string;
+    code: string;
+    name: string;
+    type: AccountType;
+    normal_balance: "debit" | "credit";
+    currency: string | null;
+  };
+  filters: {
+    from_date: string | null;
+    to_date: string | null;
+    currency: string | null;
+  };
+  statements: Array<{
+    currency: string;
+    opening_balance: string;
+    total_debits: string;
+    total_credits: string;
+    closing_balance: string;
+    lines: Array<{
+      line_id: string;
+      journal_entry_id: string;
+      entry_no: string;
+      entry_date: string;
+      description: string;
+      memo: string | null;
+      reverses_entry_id: string | null;
+      debit: string;
+      credit: string;
+      running_balance: string;
+    }>;
+  }>;
+}
+
 export class ApiRequestError extends Error {
   constructor(
     public readonly status: number,
